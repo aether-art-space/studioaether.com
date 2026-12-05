@@ -312,15 +312,15 @@ export const selfieContent = {
   en: {
     heroHeading: "Aether Selfie Studio\nBudapest’s Premier DIY Photo Experience",
     heroSubheading: "Take Control of Your Photoshoot",
-    heroCopy: "The Aether Art Space Selfie Studio in the heart of Budapest offers a unique, self-service photo studio experience. Whether you're a content creator, influencer, couple, tourist, or just here for fun, this is the best place in Budapest to take professional-quality selfies and portraits without a photographer.",
+    heroCopy: "The Aether Art Space Selfie Studio in the heart of Budapest offers a unique, self-service photo studio experience. Whether you're a content creator, influencer, couple, tourist, or just here for fun, this is the best place in Budapest to take professional-quality selfies and portraits without a photographer. You can also book a session for team building, business photos, or a fresh CV portrait.",
     heroCta: "Book Now",
     processHeading: "This is how the selfie studio works",
+    processIntro: "The shoot is fully automated, and a team member is on-site if you need help.",
     processSteps: [
-      ["You choose a backdrop and style", "process-01"],
-      ["You watch yourself on the TV", "process-02"],
-      ["You press a remote controller", "(there is a 2-second delay, so it's not visible in the pictures)", "process-03"],
-      ["You see your photos instantly on the TV", "process-04"],
-      ["You get all the pictures online before you arrive home", "process-03"]
+      ["Book through our system from home", "Find a time, choose a background and style."],
+      ["Take pictures with a remote controller", "See yourself on our display the whole time."],
+      ["Review the images instantly", "The display shows you every final picture."],
+      ["Download your pictures from a gallery", "You will receive a link with all your pictures in an hour."]
     ],
     galleryHeading: "Selfies made in our studio",
     customizeHeading: "The only selfie studio in Budapest where you can customize your shoot",
@@ -356,15 +356,15 @@ export const selfieContent = {
   hu: {
     heroHeading: "Aether Szelfi Studio\nBudapest legjobb csináld-magad fotóstudiója",
     heroSubheading: "Vedd át az irányítást fotózásod felett",
-    heroCopy: "Az Aether Art Space Selfie Stúdió Budapest szívében egyedülálló, önkiszolgáló fotózási élményt kínál. Legyen szó tartalomgyártóról, influenszerről, párokról, turistákról vagy bárkiről, aki csak szórakozni szeretne – ez a legjobb hely Budapesten, ahol fotós nélkül is professzionális minőségű szelfiket és portrékat készíthetsz.",
+    heroCopy: "Az Aether Art Space Selfie Stúdió Budapest szívében egyedülálló, önkiszolgáló fotózási élményt kínál. Legyen szó tartalomgyártóról, influenszerről, párokról, turistákról vagy bárkiről, aki csak szórakozni szeretne – ez a legjobb hely Budapesten, ahol fotós nélkül is professzionális minőségű szelfiket és portrékat készíthetsz. Foglalhatsz csapatépítésre, üzleti fotózásra vagy új önéletrajzi portréhoz is.",
     heroCta: "Foglalj most",
     processHeading: "Így működik a szelfi stúdiónk",
+    processIntro: "A fotózás teljesen automatizált, és a helyszínen kollégánk segít, ha szükséged van rá.",
     processSteps: [
-      ["Választasz háttért és stílust", "process-01"],
-      ["Látod magad a TV-n", "process-02"],
-      ["Megnyomod a távirányítót", "(itt van egy 2mp-es késleltetés, hogy legyen időd eltenni a távirányítót)", "process-03"],
-      ["Azonnal visszanézed a képet a TV-n", "process-04"],
-      ["Megkapod az összes fotód mielőtt hazaérsz", "process-03"]
+      ["Foglalj otthonról az online rendszerünkben", "Válassz időpontot, hátteret és stílust."],
+      ["Fotózz távirányítóval", "A kijelzőn végig látod magad."],
+      ["Nézd vissza azonnal a fotókat", "A kijelzőn minden elkészült képet láthatsz."],
+      ["Töltsd le a fotóidat a galériából", "Egy órán belül kapsz egy linket az összes fotódhoz."]
     ],
     galleryHeading: "Studiónkban készült szelfik",
     customizeHeading: "Az egyetlen szelfistúdió Budapesten, ahol személyre szabhatod a képeidet",
@@ -400,15 +400,15 @@ export const selfieContent = {
   de: {
     heroHeading: "Aether Selfie-Studio\nBudapests führendes DIY-Fotoerlebnis",
     heroSubheading: "Übernimm die Regie bei deinem Fotoshooting",
-    heroCopy: "Das Aether Art Space Selfie-Studio im Herzen von Budapest bietet ein einzigartiges Self-Service-Erlebnis im Fotostudio. Ob Content Creator, Influencer:in, Paar, Tourist:in oder einfach zum Spaß: Hier kannst du in Budapest professionelle Selfies und Porträts aufnehmen – ganz ohne Fotograf:in.",
+    heroCopy: "Das Aether Art Space Selfie-Studio im Herzen von Budapest bietet ein einzigartiges Self-Service-Erlebnis im Fotostudio. Ob Content Creator, Influencer:in, Paar, Tourist:in oder einfach zum Spaß: Hier kannst du in Budapest professionelle Selfies und Porträts aufnehmen – ganz ohne Fotograf:in. Du kannst das Studio auch fürs Teambuilding, für Businessfotos oder für ein neues Bewerbungsfoto buchen.",
     heroCta: "Jetzt buchen",
     processHeading: "So funktioniert das Selfie-Studio",
+    processIntro: "Das Shooting läuft vollautomatisch ab. Wenn du Hilfe brauchst, ist jemand aus unserem Team vor Ort.",
     processSteps: [
-      ["Du wählst Hintergrund und Stil", "process-01"],
-      ["Du siehst dich auf dem Bildschirm", "process-02"],
-      ["Du drückst den Fernauslöser", "(mit 2 Sekunden Verzögerung, damit der Auslöser auf den Fotos nicht zu sehen ist)", "process-03"],
-      ["Du siehst deine Fotos sofort auf dem Bildschirm", "process-04"],
-      ["Du erhältst alle Fotos online, noch bevor du zu Hause bist", "process-03"]
+      ["Buche von zu Hause aus online", "Wähle einen Termin, einen Hintergrund und einen Stil."],
+      ["Fotografiere mit dem Fernauslöser", "Du siehst dich die ganze Zeit auf unserem Bildschirm."],
+      ["Sieh dir deine Fotos sofort an", "Auf dem Bildschirm siehst du jedes fertige Foto."],
+      ["Lade deine Fotos aus der Galerie herunter", "Innerhalb einer Stunde erhältst du einen Link zu all deinen Fotos."]
     ],
     galleryHeading: "Selfies aus unserem Studio",
     customizeHeading: "Das einzige Selfie-Studio in Budapest, in dem du dein Shooting individuell gestalten kannst",

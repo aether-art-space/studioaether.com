@@ -28,7 +28,7 @@ import ResponsiveImage from "./ResponsiveImage.astro";
 import GalleryImage from "./GalleryImage.astro";
 import { resolveImage } from "../lib/images.mjs";
 import { inferGalleryMetadata } from "../lib/galleryMetadata.mjs";
-import { InstagramLogoIcon, XLogoIcon } from "@phosphor-icons/react/ssr";
+import { CalendarIcon, CameraIcon, DownloadSimpleIcon, ImagesIcon, InstagramLogoIcon, XLogoIcon } from "@phosphor-icons/react/ssr";
 
 const { page } = Astro.props;
 const ko = page.language === "ko";
@@ -567,6 +567,7 @@ const localizedSelfieGalleryImages: any = localizeGalleryImages(selfieImages.gal
 const localizedSelfieProcessImages: any = localizeGalleryImages(selfieImages.process);
 const localizedServiceImagesAny: any = localizeGalleryImages(serviceImagesAny);
 const localizedCorporateGalleryImages: any = localizeGalleryImages(corporateGalleryImages);
+const selfieProcessIcons = [CalendarIcon, CameraIcon, ImagesIcon, DownloadSimpleIcon];
 const localizedFitnessAudienceImages: any = localizeGalleryImages(fitnessAudienceImages);
 const localizedIdPhotoImage: any = localizeGalleryImages([specialImages.id[0]])[0];
 const localizedHomeCreatingArt: any = localizeGalleryImages(homeImages.creatingArt);
@@ -872,8 +873,21 @@ const relatedHref = localizedPath("/packages", language);
     </ImageHero>
     <section id={ko ? "how-it-works" : undefined} class="selfie-process" data-gallery aria-labelledby="selfie-process-title">
       <h2 id="selfie-process-title">{selfie.processHeading}</h2>
-      <ol class="selfie-process__list">
-        {selfie.processSteps.map((step) => { const note = step.length === 3 ? step[1] : ""; return <li><span>{step[0]}</span>{note && <small>{note}</small>}</li>; })}
+      <p class="selfie-process__intro">{selfie.processIntro}</p>
+      <ol class="selfie-process__list" role="list">
+        {selfie.processSteps.map(([title, body], index) => {
+          const Icon = selfieProcessIcons[index];
+          return (
+            <li>
+              <span class="selfie-process__icon" aria-hidden="true"><Icon size={20} /></span>
+              <span class="selfie-process__number" aria-hidden="true">{index + 1}</span>
+              <div>
+                <h3>{title}</h3>
+                <p>{body}</p>
+              </div>
+            </li>
+          );
+        })}
       </ol>
       {ko && <InfoBox class="selfie-process__language-note">
         <p><strong>한국어 안내 및 현장 도움</strong></p>
