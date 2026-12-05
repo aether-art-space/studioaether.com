@@ -54186,10 +54186,6 @@
           "alpha": false
         }
       }
-    }
-  },
-  "unusedSources": []
-}
     },
     "/images/galleries/selfie/00-01-floral-candle-portrait.jpg": {
       "source": "/images/galleries/selfie/00-01-floral-candle-portrait.jpg",
@@ -54332,3 +54328,7 @@
           "alpha": false
         }
       }
+    }
+  },
+  "unusedSources": []
+}
