@@ -56,10 +56,10 @@ const faqGroups = localizeCopy(faqGroupsFor(page)) as Array<[string, any[]]>;
 const home = localizeCopy(homeContent[language]);
 const studio = localizeCopy(studioContent[language]);
 const selfie = ko ? koreanSelfie : localizeCopy(selfieContent[language]);
-const selfiePackages = selfie.prices.map((priceItem) => ({
-  title: priceItem[0] as string,
 const businessSelfieHref = localizedPath("/business-selfie-studio-budapest", language);
 const businessSelfieLabel = de ? "Businessfotos im Selfie-Studio" : hu ? "Üzleti fotók a szelfi stúdióban" : "Self-service business photos";
+const selfiePackages = selfie.prices.map((priceItem) => ({
+  title: priceItem[0] as string,
   descriptionLines: (priceItem[1] as string[]).map((text) => ({ text })),
   price: priceItem[2] as string
 }));
@@ -763,8 +763,6 @@ const servicePackages = serviceType === "portrait" ? (photoPackageSets.portrait 
 const specialPackages = specialType ? (photoPackageSets as any)[specialType][language] : [];
 const serviceUpgrades = weddingPage ? weddingCreativeUpgrades[language] : commonUpgrades[language];
 const serviceUpgradesWithLinks = serviceUpgrades.map((item: any) => ({ ...item, linkLabel: item.href?.startsWith("mailto:") ? (de ? "Angebot anfragen" : hu ? "kérj ajánlatot" : "ask for an offer") : (de ? `${item.title} entdecken` : hu ? `${item.title} – részletek` : `Explore ${item.title}`) }));
-const serviceLinks = localizedNav(page.language).flatMap((group) => group.links)
-  .filter(([path]) => path !== page.path)
 const selfieUpgradeDescriptions = ko
   ? ["촬영 전에 메이크업이나 헤어 스타일링을 받아보세요.", "스타일리스트와 상담하고 한층 더 세련된 룩을 완성하세요.", "크리에이티브 팀과 함께 새로운 스타일을 완성하세요."]
   : {
@@ -789,6 +787,8 @@ const selfieUpgrades = [
     note: ko ? "촬영 후 추가하기" : de ? "Später hinzufügen" : hu ? "Add hozzá utólag" : "Add it after"
   }
 ];
+const serviceLinks = localizedNav(page.language).flatMap((group) => group.links)
+  .filter(([path]) => path !== page.path)
   .slice(0, 4);
 const relatedHref = localizedPath("/packages", language);
 ---
@@ -895,13 +895,13 @@ const relatedHref = localizedPath("/packages", language);
     </section>
     <GalleryLightbox label={de ? "Fotogalerie des Studios" : hu ? "Stúdió képgaléria" : "Studio photo gallery"} hu={hu} de={de} />
   </>
-) : isLocalizedRoute("/selfie-studio-budapest") ? (
-  <>
 ) : isLocalizedRoute("/business-selfie-studio-budapest") ? (
   <BusinessSelfie page={page}>
     <SelfieProcess slot="process" id="how-it-works" heading={selfie.processHeading} intro={selfie.processIntro} steps={selfie.processSteps} images={localizedSelfieProcessImages.slice(0, 3)} language={page.language} />
     <SelfiePricing slot="pricing" language={page.language} heading={selfie.pricesHeading} packages={selfiePackages} cta={priceCardCtas.selfie} showTabs={false} />
   </BusinessSelfie>
+) : isLocalizedRoute("/selfie-studio-budapest") ? (
+  <>
     <ImageHero variant="selfie" headingId="selfie-title" title={selfie.heroHeading} image={localizedSelfieHero} subheading={selfie.heroSubheading} lead={selfie.heroCopy}>
       <a class="button button--dark" data-gtag-event="selfie_booking_click" data-gtag-location="selfie-studio-hero" href={localizedPath("/selfie-booking", page.language)}>{selfie.heroCta}</a>
     </ImageHero>
@@ -1359,6 +1359,7 @@ const relatedHref = localizedPath("/packages", language);
       <ExtrasSection heading={servicePageAny.upgradesHeading} intro={[servicePageAny.upgradesSubheading, servicePageAny.upgradesIntro]} items={serviceUpgrades} headingId="fitness-extras-title" />
     </>}
     {serviceType === "corporate" && <>
+      <p class="corporate-selfie-link"><a class="text-link" href={businessSelfieHref}>{businessSelfieLabel}</a></p>
       <section class="corporate-overview" aria-labelledby="corporate-overview-title">
         <section class="service-section service-section--corporate-intro"><h2 id="corporate-overview-title">{servicePageAny.whatHeading}</h2><p>{servicePageAny.whatIntro}</p><div class="corporate-offering-grid">{servicePageAny.services.map((item: string, index: number) => { const imageData = localizedServiceImagesAny[index]; return <article class="corporate-offering"><ResponsiveImage image={imageData} role="content" loading="lazy" /><h3>{item}</h3></article>; })}</div></section>
         <section class="horizontal-masonry-gallery-section" aria-label={de ? "Businessfotografie-Galerie" : hu ? "Vállalati fotózási galéria" : "Corporate photography gallery"}><HorizontalMasonryGallery {...galleryA11y} images={localizedCorporateGalleryImages} label={de ? "Businessfotografie-Galerie" : hu ? "Vállalati fotózási galéria" : "Corporate photography gallery"} /></section>
@@ -1385,7 +1386,6 @@ const relatedHref = localizedPath("/packages", language);
 ) : page.section === "booking" ? (
   <>
     <PageHero variant="service" headingId="booking-title" title={page.h1} description={naturalGerman([de ? "Im Aether Art Space bieten wir faire Preise, damit du dich auf das Wichtigste konzentrieren kannst: die Kreativität hinter deinem Shooting." : hu ? "Az Aether Art Space-ben igyekszünk elérhető árakat kínálni, hogy te az igazán fontos dolgokra koncentrálhass – a fotózás mögötti kreativitásra." : "At aether art space, we offer fair and affordable pricing, so you can focus on what matters most – the creativity behind your shoot.", de ? "Unser Studio unterstützt deinen kreativen Prozess mit flexiblen Paketen für Models, Fotograf:innen und Unternehmen." : hu ? "Stúdiónk úgy van kialakítva, hogy támogassa a kreatív folyamatot, rugalmas csomagokat kínálva, amelyek különböző igényekhez igazodnak, legyen szó modellről, fotósról vagy vállalkozásról, aki lenyűgöző vizuális anyagot szeretne készíteni." : "Our studio is designed to elevate the creative process, with flexible packages that cater to different needs, whether you're a model, photographer, or business looking to capture stunning visuals.", de ? "Vor Ort findest du außerdem Mietkameras, Kleidung, Film und weitere Extras, die deine Vision zum Leben erwecken." : hu ? "Ezen kívül számos kiegészítőt kínálunk helyben, kizárólag a budapesti stúdiónkban, mint például analóg fényképezőgép bérlés, ruhák, filmek és még sok más, hogy segítsünk életre kelteni a víziódat." : "We also offer a variety of extras on-site exclusive to our studio in Budapest, including analogue camera rentals, clothing, film, and more, to help bring your vision to life."])}/>
-      <p class="corporate-selfie-link"><a class="text-link" href={businessSelfieHref}>{businessSelfieLabel}</a></p>
       <PriceSection id="studio-pricing" className="booking-price-section booking-price-section--with-upgrades" gridClassName="booking-price-grid" packages={bookingPackages} headingId="booking-prices-title" ariaLabel={de ? "Studio-Mietpreise" : hu ? "Stúdióbérlés árak" : "Studio rental rates"} cta={priceCardCtas.studio}>
       <PricingTabs slot="tabs" language={page.language} active="studio" />
     </PriceSection>
