@@ -1,4 +1,6 @@
 ---
+import ResponsiveImage from "./ResponsiveImage.astro";
+
 interface Props {
   language: "en" | "hu" | "de" | "ko";
   headingId?: string;
@@ -31,7 +33,7 @@ const copy = {
 ---
 
 <section class="selfie-gift" aria-labelledby={headingId}>
-  <img src="/images/selfie-gift-voucher-envelope.webp" alt="" width="600" height="600" loading="lazy" decoding="async" />
+  <ResponsiveImage image={{ src: "/images/selfie-business/selfie-gift-voucher-envelope.webp", alt: "", width: 600, height: 600, sizes: "(max-width: 760px) 160px, 200px" }} role="card" />
   <div>
     <h2 id={headingId}>{copy.giftTitle}</h2>
     <p>{copy.giftLead}</p>
@@ -53,7 +55,7 @@ const copy = {
     background: var(--accent);
     color: var(--ink);
   }
-  .selfie-gift img {
+  .selfie-gift :global(img) {
     display: block;
     width: 100%;
     height: auto;
@@ -77,6 +79,7 @@ const copy = {
   .selfie-gift__action:focus-visible { background: var(--ink); color: var(--paper); }
   @media (max-width: 760px) {
     .selfie-gift { grid-template-columns: 1fr; justify-items: center; padding: 24px 18px; text-align: center; }
-    .selfie-gift img { width: min(45%, 160px); margin-block: 0; }
+    .selfie-gift :global(picture) { width: min(45%, 160px); }
+    .selfie-gift :global(img) { margin-block: 0; }
   }
 </style>
