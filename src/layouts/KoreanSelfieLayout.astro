@@ -3,6 +3,7 @@ import Seo from "../components/Seo.astro";
 import PerformanceMonitoring from "../components/PerformanceMonitoring.astro";
 import ResponsiveImage from "../components/ResponsiveImage.astro";
 import CookieConsent from "../components/CookieConsent.astro";
+import ContactModal from "../components/ContactModal.astro";
 import { site } from "../data/routes.mjs";
 import { sitePath } from "../lib/site.mjs";
 const { page } = Astro.props;
@@ -51,6 +52,7 @@ const consentEnabled = !preview && Boolean(site.tracking.gtmId || site.tracking.
       </div>
     </footer>
     <CookieConsent page={page} enabled={consentEnabled} />
+    {page.path === "/ko/selfie-studio-budapest" && <ContactModal page={page} />}
     <PerformanceMonitoring />
   </body>
 </html>

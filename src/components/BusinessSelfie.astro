@@ -1,0 +1,143 @@
+---
+import GalleryLightbox from "./GalleryLightbox.astro";
+import ImageHero from "./ImageHero.astro";
+import ResponsiveImage from "./ResponsiveImage.astro";
+import SelfieGiftBanner from "./SelfieGiftBanner.astro";
+import { selfieImages } from "../data/content.mjs";
+import { localizedPath } from "../lib/site.mjs";
+
+interface Props {
+  page: { h1: string; language: "en" | "hu" | "de" };
+}
+
+const { page } = Astro.props;
+const usePhotos = [
+  { src: "/images/galleries/selfie/IMG_3755 (1).JPG" },
+  { src: "/images/galleries/selfie/07 - IMG_3763.JPG" },
+  { src: "/images/selfie-team-building.webp", width: 1000, height: 750 },
+  {
+    src: page.language === "en" ? "/images/employee-selfie-gift-voucher-en.webp" : "/images/employee-selfie-gift-voucher.webp",
+    width: 1000,
+    height: 750
+  }
+];
+const copy = {
+  en: {
+    lead: "Take your own LinkedIn, CV, or team headshots with studio lighting and a live preview. Get a gallery link with all your photos within an hour.",
+    book: "Book a selfie session",
+    studioLink: "Selfie sessions for yourself, friends, and family",
+    heading: "What you can shoot",
+    subtitle: "Book for yourself, bring your team, or give a session as a gift to employees",
+    uses: [
+      ["CV and LinkedIn portraits", "Take a fresh headshot for your CV, LinkedIn profile, or portfolio. Check your framing on the display before you shoot.", "Portrait of a woman in a white blouse"],
+      ["Business and team headshots", "Use the same backdrop and lighting for a consistent look across your website, team profiles, and business materials.", "A man posing with a laptop"],
+      ["Team-building sessions", "Take turns behind the remote, try different poses, and finish with a group photo. Ask us about booking for larger groups.", "Four colleagues posing for a group selfie against a soft pink studio backdrop"],
+      ["Employee gifts", "Give an employee a selfie session as a thank-you or a milestone gift. They can use it for new headshots or enjoy the session with their loved ones.", "Aether Selfie Space gift voucher on a gray envelope"]
+    ],
+    galleryLabel: "Selfie studio photos",
+    imageAlt: "Camera and lights in the Aether Selfie Studio"
+  },
+  hu: {
+    lead: "Készíts saját LinkedIn-, önéletrajzi vagy csapatportrékat stúdióvilágítással és élőképes kijelzővel. Egy órán belül galérialinket kapsz az összes fotóhoz.",
+    book: "Szelfi fotózás foglalása",
+    studioLink: "Szelfifotózás egyedül, barátokkal vagy családdal",
+    heading: "Milyen fotókat készíthetsz?",
+    subtitle: "Foglalj magadnak, gyere a csapatoddal, vagy ajándékozz fotózást a munkatársaidnak",
+    uses: [
+      ["Önéletrajzi és LinkedIn-portrék", "Készíts friss portrét az önéletrajzodhoz, a LinkedIn-profilodhoz vagy a portfóliódhoz. A kijelzőn előre ellenőrizheted a képkivágást.", "Portré egy fehér blúzt viselő nőről"],
+      ["Üzleti portrék és csapatfotók", "Használjátok ugyanazt a hátteret és világítást, hogy egységesek legyenek a fotók a weboldalatokon, a csapat bemutatkozásában és az üzleti anyagokban.", "Egy férfi laptoppal pózol"],
+      ["Csapatépítő fotózás", "Fotózzatok felváltva a távirányítóval, próbáljatok ki különböző pózokat, majd készítsetek egy közös képet. Nagyobb csoport esetén kérdezzetek a foglalásról.", "Négy kolléga pózol egy közös szelfihez rózsaszín stúdióháttér előtt"],
+      ["Ajándék munkatársaknak", "Ajándékozz szelfi fotózást köszönetképpen vagy egy fontos mérföldkő alkalmából. Kollégád készíthet új portrékat, vagy fotózhat a szeretteivel.", "Az Aether Selfie Space ajándékutalványa egy szürke borítékon"]
+    ],
+    galleryLabel: "Képek a szelfi stúdióról",
+    imageAlt: "Kamera és világítás az Aether szelfi stúdióban"
+  },
+  de: {
+    lead: "Mach deine LinkedIn-, Bewerbungs- oder Teamporträts selbst, mit Studiolicht und Live-Vorschau. Innerhalb einer Stunde erhältst du einen Galerielink mit allen Fotos.",
+    book: "Selfie-Shooting buchen",
+    studioLink: "Selfie-Shootings für dich, Freunde und Familie",
+    heading: "Was du fotografieren kannst",
+    subtitle: "Buche für dich, bring dein Team mit oder schenke deinen Mitarbeitenden ein Shooting",
+    uses: [
+      ["Bewerbungs- und LinkedIn-Fotos", "Mach ein neues Porträt für deinen Lebenslauf, dein LinkedIn-Profil oder dein Portfolio. Auf dem Bildschirm kannst du vorher den Bildausschnitt prüfen.", "Porträt einer Frau in einer weißen Bluse"],
+      ["Businessporträts und Teamfotos", "Nutzt denselben Hintergrund und dasselbe Licht für einheitliche Fotos auf eurer Website, in Teamprofilen und in euren Geschäftsunterlagen.", "Ein Mann posiert mit einem Laptop"],
+      ["Teambuilding im Fotostudio", "Wechselt euch mit dem Fernauslöser ab, probiert verschiedene Posen aus und macht zum Schluss ein Gruppenfoto. Fragt uns gern nach Terminen für größere Gruppen.", "Vier Teammitglieder posieren für ein Gruppen-Selfie vor einem zartrosa Studiohintergrund"],
+      ["Geschenke für Mitarbeitende", "Verschenke ein Selfie-Shooting als Dankeschön oder zu einem besonderen Anlass. Die beschenkte Person kann neue Porträts aufnehmen oder das Shooting mit ihren Liebsten genießen.", "Gutschein für Aether Selfie Space auf einem grauen Umschlag"]
+    ],
+    galleryLabel: "Fotos vom Selfie-Studio",
+    imageAlt: "Kamera und Beleuchtung im Aether Selfie-Studio"
+  }
+}[page.language];
+const bookingHref = localizedPath("/selfie-booking", page.language);
+---
+
+<ImageHero variant="selfie" headingId="business-selfie-title" title={page.h1} image={{ ...selfieImages.hero, alt: copy.imageAlt }} lead={copy.lead}>
+  <a class="button button--dark" data-gtag-event="selfie_booking_click" data-gtag-location="business-selfie-hero" href={bookingHref}>{copy.book}</a>
+</ImageHero>
+
+<section class="service-section business-selfie-uses" aria-labelledby="business-selfie-uses-title">
+  <h2 id="business-selfie-uses-title">{copy.heading}</h2>
+  <p class="business-selfie-subtitle">{copy.subtitle}</p>
+  <div class="business-selfie-cards">
+    {copy.uses.map(([title, body, alt], index) => (
+      <article>
+        <ResponsiveImage
+          image={{
+            ...usePhotos[index],
+            alt,
+            sizes: "(max-width: 520px) calc(100vw - 36px), (max-width: 900px) calc((100vw - 48px) / 2), 255px"
+          }}
+          role="card"
+        />
+        <div class="business-selfie-card-copy">
+          <h3>{title}</h3>
+          <p>{body}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<slot name="process" />
+<slot name="pricing" />
+<p class="selfie-pricing-related">
+  <a class="text-link" href={localizedPath("/selfie-studio-budapest", page.language)}>{copy.studioLink} <span aria-hidden="true">→</span></a>
+</p>
+<SelfieGiftBanner language={page.language} headingId="business-selfie-gift-title" business />
+<GalleryLightbox label={copy.galleryLabel} hu={page.language === "hu"} de={page.language === "de"} />
+
+<style>
+  .business-selfie-uses { padding: clamp(36px, 6vw, 72px) 18px; text-align: center; }
+  .business-selfie-uses h2 { margin: 0; font: var(--font-subsection-title); }
+  .business-selfie-subtitle { margin: 10px auto 24px; color: var(--muted); font: var(--font-body); }
+  .business-selfie-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 1056px;
+    margin-inline: auto;
+  }
+  .business-selfie-cards article {
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--accent);
+    text-align: start;
+  }
+  .business-selfie-cards :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    border-radius: 0;
+    object-fit: cover;
+  }
+  .business-selfie-card-copy { padding: 18px; }
+  .business-selfie-cards h3 { margin: 0 0 8px; font: 700 18px/1.3 var(--sans); }
+  .business-selfie-cards p { margin: 0; color: var(--muted); font: var(--font-body); }
+  @media (max-width: 900px) {
+    .business-selfie-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 520px) {
+    .business-selfie-cards { grid-template-columns: 1fr; }
+  }
+</style>

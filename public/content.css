@@ -292,6 +292,7 @@
 .selfie-process { min-height: 547px; padding: 25px 0 40px; text-align: center; overflow: hidden; }
 .selfie-process > h2, .selfie-gallery > h2 { margin: 0; font: 400 38px/1.1 var(--serif); letter-spacing: 0; }
 .selfie-process__intro { width: min(560px, calc(100% - 36px)); margin: 12px auto 0; color: var(--muted); font: var(--font-body); }
+.corporate-selfie-link { margin: 0 18px 24px; text-align: center; }
 .selfie-process__list {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -383,10 +384,9 @@
 .selfie-benefit { min-width: 0; padding: 0; background: transparent; }
 .selfie-benefits .selfie-benefit h3 { font-size: 22px; }
 
-.selfie-prices { min-height: 0; padding: 57px 24px 40px; border-top: 1px solid var(--line); background: var(--paper); text-align: center; overflow: hidden; }
+.selfie-prices { min-height: 0; padding: 57px 24px 40px; border-top: 1px solid var(--line); background: var(--paper); text-align: center; }
 .selfie-prices__packages { max-width: var(--content-max); margin: 0 auto; padding: 0; }
-.selfie-group-info { max-width: min(907px, 100%); margin: 24px auto 0; text-align: left; }
-.selfie-group-info p { margin: 0; font: var(--text-body); }
+.selfie-pricing-related { margin: 0 18px 30px; text-align: center; font: var(--font-body); }
 
 .selfie-location { min-height: 430px; padding: 0; border-top: 1px solid var(--line); overflow: hidden; background: var(--paper); }
 .selfie-location__inner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; min-height: 430px; margin: 0 auto; }
@@ -431,7 +431,6 @@
   .selfie-benefits { height: auto; min-height: 0; }
   .selfie-prices { height: auto; min-height: 0; padding: 48px 18px 40px; }
   .selfie-prices__packages { padding: 0; }
-  .selfie-group-info p { font: 400 15px/22.5px var(--sans); }
   .selfie-location { min-height: 0; }
   .selfie-location__inner { display: grid; grid-template-columns: 1fr; min-height: 0; width: 100%; }
   .selfie-location__visual { min-height: 360px; padding: 36px 24px; }
@@ -1479,9 +1478,13 @@ summary { cursor: pointer; font: var(--font-card-title); }
 .service-upgrades { max-width: var(--content-max); padding-top: 32px; text-align: center; background: var(--paper); color: var(--ink); }
 .service-upgrades > p { margin-bottom: 0; }
 .service-upgrade-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
+@media (min-width: 901px) {
+  .selfie-upgrades .service-upgrade-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 .service-upgrade-grid article { display: flex; aspect-ratio: auto; min-width: 0; min-height: 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; overflow: hidden; padding: 34px 30px; border: 1px solid rgba(28, 27, 26, .1); border-radius: 20px; background: var(--paper); box-shadow: 0 9px 18px rgba(0, 0, 0, .055); text-align: left; transition: transform 180ms ease, box-shadow 180ms ease; }
 .service-upgrade-grid .extras-card__title { margin: 0 0 14px; font: 400 25px/1.08 var(--serif); text-wrap: balance; }
 .service-upgrade-grid .extras-card__description { margin: 0 0 18px; color: var(--muted); font: var(--text-small); }
+.service-upgrade-grid .extras-card__note { margin: 16px 0 0; color: var(--muted); font: var(--text-small); }
 .service-upgrade-grid span { color: var(--muted); font: 400 13px/1.35 var(--sans); letter-spacing: .08em; text-transform: uppercase; }
 .service-upgrade-grid strong { margin: auto 0 0; font: 700 22px/1.1 var(--sans); }
 .service-upgrade-grid .extras-card__price { display: grid; gap: 6px; margin-top: auto; }
@@ -1490,6 +1493,7 @@ summary { cursor: pointer; font: var(--font-card-title); }
 .service-upgrade-grid .extras-card__image { display: block; width: 100%; border-radius: 0; object-fit: cover; }
 .service-upgrade-grid .extras-card__body { display: flex; width: 100%; box-sizing: border-box; flex: 1; flex-direction: column; }
 .service-upgrade-grid .text-link { margin-top: 16px; font-weight: 700; }
+.extras-card__contact { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
 @media (hover: hover) and (pointer: fine) {
   .service-upgrade-grid article:hover { transform: scale(1.015); box-shadow: 0 20px 36px rgba(0, 0, 0, .13); }
 }

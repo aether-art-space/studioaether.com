@@ -3,10 +3,13 @@ import ExtrasCard from "./ExtrasCard.astro";
 
 interface ExtraItem {
   title: string;
+  description?: string;
   priceLabel: string;
   price: string;
   href?: string;
   linkLabel?: string;
+  contact?: boolean;
+  note?: string;
 }
 
 interface Props {
@@ -34,7 +37,7 @@ const sectionClass = ["service-upgrades", "extras-section", className].filter(Bo
   <h3 id={headingId}>{heading}</h3>
   {intro.map((paragraph) => <p>{paragraph}</p>)}
   <div class="service-upgrade-grid">
-    {items.map((item) => <ExtrasCard title={item.title} priceLabel={item.priceLabel} price={item.price} href={item.href} linkLabel={item.linkLabel} showLink={showLinks} />)}
+    {items.map((item) => <ExtrasCard title={item.title} description={item.description} priceLabel={item.priceLabel} price={item.price} href={item.href} linkLabel={item.linkLabel} showLink={showLinks} contact={item.contact} note={item.note} />)}
   </div>
   <slot />
 </section>

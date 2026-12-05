@@ -17,6 +17,8 @@ interface Props {
   href?: string;
   linkLabel?: string;
   showLink?: boolean;
+  contact?: boolean;
+  note?: string;
   image?: CardImage;
   className?: string;
   headingLevel?: 2 | 3 | 4;
@@ -30,6 +32,8 @@ const {
   href,
   linkLabel = "learn more",
   showLink = false,
+  contact = false,
+  note,
   image,
   className = "",
   headingLevel = 3
@@ -49,7 +53,9 @@ const cardClass = ["extras-card", image ? "extras-card--image" : "", className].
       {priceLabel && <span>{priceLabel}</span>}
       {price && <strong>{price}</strong>}
     </div>}
-    {showLink && href && <a class="text-link" href={href}>{linkLabel}</a>}
+    {showLink && (contact
+      ? <button class="text-link extras-card__contact" type="button" data-site-contact-open aria-controls="site-contact-modal">{linkLabel}</button>
+      : href && <a class="text-link" href={href}>{linkLabel}</a>)}
   </div> : <>
     <Heading class="extras-card__title">{title}</Heading>
     {description && <p class="extras-card__description">{description}</p>}
@@ -58,6 +64,9 @@ const cardClass = ["extras-card", image ? "extras-card--image" : "", className].
       {priceLabel && <span>{priceLabel}</span>}
       {price && <strong>{price}</strong>}
     </div>}
-    {showLink && href && <a class="text-link" href={href}>{linkLabel}</a>}
+    {showLink && (contact
+      ? <button class="text-link extras-card__contact" type="button" data-site-contact-open aria-controls="site-contact-modal">{linkLabel}</button>
+      : href && <a class="text-link" href={href}>{linkLabel}</a>)}
   </>}
+  {note && <p class="extras-card__note">{note}</p>}
 </article>

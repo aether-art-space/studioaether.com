@@ -1,0 +1,21 @@
+---
+import type { ComponentProps } from "astro/types";
+import PriceSection from "./PriceSection.astro";
+import PricingTabs from "./PricingTabs.astro";
+
+interface Props {
+  language: "en" | "hu" | "de" | "ko";
+  heading: string;
+  packages: ComponentProps<typeof PriceSection>["packages"];
+  cta: ComponentProps<typeof PriceSection>["cta"];
+  showTabs?: boolean;
+}
+
+const { language, heading, packages, cta, showTabs = true } = Astro.props;
+---
+
+<section id={language === "ko" ? "prices" : "selfie-pricing"} class="selfie-prices" aria-labelledby="selfie-prices-title">
+  <PriceSection className="selfie-prices__packages" gridClassName="selfie-prices__grid" heading={heading} headingId="selfie-prices-title" packages={packages} cta={cta}>
+    {showTabs && language !== "ko" && <PricingTabs slot="tabs" language={language} active="selfie" />}
+  </PriceSection>
+</section>

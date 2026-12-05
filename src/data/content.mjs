@@ -344,11 +344,11 @@ export const selfieContent = {
     prices: [
       ["Mini Selfie Session", ["1–4 people", "unlimited pictures"], "10.990. HUF / 30 min", "price-01"],
       ["Selfie Session", ["1–4 people", "unlimited pictures"], "16.990 HUF / hour", "price-02"],
-      ["Retouching service", ["Get your favourite pictures professionally retouched"], "5000 HUF / photo", "price-03"]
+      ["Group selfie session", ["5 or more people", "unlimited pictures"], "3,990 HUF / person / hour"]
     ],
+    retouching: { title: "Retouching service", description: "Get your favourite pictures professionally retouched", price: "5000 HUF / photo" },
     extrasHeading: "Extras",
     extras: [["Large Angel Wings", "HUF 8,000 per booking"], ["Live White Snake", "HUF 15,000", "let us know in advance please!"], ["Smoke machine", "HUF 5,000 per booking"]],
-    groupInfo: "More than 4 people? Larger groups are welcome for an additional 2,000 HUF per person above 4.",
     szegedHeading: "Check out our location in Szeged!",
     szegedCopy: "Our Szeged mini selfie studio is the first one in the city.\n\nSame prices, same friendly atmosphere, and the same attention to detail—go check it out!",
     szegedCta: "Szeged Selfie Space"
@@ -388,11 +388,11 @@ export const selfieContent = {
     prices: [
       ["Mini Szelfi Fotózás", ["1–4 fő", "korlátlan kép"], "10.990. Ft / 30 perc", "price-01"],
       ["Szelfi fotózás", ["1–4 fő", "korlátlan kép"], "16.990. Ft / óra", "price-02"],
-      ["Retusálás", ["Retusáltasd ki magazin minőségre a kedvenc képeid."], "5.000. Ft / fotó", "price-03"]
+      ["Csoportos szelfi fotózás", ["5 főtől", "korlátlan kép"], "3 990 Ft / fő / óra"]
     ],
+    retouching: { title: "Retusálás", description: "Retusáltasd ki magazin minőségre a kedvenc képeid.", price: "5.000. Ft / fotó" },
     extrasHeading: "Extrák",
     extras: [["Nagy Angyalszárny", "8 000 Ft/foglalás"], ["Élő fehér kígyó", "15 000 Ft", "Előzetes foglalás szükséges!"], ["Füstgép", "5 000 Ft/foglalás"]],
-    groupInfo: "Négy főnél többen érkeznétek? Nagyobb csoportokat is várunk: 4 fő felett minden további résztvevő díja 2 000 Ft/fő.",
     szegedHeading: "Nézd meg a szegedi stúdiónkat is!",
     szegedCopy: "Megnyitottuk Szeged első szelfistúdióját!\n\nUgyanazok az árak, barátságos atmoszféra és a részletekre fordított figyelem vár, mint az első helyszínünkön. Nézd meg:",
     szegedCta: "Szeged Selfie Space"
@@ -432,11 +432,11 @@ export const selfieContent = {
     prices: [
       ["Mini-Selfie-Session", ["1–4 Personen", "unbegrenzt viele Fotos"], "10.990 HUF / 30 Min.", "price-01"],
       ["Selfie-Session", ["1–4 Personen", "unbegrenzt viele Fotos"], "16.990 HUF / Stunde", "price-02"],
-      ["Retusche", ["Lass deine Lieblingsfotos professionell retuschieren."], "5.000 HUF / Foto", "price-03"]
+      ["Gruppen-Selfie-Shooting", ["Ab 5 Personen", "unbegrenzt viele Fotos"], "3.990 HUF / Person / Stunde"]
     ],
+    retouching: { title: "Retusche", description: "Lass deine Lieblingsfotos professionell retuschieren.", price: "5.000 HUF / Foto" },
     extrasHeading: "Extras",
     extras: [["große Engelsflügel", "8.000 HUF pro Buchung"], ["lebende weiße Schlange", "15.000 HUF", "bitte vorher Bescheid geben!"], ["Nebelmaschine", "5.000 HUF pro Buchung"]],
-    groupInfo: "Mehr als 4 Personen? Größere Gruppen sind willkommen: Für jede weitere Person über 4 berechnen wir zusätzlich 2.000 HUF.",
     szegedHeading: "Entdecke auch unseren Standort in Szeged!",
     szegedCopy: "Unser Mini-Selfie-Studio in Szeged ist das erste der Stadt.\n\nDie gleichen Preise, die gleiche freundliche Atmosphäre und dieselbe Liebe zum Detail – schau vorbei!",
     szegedCta: "Szeged Selfie Space"

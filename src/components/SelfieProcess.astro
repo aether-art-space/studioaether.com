@@ -1,0 +1,42 @@
+---
+import { CalendarIcon, CameraIcon, ImagesIcon, DownloadSimpleIcon } from "@phosphor-icons/react/ssr";
+import GalleryImage from "./GalleryImage.astro";
+
+interface Props {
+  heading: string;
+  intro: string;
+  steps: string[][];
+  images: Array<{ src: string; width: number; height: number; alt: string }>;
+  language: string;
+  id?: string;
+}
+
+const { heading, intro, steps, images, language, id } = Astro.props;
+const selfieProcessIcons = [CalendarIcon, CameraIcon, ImagesIcon, DownloadSimpleIcon];
+const de = language === "de";
+const hu = language === "hu";
+---
+
+<section id={id} class="selfie-process" data-gallery aria-labelledby="selfie-process-title">
+  <h2 id="selfie-process-title">{heading}</h2>
+  <p class="selfie-process__intro">{intro}</p>
+  <ol class="selfie-process__list" role="list">
+    {steps.map(([title, body], index) => {
+      const Icon = selfieProcessIcons[index];
+      return (
+        <li>
+          <span class="selfie-process__icon" aria-hidden="true"><Icon size={20} /></span>
+          <span class="selfie-process__number" aria-hidden="true">{index + 1}</span>
+          <div>
+            <h3>{title}</h3>
+            <p>{body}</p>
+          </div>
+        </li>
+      );
+    })}
+  </ol>
+  <slot />
+  <div class="selfie-process__images">
+    {images.map((image, index) => <GalleryImage image={image} index={index} className="selfie-process__image" label={de ? `Bild öffnen: ${index + 1}` : hu ? `Kép megnyitása: ${index + 1}` : `Open image ${index + 1}`} />)}
+  </div>
+</section>

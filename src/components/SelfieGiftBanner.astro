@@ -1,0 +1,82 @@
+---
+interface Props {
+  language: "en" | "hu" | "de" | "ko";
+  headingId?: string;
+  business?: boolean;
+}
+
+const { language, headingId = "selfie-gift-title", business = false } = Astro.props;
+const copy = {
+  en: {
+    giftTitle: business ? "Give a selfie photoshoot" : "Give a selfie session as a gift",
+    giftLead: business ? "A gift for employees, friends, or family." : "Buy a gift card for your loved ones.",
+    giftAction: "Ask about gift vouchers"
+  },
+  hu: {
+    giftTitle: "Ajándékozz szelfifotózást",
+    giftLead: business ? "Ajándék munkatársaknak, barátoknak vagy családtagoknak." : "Vegyél ajándékutalványt a szeretteidnek.",
+    giftAction: "Érdeklődj az ajándékutalványról"
+  },
+  de: {
+    giftTitle: "Verschenke ein Selfie-Shooting",
+    giftLead: business ? "Ein Geschenk für Mitarbeitende, Freunde oder Familie." : "Kauf einen Geschenkgutschein für deine Liebsten.",
+    giftAction: "Gutschein anfragen"
+  },
+  ko: {
+    giftTitle: "셀프 촬영을 선물하세요",
+    giftLead: "소중한 사람에게 셀프 촬영 상품권을 선물해 보세요.",
+    giftAction: "상품권 문의하기 (영어)"
+  }
+}[language];
+---
+
+<section class="selfie-gift" aria-labelledby={headingId}>
+  <img src="/images/selfie-gift-voucher-envelope.webp" alt="" width="600" height="600" loading="lazy" decoding="async" />
+  <div>
+    <h2 id={headingId}>{copy.giftTitle}</h2>
+    <p>{copy.giftLead}</p>
+  </div>
+  <button class="selfie-gift__action" type="button" data-site-contact-open aria-controls="site-contact-modal" data-gtag-event="contact_click" data-gtag-location="selfie-gift">{copy.giftAction}</button>
+</section>
+
+<style>
+  .selfie-gift {
+    display: grid;
+    grid-template-columns: clamp(120px, 16vw, 200px) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(16px, 3vw, 36px);
+    width: min(var(--content-max), calc(100% - 36px));
+    margin: 20px auto 64px;
+    padding: 18px clamp(16px, 3vw, 36px);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--accent);
+    color: var(--ink);
+  }
+  .selfie-gift img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-block: -40px;
+    border-radius: 0;
+    filter: drop-shadow(0 10px 12px rgb(0 0 0 / 24%));
+  }
+  .selfie-gift h2 { margin: 0; font: 600 clamp(18px, 2vw, 22px)/1.25 var(--sans); }
+  .selfie-gift p { margin: 6px 0 0; color: var(--muted); font: var(--font-body); }
+  .selfie-gift__action {
+    padding: 12px 16px;
+    border: 1px solid var(--ink);
+    border-radius: 8px;
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+    font: 700 15px/1.3 var(--sans);
+    text-align: center;
+  }
+  .selfie-gift__action:hover,
+  .selfie-gift__action:focus-visible { background: var(--ink); color: var(--paper); }
+  @media (max-width: 760px) {
+    .selfie-gift { grid-template-columns: 1fr; justify-items: center; padding: 24px 18px; text-align: center; }
+    .selfie-gift img { width: min(45%, 160px); margin-block: 0; }
+  }
+</style>

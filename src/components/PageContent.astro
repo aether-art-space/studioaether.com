@@ -6,6 +6,10 @@ import { studioPriceLabels } from "../data/studioPricing.mjs";
 import { faqGroupsFor, introFor, site, localizedNav, localizedPath, naturalGerman } from "../lib/site.mjs";
 import { homeContent, studioContent, studioImages, studioGalleryImages, studioBackdropImages, selfieContent, selfieImages, equipmentContent, equipmentImages, equipmentCaptions, propsContent, propsImages, propsCaptions, residentArtistContent, residentArtistImages, modelsContent, modelImages, modelDigitalsGuideContent, packagesContent, photoPackageSets, commonUpgrades, weddingCreativeUpgrades, serviceContent, serviceImages, corporateGalleryImages, specialContent, specialImages, mentoringContent, mentoringImages, seasonalContent, seasonalImages, profileContent, profileImages, postBookingContent, selfiePostBookingContent, weddingContent, weddingContentCreation, weddingCategoryGalleries, weddingImages, weddingSectionImages, legalContent, homeImages } from "../data/content.mjs";
 import ArtistCard from "./ArtistCard.astro";
+import BusinessSelfie from "./BusinessSelfie.astro";
+import SelfieProcess from "./SelfieProcess.astro";
+import SelfiePricing from "./SelfiePricing.astro";
+import SelfieGiftBanner from "./SelfieGiftBanner.astro";
 import CircularCard from "./CircularCard.astro";
 import ExtrasCard from "./ExtrasCard.astro";
 import GalleryLightbox from "./GalleryLightbox.astro";
@@ -28,7 +32,7 @@ import ResponsiveImage from "./ResponsiveImage.astro";
 import GalleryImage from "./GalleryImage.astro";
 import { resolveImage } from "../lib/images.mjs";
 import { inferGalleryMetadata } from "../lib/galleryMetadata.mjs";
-import { CalendarIcon, CameraIcon, DownloadSimpleIcon, ImagesIcon, InstagramLogoIcon, XLogoIcon } from "@phosphor-icons/react/ssr";
+import { InstagramLogoIcon, XLogoIcon } from "@phosphor-icons/react/ssr";
 
 const { page } = Astro.props;
 const ko = page.language === "ko";
@@ -54,6 +58,8 @@ const studio = localizeCopy(studioContent[language]);
 const selfie = ko ? koreanSelfie : localizeCopy(selfieContent[language]);
 const selfiePackages = selfie.prices.map((priceItem) => ({
   title: priceItem[0] as string,
+const businessSelfieHref = localizedPath("/business-selfie-studio-budapest", language);
+const businessSelfieLabel = de ? "Businessfotos im Selfie-Studio" : hu ? "Üzleti fotók a szelfi stúdióban" : "Self-service business photos";
   descriptionLines: (priceItem[1] as string[]).map((text) => ({ text })),
   price: priceItem[2] as string
 }));
@@ -567,7 +573,6 @@ const localizedSelfieGalleryImages: any = localizeGalleryImages(selfieImages.gal
 const localizedSelfieProcessImages: any = localizeGalleryImages(selfieImages.process);
 const localizedServiceImagesAny: any = localizeGalleryImages(serviceImagesAny);
 const localizedCorporateGalleryImages: any = localizeGalleryImages(corporateGalleryImages);
-const selfieProcessIcons = [CalendarIcon, CameraIcon, ImagesIcon, DownloadSimpleIcon];
 const localizedFitnessAudienceImages: any = localizeGalleryImages(fitnessAudienceImages);
 const localizedIdPhotoImage: any = localizeGalleryImages([specialImages.id[0]])[0];
 const localizedHomeCreatingArt: any = localizeGalleryImages(homeImages.creatingArt);
@@ -760,6 +765,30 @@ const serviceUpgrades = weddingPage ? weddingCreativeUpgrades[language] : common
 const serviceUpgradesWithLinks = serviceUpgrades.map((item: any) => ({ ...item, linkLabel: item.href?.startsWith("mailto:") ? (de ? "Angebot anfragen" : hu ? "kérj ajánlatot" : "ask for an offer") : (de ? `${item.title} entdecken` : hu ? `${item.title} – részletek` : `Explore ${item.title}`) }));
 const serviceLinks = localizedNav(page.language).flatMap((group) => group.links)
   .filter(([path]) => path !== page.path)
+const selfieUpgradeDescriptions = ko
+  ? ["촬영 전에 메이크업이나 헤어 스타일링을 받아보세요.", "스타일리스트와 상담하고 한층 더 세련된 룩을 완성하세요.", "크리에이티브 팀과 함께 새로운 스타일을 완성하세요."]
+  : {
+    en: ["Have your makeup or hair done before your shoot.", "Consult with our stylist for a polished look.", "Work with our creative team for a complete transformation."],
+    hu: ["Kérj sminket vagy frizurát a fotózás előtt.", "Egyeztess stylistunkkal a kifinomult megjelenésért.", "Dolgozz kreatív csapatunkkal a teljes átalakulásért."],
+    de: ["Lass dich vor dem Shooting schminken oder frisieren.", "Lass dich von unserem Styling-Team für einen stimmigen Look beraten.", "Entwickle mit unserem Kreativteam einen ganz neuen Look."]
+  }[language];
+const selfieLearnMore = ko ? "자세히 보기 (영어)" : de ? "Mehr erfahren" : hu ? "Tudj meg többet" : "Learn more";
+const selfieUpgrades = [
+  ...serviceUpgradesWithLinks.map((item, index) => ({
+    ...item,
+    description: selfieUpgradeDescriptions[index],
+    title: ko ? ["메이크업과 헤어", "스타일링", "전체 크리에이티브 팀"][index] : item.title,
+    priceLabel: ko ? "시작 가격" : item.priceLabel,
+    contact: index === 2,
+    linkLabel: index === 2 ? (ko ? "견적 문의 (영어)" : item.linkLabel) : selfieLearnMore
+  })),
+  {
+    ...selfie.retouching,
+    price: selfie.retouching.price.split(" / ")[0],
+    priceLabel: ko ? "사진 한 장당 가격:" : de ? "Preis pro Foto:" : hu ? "Ár fotónként:" : "Price per photo:",
+    note: ko ? "촬영 후 추가하기" : de ? "Später hinzufügen" : hu ? "Add hozzá utólag" : "Add it after"
+  }
+];
   .slice(0, 4);
 const relatedHref = localizedPath("/packages", language);
 ---
@@ -868,35 +897,20 @@ const relatedHref = localizedPath("/packages", language);
   </>
 ) : isLocalizedRoute("/selfie-studio-budapest") ? (
   <>
+) : isLocalizedRoute("/business-selfie-studio-budapest") ? (
+  <BusinessSelfie page={page}>
+    <SelfieProcess slot="process" id="how-it-works" heading={selfie.processHeading} intro={selfie.processIntro} steps={selfie.processSteps} images={localizedSelfieProcessImages.slice(0, 3)} language={page.language} />
+    <SelfiePricing slot="pricing" language={page.language} heading={selfie.pricesHeading} packages={selfiePackages} cta={priceCardCtas.selfie} showTabs={false} />
+  </BusinessSelfie>
     <ImageHero variant="selfie" headingId="selfie-title" title={selfie.heroHeading} image={localizedSelfieHero} subheading={selfie.heroSubheading} lead={selfie.heroCopy}>
       <a class="button button--dark" data-gtag-event="selfie_booking_click" data-gtag-location="selfie-studio-hero" href={localizedPath("/selfie-booking", page.language)}>{selfie.heroCta}</a>
     </ImageHero>
-    <section id={ko ? "how-it-works" : undefined} class="selfie-process" data-gallery aria-labelledby="selfie-process-title">
-      <h2 id="selfie-process-title">{selfie.processHeading}</h2>
-      <p class="selfie-process__intro">{selfie.processIntro}</p>
-      <ol class="selfie-process__list" role="list">
-        {selfie.processSteps.map(([title, body], index) => {
-          const Icon = selfieProcessIcons[index];
-          return (
-            <li>
-              <span class="selfie-process__icon" aria-hidden="true"><Icon size={20} /></span>
-              <span class="selfie-process__number" aria-hidden="true">{index + 1}</span>
-              <div>
-                <h3>{title}</h3>
-                <p>{body}</p>
-              </div>
-            </li>
-          );
-        })}
-      </ol>
+    <SelfieProcess id={ko ? "how-it-works" : undefined} heading={selfie.processHeading} intro={selfie.processIntro} steps={selfie.processSteps} images={localizedSelfieProcessImages} language={page.language}>
       {ko && <InfoBox class="selfie-process__language-note">
         <p><strong>한국어 안내 및 현장 도움</strong></p>
         <p>현장에서 한국어 안내문을 제공해 드립니다. 직원은 한국어를 구사하지 않지만, 번역 앱을 사용해 기꺼이 도와드리겠습니다. 영어로도 안내해 드릴 수 있습니다.</p>
       </InfoBox>}
-      <div class="selfie-process__images">
-        {localizedSelfieProcessImages.map((image: any, index: number) => <GalleryImage image={image} index={index} className="selfie-process__image" label={de ? `Bild öffnen: ${index + 1}` : hu ? `Kép megnyitása: ${index + 1}` : `Open image ${index + 1}`} />)}
-      </div>
-    </section>
+    </SelfieProcess>
     <section class="selfie-gallery" aria-labelledby="selfie-gallery-title">
       <h2 id="selfie-gallery-title">{selfie.galleryHeading}</h2>
       <HorizontalMasonryGallery {...galleryA11y} images={localizedSelfieGalleryImages} label={de ? "Selfie-Studio-Galerie" : hu ? "Szelfi stúdió galéria" : "Selfie studio gallery"} />
@@ -927,13 +941,12 @@ const relatedHref = localizedPath("/packages", language);
         <a class="button button--dark" data-gtag-event="selfie_booking_click" data-gtag-location="selfie-christmas" href={localizedPath("/selfie-booking", page.language)}>{ko ? "크리스마스 셀프 촬영 예약" : de ? "Weihnachts-Selfie buchen" : hu ? "Karácsonyi szelfifotózás foglalása" : "Book a Christmas Selfie Session"}</a>
       </div>
     </section>
-    <section id={ko ? "prices" : "selfie-pricing"} class="selfie-prices" aria-labelledby="selfie-prices-title">
-      <PriceSection className="selfie-prices__packages" gridClassName="selfie-prices__grid" heading={selfie.pricesHeading} headingId="selfie-prices-title" packages={selfiePackages} cta={priceCardCtas.selfie}>
-        {!ko && <PricingTabs slot="tabs" language={page.language} active="selfie" />}
-      </PriceSection>
-      <InfoBox class="selfie-group-info"><p>{selfie.groupInfo}</p></InfoBox>
-    </section>
-    <ExtrasSection heading={ko ? "추가 서비스" : de ? "Zusatzleistungen" : hu ? "kiegészítő szolgáltatások" : "upgrade your shoot"} intro={[ko ? "셀프 촬영에 추가 서비스를 이용해 보세요." : de ? "Mach mehr aus deiner Selfie-Session." : hu ? "Emeld új szintre a szelfifotózásodat!" : "Take your selfie session to the next level." ]} items={ko ? serviceUpgradesWithLinks.map((item: any, index: number) => ({ ...item, title: ["메이크업과 헤어", "스타일링", "전체 크리에이티브 팀"][index], priceLabel: "시작 가격", linkLabel: index === 2 ? "이메일 문의 (영어)" : "자세히 보기 (영어)" })) : serviceUpgradesWithLinks} showLinks headingId="selfie-extras-title">
+    <SelfiePricing language={page.language} heading={selfie.pricesHeading} packages={selfiePackages} cta={priceCardCtas.selfie} />
+    <p class="selfie-pricing-related">
+      <a class="text-link" href={businessSelfieHref} lang={ko ? "en" : undefined}>{ko ? "Business Selfie Sessions (영어)" : businessSelfieLabel} <span aria-hidden="true">→</span></a>
+    </p>
+    <SelfieGiftBanner language={page.language} />
+    <ExtrasSection heading={ko ? "추가 서비스" : de ? "Zusatzleistungen" : hu ? "kiegészítő szolgáltatások" : "upgrade your shoot"} intro={[ko ? "셀프 촬영에 추가 서비스를 이용해 보세요." : de ? "Mach mehr aus deiner Selfie-Session." : hu ? "Emeld új szintre a szelfifotózásodat!" : "Take your selfie session to the next level." ]} items={selfieUpgrades} className="selfie-upgrades" showLinks headingId="selfie-extras-title">
       <div class="selfie-extras-contact">
         <p>{ko ? "메이크업이나 스타일링이 필요하시면 문의해 주세요." : de ? "Schreib uns, wenn du Make-up oder Styling dazubuchen möchtest!" : hu ? "Írj nekünk, ha sminket vagy stylingot szeretnél!" : "Message us if you’d like make-up or styling!"}</p>
         {ko ? <a class="button button--secondary" href={`mailto:${site.email}`}>이메일 문의 (영어)</a> : <button class="button button--secondary" type="button" data-site-contact-open aria-controls="site-contact-modal" data-gtag-event="contact_click" data-gtag-location="selfie-extras">{de ? "Kontakt aufnehmen" : hu ? "írj nekünk" : "contact us"}</button>}
@@ -1372,6 +1385,7 @@ const relatedHref = localizedPath("/packages", language);
 ) : page.section === "booking" ? (
   <>
     <PageHero variant="service" headingId="booking-title" title={page.h1} description={naturalGerman([de ? "Im Aether Art Space bieten wir faire Preise, damit du dich auf das Wichtigste konzentrieren kannst: die Kreativität hinter deinem Shooting." : hu ? "Az Aether Art Space-ben igyekszünk elérhető árakat kínálni, hogy te az igazán fontos dolgokra koncentrálhass – a fotózás mögötti kreativitásra." : "At aether art space, we offer fair and affordable pricing, so you can focus on what matters most – the creativity behind your shoot.", de ? "Unser Studio unterstützt deinen kreativen Prozess mit flexiblen Paketen für Models, Fotograf:innen und Unternehmen." : hu ? "Stúdiónk úgy van kialakítva, hogy támogassa a kreatív folyamatot, rugalmas csomagokat kínálva, amelyek különböző igényekhez igazodnak, legyen szó modellről, fotósról vagy vállalkozásról, aki lenyűgöző vizuális anyagot szeretne készíteni." : "Our studio is designed to elevate the creative process, with flexible packages that cater to different needs, whether you're a model, photographer, or business looking to capture stunning visuals.", de ? "Vor Ort findest du außerdem Mietkameras, Kleidung, Film und weitere Extras, die deine Vision zum Leben erwecken." : hu ? "Ezen kívül számos kiegészítőt kínálunk helyben, kizárólag a budapesti stúdiónkban, mint például analóg fényképezőgép bérlés, ruhák, filmek és még sok más, hogy segítsünk életre kelteni a víziódat." : "We also offer a variety of extras on-site exclusive to our studio in Budapest, including analogue camera rentals, clothing, film, and more, to help bring your vision to life."])}/>
+      <p class="corporate-selfie-link"><a class="text-link" href={businessSelfieHref}>{businessSelfieLabel}</a></p>
       <PriceSection id="studio-pricing" className="booking-price-section booking-price-section--with-upgrades" gridClassName="booking-price-grid" packages={bookingPackages} headingId="booking-prices-title" ariaLabel={de ? "Studio-Mietpreise" : hu ? "Stúdióbérlés árak" : "Studio rental rates"} cta={priceCardCtas.studio}>
       <PricingTabs slot="tabs" language={page.language} active="studio" />
     </PriceSection>

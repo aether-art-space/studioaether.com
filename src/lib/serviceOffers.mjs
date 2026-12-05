@@ -2,6 +2,7 @@ import { site } from "../data/routes.mjs";
 import { studioPricing } from "../data/studioPricing.mjs";
 import { bookingExtrasFor } from "../data/bookingExtras.mjs";
 import { idPhotoPricing } from "../data/idPhotoPricing.mjs";
+import { koreanSelfie } from "../data/koreanSelfie.mjs";
 import {
   selfieContent, residentArtistContent, modelsContent, packagesContent, commonUpgrades, weddingCreativeUpgrades,
   serviceContent, mentoringContent, photoPackageSets, equipmentCaptions, propsContent
@@ -63,7 +64,9 @@ export function serviceOffersFor(page, { origin = site.domain } = {}) {
       offer.price = parsed.amount;
       offer.priceCurrency = "HUF";
     }
-    if (parsed.hourly) {
+    if (/\/\s*(?:person|fő|1인)\s*\/\s*(?:hour|stunde|óra|시간)/i.test(unitSource)) {
+      offer.priceSpecification = { "@type": "UnitPriceSpecification", price: parsed.amount, priceCurrency: "HUF", unitText: "person-hour" };
+    } else if (parsed.hourly) {
       offer.priceSpecification = {
         "@type": "UnitPriceSpecification",
         ...(parsed.from || parsed.max ? { minPrice: parsed.amount, ...(parsed.max ? { maxPrice: parsed.max } : {}) } : { price: parsed.amount }),
@@ -82,14 +85,14 @@ export function serviceOffersFor(page, { origin = site.domain } = {}) {
     price: item.price, anchor, service: serviceName
   }));
 
-  // The Korean pilot displays only session prices and retouching, not the
-  // broader creative extras advertised on the full shared selfie page.
   if (page.language === "ko") {
     if (path === "/ko/selfie-studio-budapest") {
-      const names = ["30분 셀프 촬영", "60분 셀프 촬영", "사진 보정"];
-      selfieContent.en.prices.forEach(([name, , price], index) => add({
-        name: names[index] || name, price, anchor: "prices", service: "셀프사진관"
+      const names = ["30분 셀프 촬영", "60분 셀프 촬영", koreanSelfie.prices[2][0]];
+      selfieContent.en.prices.forEach(([, , price], index) => add({
+        name: names[index], price, anchor: "prices", service: "셀프사진관"
       }));
+      const { title, description } = koreanSelfie.retouching;
+      add({ name: title, description, price: selfieContent.en.retouching.price, anchor: "selfie-extras-title" });
     }
     return offers;
   }
@@ -105,10 +108,13 @@ export function serviceOffersFor(page, { origin = site.domain } = {}) {
     }));
   }
 
-  if (route("/selfie-studio-budapest")) {
+  if (route("/selfie-studio-budapest") || route("/business-selfie-studio-budapest")) {
     const content = selfieContent[lang];
     (content?.prices || []).forEach(([name, details, price]) => add({ name, description: (details || []).join("; "), price, anchor: "selfie-prices-title", service: "Self-service photography studio" }));
-
+    if (route("/selfie-studio-budapest")) {
+      const { title, description, price } = content.retouching;
+      add({ name: title, description, price, anchor: "selfie-extras-title" });
+    }
   }
   if (route("/packages")) addPackages(packagesContent[lang]?.packages, null, "Studio photoshoot package");
   if (route("/photographers-budapest")) addPackages(residentArtistContent.photographers[lang]?.packages, "", "Photoshoot with resident photographer");
