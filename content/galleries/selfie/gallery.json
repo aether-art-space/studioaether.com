@@ -1,6 +1,12 @@
 {
   "defaultAlt": "Selfie studio portrait at aether art space",
   "images": {
+    "00-01-floral-candle-portrait.jpg": {
+      "alt": "Woman in a floral crown holding a lit candle"
+    },
+    "00-02-family-christmas-portrait.jpg": {
+      "alt": "Family exchanging a gift beside a decorated Christmas tree"
+    },
     "01-gallery-01.jpg": {
       "legacySource": "/images/selfie/gallery-01.jpg",
       "alt": "Selfie studio portrait",

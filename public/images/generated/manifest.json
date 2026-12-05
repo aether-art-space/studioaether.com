@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-06T07:36:51.527Z",
+  "generatedAt": "2026-12-05T11:09:45.358Z",
   "images": {
     "/images/equipment/A7301405.jpg": {
       "source": "/images/equipment/A7301405.jpg",
@@ -54190,3 +54190,145 @@
   },
   "unusedSources": []
 }
+    },
+    "/images/galleries/selfie/00-01-floral-candle-portrait.jpg": {
+      "source": "/images/galleries/selfie/00-01-floral-candle-portrait.jpg",
+      "width": 2768,
+      "height": 4160,
+      "alpha": false,
+      "hash": "90ca730082",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/galleries/selfie/00-01-floral-candle-portrait--320w--90ca730082.webp",
+            "width": 320,
+            "height": 481,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/galleries/selfie/00-01-floral-candle-portrait--480w--90ca730082.webp",
+            "width": 480,
+            "height": 721,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/galleries/selfie/00-01-floral-candle-portrait--640w--90ca730082.webp",
+            "width": 640,
+            "height": 962,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/galleries/selfie/00-01-floral-candle-portrait--960w--90ca730082.webp",
+            "width": 960,
+            "height": 1443,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/galleries/selfie/00-01-floral-candle-portrait--1280w--90ca730082.webp",
+            "width": 1280,
+            "height": 1924,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/galleries/selfie/00-01-floral-candle-portrait--1596w--90ca730082.webp",
+            "width": 1596,
+            "height": 2399,
+            "alpha": false
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/galleries/selfie/00-01-floral-candle-portrait--thumb-160--90ca730082.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/galleries/selfie/00-01-floral-candle-portrait--thumb-320--90ca730082.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/galleries/selfie/00-01-floral-candle-portrait--full--90ca730082.webp",
+          "width": 1596,
+          "height": 2399,
+          "alpha": false
+        }
+      }
+    },
+    "/images/galleries/selfie/00-02-family-christmas-portrait.jpg": {
+      "source": "/images/galleries/selfie/00-02-family-christmas-portrait.jpg",
+      "width": 2768,
+      "height": 4160,
+      "alpha": false,
+      "hash": "ce62279691",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/galleries/selfie/00-02-family-christmas-portrait--320w--ce62279691.webp",
+            "width": 320,
+            "height": 481,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/galleries/selfie/00-02-family-christmas-portrait--480w--ce62279691.webp",
+            "width": 480,
+            "height": 721,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/galleries/selfie/00-02-family-christmas-portrait--640w--ce62279691.webp",
+            "width": 640,
+            "height": 962,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/galleries/selfie/00-02-family-christmas-portrait--960w--ce62279691.webp",
+            "width": 960,
+            "height": 1443,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/galleries/selfie/00-02-family-christmas-portrait--1280w--ce62279691.webp",
+            "width": 1280,
+            "height": 1924,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/galleries/selfie/00-02-family-christmas-portrait--1596w--ce62279691.webp",
+            "width": 1596,
+            "height": 2399,
+            "alpha": false
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/galleries/selfie/00-02-family-christmas-portrait--thumb-160--ce62279691.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/galleries/selfie/00-02-family-christmas-portrait--thumb-320--ce62279691.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/galleries/selfie/00-02-family-christmas-portrait--full--ce62279691.webp",
+          "width": 1596,
+          "height": 2399,
+          "alpha": false
+        }
+      }
