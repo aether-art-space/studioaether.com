@@ -54328,6 +54328,254 @@
           "alpha": false
         }
       }
+    },
+    "/images/selfie-business/employee-selfie-gift-voucher-en.webp": {
+      "source": "/images/selfie-business/employee-selfie-gift-voucher-en.webp",
+      "width": 1000,
+      "height": 750,
+      "alpha": false,
+      "hash": "ee2f872b88",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/selfie-business/employee-selfie-gift-voucher-en--320w--ee2f872b88.webp",
+            "width": 320,
+            "height": 240,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/selfie-business/employee-selfie-gift-voucher-en--480w--ee2f872b88.webp",
+            "width": 480,
+            "height": 360,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/selfie-business/employee-selfie-gift-voucher-en--640w--ee2f872b88.webp",
+            "width": 640,
+            "height": 480,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/selfie-business/employee-selfie-gift-voucher-en--960w--ee2f872b88.webp",
+            "width": 960,
+            "height": 720,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/selfie-business/employee-selfie-gift-voucher-en--1000w--ee2f872b88.webp",
+            "width": 1000,
+            "height": 750,
+            "alpha": false
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/selfie-business/employee-selfie-gift-voucher-en--thumb-160--ee2f872b88.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/selfie-business/employee-selfie-gift-voucher-en--thumb-320--ee2f872b88.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/selfie-business/employee-selfie-gift-voucher-en--full--ee2f872b88.webp",
+          "width": 1000,
+          "height": 750,
+          "alpha": false
+        }
+      }
+    },
+    "/images/selfie-business/employee-selfie-gift-voucher.webp": {
+      "source": "/images/selfie-business/employee-selfie-gift-voucher.webp",
+      "width": 1000,
+      "height": 750,
+      "alpha": false,
+      "hash": "a70c890bf1",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/selfie-business/employee-selfie-gift-voucher--320w--a70c890bf1.webp",
+            "width": 320,
+            "height": 240,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/selfie-business/employee-selfie-gift-voucher--480w--a70c890bf1.webp",
+            "width": 480,
+            "height": 360,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/selfie-business/employee-selfie-gift-voucher--640w--a70c890bf1.webp",
+            "width": 640,
+            "height": 480,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/selfie-business/employee-selfie-gift-voucher--960w--a70c890bf1.webp",
+            "width": 960,
+            "height": 720,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/selfie-business/employee-selfie-gift-voucher--1000w--a70c890bf1.webp",
+            "width": 1000,
+            "height": 750,
+            "alpha": false
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/selfie-business/employee-selfie-gift-voucher--thumb-160--a70c890bf1.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/selfie-business/employee-selfie-gift-voucher--thumb-320--a70c890bf1.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/selfie-business/employee-selfie-gift-voucher--full--a70c890bf1.webp",
+          "width": 1000,
+          "height": 750,
+          "alpha": false
+        }
+      }
+    },
+    "/images/selfie-business/selfie-gift-voucher-envelope.webp": {
+      "source": "/images/selfie-business/selfie-gift-voucher-envelope.webp",
+      "width": 600,
+      "height": 600,
+      "alpha": true,
+      "hash": "f5c6d32162",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/selfie-business/selfie-gift-voucher-envelope--320w--f5c6d32162.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": true
+          },
+          {
+            "src": "/images/generated/selfie-business/selfie-gift-voucher-envelope--480w--f5c6d32162.webp",
+            "width": 480,
+            "height": 480,
+            "alpha": true
+          },
+          {
+            "src": "/images/generated/selfie-business/selfie-gift-voucher-envelope--600w--f5c6d32162.webp",
+            "width": 600,
+            "height": 600,
+            "alpha": true
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/selfie-business/selfie-gift-voucher-envelope--thumb-160--f5c6d32162.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": true
+          },
+          {
+            "src": "/images/generated/selfie-business/selfie-gift-voucher-envelope--thumb-320--f5c6d32162.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": true
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/selfie-business/selfie-gift-voucher-envelope--full--f5c6d32162.webp",
+          "width": 600,
+          "height": 600,
+          "alpha": true
+        }
+      }
+    },
+    "/images/selfie-business/selfie-team-building.webp": {
+      "source": "/images/selfie-business/selfie-team-building.webp",
+      "width": 1000,
+      "height": 750,
+      "alpha": false,
+      "hash": "fb626e07e1",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/selfie-business/selfie-team-building--320w--fb626e07e1.webp",
+            "width": 320,
+            "height": 240,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/selfie-business/selfie-team-building--480w--fb626e07e1.webp",
+            "width": 480,
+            "height": 360,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/selfie-business/selfie-team-building--640w--fb626e07e1.webp",
+            "width": 640,
+            "height": 480,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/selfie-business/selfie-team-building--960w--fb626e07e1.webp",
+            "width": 960,
+            "height": 720,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/selfie-business/selfie-team-building--1000w--fb626e07e1.webp",
+            "width": 1000,
+            "height": 750,
+            "alpha": false
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/selfie-business/selfie-team-building--thumb-160--fb626e07e1.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/selfie-business/selfie-team-building--thumb-320--fb626e07e1.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/selfie-business/selfie-team-building--full--fb626e07e1.webp",
+          "width": 1000,
+          "height": 750,
+          "alpha": false
+        }
+      }
     }
   },
   "unusedSources": []
