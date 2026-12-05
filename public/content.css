@@ -1478,7 +1478,11 @@ summary { cursor: pointer; font: var(--font-card-title); }
 .service-upgrades { max-width: var(--content-max); padding-top: 32px; text-align: center; background: var(--paper); color: var(--ink); }
 .service-upgrades > p { margin-bottom: 0; }
 .service-upgrade-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
-@media (min-width: 901px) {
+.selfie-upgrades .service-upgrade-grid { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 560px) {
+  .selfie-upgrades .service-upgrade-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
   .selfie-upgrades .service-upgrade-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 .service-upgrade-grid article { display: flex; aspect-ratio: auto; min-width: 0; min-height: 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; overflow: hidden; padding: 34px 30px; border: 1px solid rgba(28, 27, 26, .1); border-radius: 20px; background: var(--paper); box-shadow: 0 9px 18px rgba(0, 0, 0, .055); text-align: left; transition: transform 180ms ease, box-shadow 180ms ease; }
