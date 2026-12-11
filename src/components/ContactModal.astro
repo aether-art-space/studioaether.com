@@ -1,11 +1,11 @@
 ---
+import { web3FormsAccessKey } from "../lib/web3forms.mjs";
 import { absoluteUrl } from "../lib/site.mjs";
 
 const { page } = Astro.props;
 const hu = page.language === "hu";
 const de = page.language === "de";
 const copy = de ? { title: "Schreib uns", close: "Schließen", subject: "Neue Nachricht über die aether Website", name: "Name", email: "E-Mail", message: "Nachricht", send: "Nachricht senden" } : hu ? { title: "Írj nekünk", close: "Bezárás", subject: "Új kapcsolatfelvétel az aether weboldaláról", name: "Név", email: "E-mail", message: "Üzenet", send: "Üzenet küldése" } : { title: "Send us a message", close: "Close", subject: "New contact from the aether website", name: "Name", email: "Email", message: "Message", send: "Send message" };
-const web3FormsAccessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY || "eb32865d-ef18-44d3-bdcf-6bb6eb19ae2a";
 const contactSuccessUrl = `${absoluteUrl(page.path)}?site-contact=success#site-contact-form`;
 ---
 <dialog class="contact-modal site-contact-modal" id="site-contact-modal" data-site-contact-modal aria-labelledby="site-contact-modal-title">

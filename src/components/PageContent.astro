@@ -3,13 +3,14 @@ import { koreanSelfie } from "../data/koreanSelfie.mjs";
 import { idPhotoPricing } from "../data/idPhotoPricing.mjs";
 import { bookingExtrasFor } from "../data/bookingExtras.mjs";
 import { studioPriceLabels } from "../data/studioPricing.mjs";
-import { faqGroupsFor, introFor, site, localizedNav, localizedPath, naturalGerman } from "../lib/site.mjs";
 import { homeContent, studioContent, studioImages, studioGalleryImages, studioBackdropImages, selfieContent, selfieImages, equipmentContent, equipmentImages, equipmentCaptions, propsContent, propsImages, propsCaptions, residentArtistContent, residentArtistImages, modelsContent, modelImages, modelDigitalsGuideContent, packagesContent, photoPackageSets, commonUpgrades, weddingCreativeUpgrades, serviceContent, serviceImages, corporateGalleryImages, specialContent, specialImages, mentoringContent, mentoringImages, seasonalContent, seasonalImages, profileContent, profileImages, postBookingContent, selfiePostBookingContent, weddingContent, weddingContentCreation, weddingCategoryGalleries, weddingImages, weddingSectionImages, legalContent, homeImages } from "../data/content.mjs";
+import { faqGroupsFor, giftCardFaq, introFor, site, localizedNav, localizedPath, naturalGerman } from "../lib/site.mjs";
 import ArtistCard from "./ArtistCard.astro";
 import BusinessSelfie from "./BusinessSelfie.astro";
 import SelfieProcess from "./SelfieProcess.astro";
 import SelfiePricing from "./SelfiePricing.astro";
 import SelfieGiftBanner from "./SelfieGiftBanner.astro";
+import StudioGiftPromo from "./StudioGiftPromo.astro";
 import CircularCard from "./CircularCard.astro";
 import ExtrasCard from "./ExtrasCard.astro";
 import GalleryLightbox from "./GalleryLightbox.astro";
@@ -152,11 +153,14 @@ const modelDigitalsGuideImage = specialImages.modelCard;
 const modelDigitalsPackages = (photoPackageSets as any).models[language];
 const modelDetails = specialType === "models" ? specialPageAny.sections.slice(0, -1) : [];
 const modelFaceCard = specialType === "models" ? specialPageAny.sections.at(-1) : null;
-const specialFaq = specialType === "models" && specialPageAny?.faq?.length
+const specialFaqItems = specialType === "models" && specialPageAny?.faq?.length
   ? specialPageAny.faq.map((item: any[], index: number) => index === specialPageAny.faq.length - 1
     ? [item[0], [{ type: "paragraph", text: item[1] }, { type: "link", text: de ? "Vollständiger Vorbereitungsguide" : hu ? "Teljes felkészülési útmutató" : "Full preparation guide", href: localizedPath("/model-digitals-preparation", language), className: "button button--secondary" }]]
     : item)
   : specialPageAny?.faq;
+const specialFaq = specialType === "glamour" || specialType === "models"
+  ? [...(specialFaqItems ?? []), giftCardFaq(language, specialType)]
+  : specialFaqItems;
 const isIdPhoto = isLocalizedRoute("/id-photo");
 const formatIdPhotoPrice = (amount: number) => {
   const formatted = new Intl.NumberFormat("en-US").format(amount).replace(/,/g, de ? "." : hu ? " " : ",");
@@ -1325,6 +1329,7 @@ const relatedHref = localizedPath("/packages", language);
     {specialType === "models" && modelFaceCard && <section class="model-face-card-section" aria-label={de ? "Kostenlose PDF-Modelkarte" : hu ? "Digitális modell-kártya" : "Free PDF face-card"}><GalleryImage image={de ? { ...specialImages.modelCard, alt: "digitale Modelkarte als PDF" } : specialImages.modelCard} className="model-face-card-section__image" label={de ? "Kostenlose PDF-Modelkarte öffnen" : hu ? "Digitális modell-kártya megnyitása" : "Open free PDF face-card"} /><div class="model-face-card-section__copy"><h2>{modelFaceCard[0]}</h2><p>{modelFaceCard[1]}</p></div></section>}
     {specialType === "glamour" && <section class="service-section service-special-sections glamour-details"><div class="glamour-details-grid">{specialPageAny.sections.map((item: string[]) => <div class="service-info"><h3>{item[0]}</h3><p>{item[1]}</p></div>)}</div></section>}
     <PriceSection heading={specialPageAny.packageHeading} lead={specialPageAny.packageLead} packages={specialPackages} includesLabel={de ? "Im Paket enthalten:" : hu ? "A csomag tartalma:" : "This package includes:"} headingId="special-packages-title" cta={priceCardCtas.contact} />
+    {specialType && <SelfieGiftBanner language={language} photoshoot={specialType} />}
     {specialType !== "pet" && <ExtrasSection heading={de ? "Zusatzleistungen" : hu ? "kiegészítő szolgáltatások" : "upgrade your shoot"} intro={[de ? "Buche unser komplettes Kreativteam" : hu ? "vedd igénybe teljes kreatív csapatunkat" : "use our entire creative team", de ? "Buche alles bequem in einem Schritt" : hu ? "foglalj le mindent egyszerre fotózásodhoz" : "save the hassle and book everything in one go"]} items={commonUpgrades[language]} headingId="special-extras-title" />}
     <StudioSection heading={specialPageAny.studioHeading} intro={specialPageAny.studioIntro} bullets={specialPageAny.studioBullets} tail={specialPageAny.studioTail} imageSrc={studioSectionImage} imageAlt={studioSectionImageAlt} emphasizeBulletLeadins />
     <ServiceTestimonials language={language} service={specialType!} />
@@ -1350,6 +1355,7 @@ const relatedHref = localizedPath("/packages", language);
       <HorizontalMasonryGallery {...galleryA11y} images={localizedServiceImagesAny} label={de ? "Porträtfotografie-Galerie" : hu ? "Portréfotózási galéria" : "Portrait photography gallery"} />
       </section>
       <PriceSection note={servicePageAny.firstTimers} heading={servicePageAny.packageHeading} lead={servicePageAny.packageLead} packages={servicePackages} includesLabel={de ? "Im Paket enthalten:" : hu ? "A csomag tartalma:" : "This package includes:"} headingId="portrait-packages-title" cta={priceCardCtas.contact} />
+      <SelfieGiftBanner language={language} photoshoot="portrait" />
       <ExtrasSection heading={de ? "Zusatzleistungen" : hu ? "kiegészítő szolgáltatások" : "upgrade your shoot"} intro={[de ? "Buche unser komplettes Kreativteam" : hu ? "vedd igénybe teljes kreatív csapatunkat" : "use our entire creative team", de ? "Buche alles bequem in einem Schritt" : hu ? "foglalj le mindent egyszerre fotózásodhoz" : "save the hassle and book everything in one go"]} items={serviceUpgradesWithLinks} showLinks headingId="portrait-extras-title" />
     </>}
     {serviceType === "fitness" && <>
@@ -1358,6 +1364,7 @@ const relatedHref = localizedPath("/packages", language);
       </section>
       <section class="service-section service-section--audience"><h2>{servicePageAny.audienceHeading}</h2><p>{servicePageAny.audienceIntro}</p><div class="service-audience-grid">{servicePageAny.audience.map((item: string[], index: number) => <article><ResponsiveImage image={{ ...localizedFitnessAudienceImages[index], width: 258, height: 258, sizes: "(min-width: 1200px) 20vw, (min-width: 761px) 32vw, 100vw" }} role="card" loading="lazy" /><h3>{item[0]}</h3><p>{item[1]}</p></article>)}</div></section>
       <PriceSection heading={servicePageAny.packageHeading} lead={servicePageAny.packageLead} packages={servicePageAny.packages} includesLabel={de ? "Im Paket enthalten:" : hu ? "A csomag tartalma:" : "This package includes:"} headingId="fitness-packages-title" cta={priceCardCtas.contact} />
+      <SelfieGiftBanner language={language} photoshoot="fitness" />
       <ExtrasSection heading={servicePageAny.upgradesHeading} intro={[servicePageAny.upgradesSubheading, servicePageAny.upgradesIntro]} items={serviceUpgrades} headingId="fitness-extras-title" />
     </>}
     {serviceType === "corporate" && <>
@@ -1391,6 +1398,7 @@ const relatedHref = localizedPath("/packages", language);
       <PriceSection id="studio-pricing" className="booking-price-section booking-price-section--with-upgrades" gridClassName="booking-price-grid" packages={bookingPackages} headingId="booking-prices-title" ariaLabel={de ? "Studio-Mietpreise" : hu ? "Stúdióbérlés árak" : "Studio rental rates"} cta={priceCardCtas.studio}>
       <PricingTabs slot="tabs" language={page.language} active="studio" />
     </PriceSection>
+    <StudioGiftPromo language={page.language} />
     <UpgradeSection items={packagesContent[language].upgrades} cardsOnly ariaLabel={de ? "Zusatzleistungen" : hu ? "Kiegészítő szolgáltatások" : "Upgrade options"} />
     <InfoBox class="booking-note">
       <ul>

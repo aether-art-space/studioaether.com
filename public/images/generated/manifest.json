@@ -54576,6 +54576,106 @@
           "alpha": false
         }
       }
+    },
+    "/images/gift-cards/photoshoot-gift-voucher-envelope.webp": {
+      "source": "/images/gift-cards/photoshoot-gift-voucher-envelope.webp",
+      "width": 600,
+      "height": 600,
+      "alpha": true,
+      "hash": "c36fd209cd",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/gift-cards/photoshoot-gift-voucher-envelope--320w--c36fd209cd.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": true
+          },
+          {
+            "src": "/images/generated/gift-cards/photoshoot-gift-voucher-envelope--480w--c36fd209cd.webp",
+            "width": 480,
+            "height": 480,
+            "alpha": true
+          },
+          {
+            "src": "/images/generated/gift-cards/photoshoot-gift-voucher-envelope--600w--c36fd209cd.webp",
+            "width": 600,
+            "height": 600,
+            "alpha": true
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/gift-cards/photoshoot-gift-voucher-envelope--thumb-160--c36fd209cd.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": true
+          },
+          {
+            "src": "/images/generated/gift-cards/photoshoot-gift-voucher-envelope--thumb-320--c36fd209cd.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": true
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/gift-cards/photoshoot-gift-voucher-envelope--full--c36fd209cd.webp",
+          "width": 600,
+          "height": 600,
+          "alpha": true
+        }
+      }
+    },
+    "/images/gift-cards/studio-voucher-envelope.webp": {
+      "source": "/images/gift-cards/studio-voucher-envelope.webp",
+      "width": 360,
+      "height": 360,
+      "alpha": true,
+      "hash": "48b70a6bf3",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/gift-cards/studio-voucher-envelope--320w--48b70a6bf3.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": true
+          },
+          {
+            "src": "/images/generated/gift-cards/studio-voucher-envelope--360w--48b70a6bf3.webp",
+            "width": 360,
+            "height": 360,
+            "alpha": true
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/gift-cards/studio-voucher-envelope--thumb-160--48b70a6bf3.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": true
+          },
+          {
+            "src": "/images/generated/gift-cards/studio-voucher-envelope--thumb-320--48b70a6bf3.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": true
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/gift-cards/studio-voucher-envelope--full--48b70a6bf3.webp",
+          "width": 360,
+          "height": 360,
+          "alpha": true
+        }
+      }
     }
   },
   "unusedSources": []

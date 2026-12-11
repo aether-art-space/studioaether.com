@@ -18,6 +18,8 @@ const widthCandidates = [320, 480, 640, 960, 1280, 1600, 2400];
 const thumbCandidates = [160, 320];
 const supportedExtensions = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif"]);
 const explicitSources = [
+  "/images/gift-cards/photoshoot-gift-voucher-envelope.webp",
+  "/images/gift-cards/studio-voucher-envelope.webp",
   "/images/wix/jpg/logo-full.jpg",
   "/images/selfie/szeged-logo.avif",
   "/images/selfie/szeged-space.avif",

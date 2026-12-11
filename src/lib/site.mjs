@@ -13,6 +13,7 @@ export const sitePath = (path) => {
 };
 
 const germanNavLabels = {
+  "gift cards": "Geschenkgutscheine",
   "photo studio": "Fotostudio", "selfie studio": "Selfie-Studio", "lights & equipment": "Licht & Equipment", "cameras and lenses for rent": "Kameras & Objektive mieten", "furniture & props": "Möbel & Requisiten", "outfits & accessories": "Outfits & Accessoires", "🎄 christmas studio": "🎄 Weihnachtsstudio",
   photographers: "Fotograf:innen", models: "Models", "stylists & brand designers": "Stylist:innen & Brand-Designer:innen", "make-up artists and hair stylists": "Make-up-Artists & Haarstylist:innen",
   "photography packages": "Fotoshooting-Pakete", "wedding photography": "Hochzeitsfotografie", "commercial photography": "Werbefotografie", "corporate photography": "Businessfotografie", "portrait photography": "Porträtfotografie", "fitness and yoga photography": "Fitness- & Yogafotografie", "glamour / boudoir / art photography": "Glamour / Boudoir / Fine Art", "model polaroids / digitals": "Model-Polaroids / Digitals", "pet photography": "Tierfotografie", "ID photo": "Pass- & Ausweisfotos", "🎄 christmas photography": "🎄 Weihnachtsfotografie"
@@ -288,7 +289,40 @@ const faqItemsDe = [
   ["Gibt es Kaffee, Tee und Wasser?", [faqParagraph("Kaffee, Tee und Mineralwasser sind kostenlos verfügbar.")]]
 ];
 
-export const faqItemsFor = (page) => page.language === "de" ? faqItemsDe : page.language === "hu" ? faqItemsHu : faqItemsEn;
+const giftCardFaqCopy = {
+  en: {
+    studio: ["Do you offer gift cards?", "Yes. You can give a private selfie session, a studio membership voucher, or a photoshoot with one of our photographers."],
+    glamour: ["Can I give a glamour or boudoir photoshoot as a gift?", "Yes. Choose a photoshoot gift card, and the recipient can use it for a glamour or boudoir session."],
+    models: ["Can I give a model polaroids session as a gift?", "Yes. The recipient can use a photoshoot gift card for a model polaroids or digitals session."],
+    link: "View gift cards"
+  },
+  hu: {
+    studio: ["Lehet ajándékutalványt vásárolni?", "Igen. Ajándékozhatsz privát szelfifotózást, stúdiótagságot vagy fotózást az egyik fotósunkkal."],
+    glamour: ["Ajándékozhatok glamour- vagy boudoirfotózást?", "Igen. A fotózás-ajándékutalványt a megajándékozott glamour- vagy boudoirfotózásra is beválthatja."],
+    models: ["Ajándékozhatok modellpolaroid-fotózást?", "Igen. A megajándékozott a fotózás-ajándékutalványt modellpolaroid vagy digitals fotózásra is beválthatja."],
+    link: "Ajándékutalványok megtekintése"
+  },
+  de: {
+    studio: ["Bietet ihr Geschenkgutscheine an?", "Ja. Du kannst ein privates Selfie-Shooting, eine Studiomitgliedschaft oder ein Fotoshooting mit unserem Team verschenken."],
+    glamour: ["Kann ich ein Glamour- oder Boudoir-Shooting verschenken?", "Ja. Die beschenkte Person kann einen Fotoshooting-Gutschein für ein Glamour- oder Boudoir-Shooting einlösen."],
+    models: ["Kann ich ein Model-Polaroid-Shooting verschenken?", "Ja. Die beschenkte Person kann einen Fotoshooting-Gutschein für Model-Polaroids oder Digitals einlösen."],
+    link: "Geschenkgutscheine ansehen"
+  }
+};
+
+export function giftCardFaq(language, service) {
+  const copy = giftCardFaqCopy[language] ?? giftCardFaqCopy.en;
+  const [question, text] = copy[service];
+  return [question, [
+    { type: "paragraph", text },
+    { type: "link", text: copy.link, href: localizedPath("/gift-cards", language), className: "text-link" }
+  ]];
+}
+
+export const faqItemsFor = (page) => {
+  const items = page.language === "de" ? faqItemsDe : page.language === "hu" ? faqItemsHu : faqItemsEn;
+  return [...items.slice(0, 15), giftCardFaq(page.language, "studio"), ...items.slice(15)];
+};
 
 export const faqGroupsFor = (page) => {
   const headings = page.language === "de"
@@ -296,7 +330,7 @@ export const faqGroupsFor = (page) => {
     : page.language === "hu"
     ? ["Az Aether Art Space stúdióról", "Felszerelés és technikai adatok", "Kellékek, ruhák és styling", "Foglalás és árak", "Rezidens művészek és szolgáltatások", "Kényelem"]
     : ["About aether art space studio", "Equipment & Technical", "Props, Wardrobe & Styling", "Booking & Pricing", "Resident Artists & Services", "Facilities & Comfort"];
-  const ranges = [[0, 5], [5, 8], [8, 11], [11, 15], [15, 16], [16, 21]];
+  const ranges = [[0, 5], [5, 8], [8, 11], [11, 16], [16, 17], [17, 22]];
   const items = faqItemsFor(page);
   return headings.map((heading, index) => [naturalGerman(heading), naturalGerman(items.slice(ranges[index][0], ranges[index][1]))]);
 };
