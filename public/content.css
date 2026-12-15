@@ -1378,6 +1378,9 @@ summary { cursor: pointer; font: var(--font-card-title); }
 .service-note--glamour { max-width: var(--content-max); margin: 0 auto; padding: 28px 24px 14px; }
 .service-package-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto minmax(auto, 1fr); grid-auto-rows: auto; gap: 12px; margin-top: 36px; }
 .service-package-grid--corporate { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (min-width: 701px) {
+  .service-package-grid--corporate .price-card__features { margin-right: -28px; margin-left: -28px; }
+}
 .service-package { display: flex; min-height: 350px; flex-direction: column; padding: 28px 22px; background: var(--ink); color: var(--paper); }
 .service-package h3 { margin: 0 0 16px; font: 400 30px/1.06 var(--serif); }
 .service-package p { margin: 0 0 20px; font: var(--text-small); }
