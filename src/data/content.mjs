@@ -2019,6 +2019,21 @@ export const weddingImages = [
   { src: "/images/wix/wedding/wedding-08.jpg", width: 1000, height: 1500, alt: "Wedding portrait photography" }
 ];
 
+export const weddingSecondTestimonial = {
+  hu: {
+    name: "Dóra és Ádám",
+    text: "Először a jegyesfotózásunkon voltunk Alexandránál, aztán a kismama- és a családi képeinket is vele készítettük – és nem is volt kérdés, hogy újra őt választjuk. ❤️\n\nA fotózás mindig nagyon jó hangulatban telik: profi, kedves és közvetlen; úgy irányít, hogy közben egyáltalán nem érezzük magunkat feszengve. Pedig én egyáltalán nem szeretek kamera előtt lenni, nála mégis teljesen természetesen éreztem magam.\n\nNagyon hálásak vagyunk ezekért az emlékekért, és szívből ajánljuk mindenkinek, aki igazán szép, természetes és különleges képeket szeretne, akár teljesen egyedi, kreatív ötletekkel megvalósítva.\nHa valaki nem csak „szép fotókat”, hanem olyan képeket szeretne, amiknek tényleg történetük és hangulatuk van, akkor biztosan jó helyen jár.\nNekünk nagyon nehéz volt kiválasztani a kedvenceinket, mert szinte minden kép az lett. 🥰"
+  },
+  en: {
+    name: "Dóra & Ádám",
+    text: "We first visited Alexandra for our engagement shoot, and then she took our maternity and family photos too – there was no question that we would choose her again. ❤️\n\nThe shoots are always a wonderful experience: she is professional, kind and approachable, and guides us without ever making us feel awkward. I don't usually like being in front of the camera, yet with her I felt completely at ease.\n\nWe are so grateful for these memories and wholeheartedly recommend her to anyone who wants truly beautiful, natural and distinctive photographs, including unique creative ideas brought to life.\nIf you want more than just beautiful photos – images that really have a story and an atmosphere – you are in the right place.\nIt was so hard to choose our favourites because almost every picture became one. 🥰"
+  },
+  de: {
+    name: "Dóra & Ádám",
+    text: "Zum ersten Mal waren wir für unser Verlobungsshooting bei Alexandra, danach hat sie auch unsere Schwangerschafts- und Familienfotos gemacht – und es stand außer Frage, dass wir uns wieder für sie entscheiden würden. ❤️\n\nDie Shootings finden immer in einer wunderbaren Atmosphäre statt: Sie ist professionell, herzlich und offen und gibt uns so Anleitung, dass wir uns dabei nie unwohl fühlen. Obwohl ich normalerweise überhaupt nicht gern vor der Kamera stehe, habe ich mich bei ihr ganz natürlich gefühlt.\n\nWir sind für diese Erinnerungen sehr dankbar und empfehlen sie allen von Herzen, die sich wirklich schöne, natürliche und besondere Bilder wünschen – auch mit ganz individuellen kreativen Ideen.\nWer nicht nur schöne Fotos möchte, sondern Bilder, die wirklich eine Geschichte und eine besondere Stimmung haben, ist hier genau richtig.\nEs fiel uns sehr schwer, unsere Favoriten auszuwählen, denn fast jedes Bild wurde zu einem. 🥰"
+  }
+};
+
 export const weddingSectionImages = {
   glance: { src: "/images/wedding-glance/couple-among-rocks.jpg", width: 6000, height: 4000, alt: "Bride and groom among rocks beneath a cloudy sky" },
   coverage: [

@@ -1835,6 +1835,18 @@ summary { cursor: pointer; font: var(--font-card-title); }
 .wedding-testimonials h2 { width: min(949px, 100%); margin: 0 auto 10px; font: 400 64px/1 var(--serif); }
 .wedding-testimonials__intro { margin: 0 auto 52px; font: var(--font-body); }
 .wedding-testimonial { display: grid; grid-template-columns: minmax(0, 394px) minmax(0, 558px); align-items: center; gap: 48px; width: min(1000px, 100%); margin: 0 auto; text-align: left; }
+.wedding-testimonial--second { margin-top: 64px; }
+.wedding-testimonials__slides.is-carousel { display: grid; overflow: hidden; }
+.wedding-testimonials__slides.is-carousel > .wedding-testimonial { grid-area: 1 / 1; align-self: center; visibility: hidden; }
+.wedding-testimonials__slides.is-carousel > .wedding-testimonial.is-active { visibility: visible; }
+.wedding-testimonial[hidden], .wedding-testimonials__controls[hidden] { display: none; }
+.wedding-testimonials__slides:has(+ .wedding-testimonials__controls:not([hidden])) .wedding-testimonial--second { margin-top: 0; }
+.wedding-testimonials__controls { display: flex; justify-content: center; align-items: center; gap: 20px; margin-top: 28px; }
+.wedding-testimonials__controls button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid currentColor; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
+.wedding-testimonials__controls button span { font: 32px/1 Georgia, serif; transform: translateY(-2px); }
+.wedding-testimonials__controls button:hover { background: #f5f5f5; }
+.wedding-testimonials__controls button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.wedding-testimonials__counter { min-width: 3em; font: var(--font-body); }
 .wedding-testimonial > .responsive-image { display: block; min-width: 0; }
 .wedding-testimonial img { display: block; width: 100%; height: 552px; border-radius: 20px; object-fit: cover; }
 .wedding-testimonial > div { width: 100%; min-width: 0; box-sizing: border-box; min-height: 0; padding: 48px 44px; border-radius: 20px; background: #f5f5f5; }
