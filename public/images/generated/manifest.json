@@ -54676,6 +54676,77 @@
           "alpha": true
         }
       }
+    },
+    "/images/wedding/wedding-photographers-fp4.webp": {
+      "source": "/images/wedding/wedding-photographers-fp4.webp",
+      "width": 1400,
+      "height": 1758,
+      "alpha": false,
+      "hash": "01677ed263",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/wedding/wedding-photographers-fp4--320w--01677ed263.webp",
+            "width": 320,
+            "height": 402,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding/wedding-photographers-fp4--480w--01677ed263.webp",
+            "width": 480,
+            "height": 603,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding/wedding-photographers-fp4--640w--01677ed263.webp",
+            "width": 640,
+            "height": 804,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding/wedding-photographers-fp4--960w--01677ed263.webp",
+            "width": 960,
+            "height": 1205,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding/wedding-photographers-fp4--1280w--01677ed263.webp",
+            "width": 1280,
+            "height": 1607,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding/wedding-photographers-fp4--1400w--01677ed263.webp",
+            "width": 1400,
+            "height": 1758,
+            "alpha": false
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/wedding/wedding-photographers-fp4--thumb-160--01677ed263.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding/wedding-photographers-fp4--thumb-320--01677ed263.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/wedding/wedding-photographers-fp4--full--01677ed263.webp",
+          "width": 1400,
+          "height": 1758,
+          "alpha": false
+        }
+      }
     }
   },
   "unusedSources": []
