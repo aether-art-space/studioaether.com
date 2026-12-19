@@ -54747,6 +54747,59 @@
           "alpha": false
         }
       }
+    },
+    "/images/studio/nutmeg-67.png": {
+      "source": "/images/studio/nutmeg-67.png",
+      "width": 500,
+      "height": 500,
+      "alpha": false,
+      "hash": "ba284bd25d",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/studio/nutmeg-67--320w--ba284bd25d.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/studio/nutmeg-67--480w--ba284bd25d.webp",
+            "width": 480,
+            "height": 480,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/studio/nutmeg-67--500w--ba284bd25d.webp",
+            "width": 500,
+            "height": 500,
+            "alpha": false
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/studio/nutmeg-67--thumb-160--ba284bd25d.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/studio/nutmeg-67--thumb-320--ba284bd25d.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/studio/nutmeg-67--full--ba284bd25d.webp",
+          "width": 500,
+          "height": 500,
+          "alpha": false
+        }
+      }
     }
   },
   "unusedSources": []
