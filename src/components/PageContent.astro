@@ -1054,7 +1054,7 @@ const relatedHref = localizedPath("/packages", language);
       </section>
       <div class="models-animal__cards">
         {modelPageAny.animals.map((animal: any, index: number) => <article class="model-animal">
-          <ResponsiveImage image={de
+          <ResponsiveImage image={index >= 2 ? { ...modelImages.animals[index], alt: animal.name + (hu ? ", gabonasikló" : de ? ", Kornnatter" : ", corn snake") } : de
             ? { ...modelImages.animals[index], alt: index === 0 ? "Lilith, mexikanische schwarze Königsnatter" : "Gülü, texanische weiße Rattennatter" }
             : hu
               ? { ...modelImages.animals[index], alt: index === 0 ? "Lilith, mexikói fekete királysikló" : "Gülü, texasi fehér patkánysikló" }

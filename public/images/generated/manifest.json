@@ -54800,6 +54800,148 @@
           "alpha": false
         }
       }
+    },
+    "/images/models/nati.jpg": {
+      "source": "/images/models/nati.jpg",
+      "width": 2000,
+      "height": 3000,
+      "alpha": false,
+      "hash": "041707c481",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/models/nati--320w--041707c481.webp",
+            "width": 320,
+            "height": 480,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/models/nati--480w--041707c481.webp",
+            "width": 480,
+            "height": 720,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/models/nati--640w--041707c481.webp",
+            "width": 640,
+            "height": 960,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/models/nati--960w--041707c481.webp",
+            "width": 960,
+            "height": 1440,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/models/nati--1280w--041707c481.webp",
+            "width": 1280,
+            "height": 1920,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/models/nati--1600w--041707c481.webp",
+            "width": 1600,
+            "height": 2400,
+            "alpha": false
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/models/nati--thumb-160--041707c481.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/models/nati--thumb-320--041707c481.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/models/nati--full--041707c481.webp",
+          "width": 1600,
+          "height": 2400,
+          "alpha": false
+        }
+      }
+    },
+    "/images/models/vladimir.jpg": {
+      "source": "/images/models/vladimir.jpg",
+      "width": 1643,
+      "height": 2465,
+      "alpha": false,
+      "hash": "f7e24546e6",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/models/vladimir--320w--f7e24546e6.webp",
+            "width": 320,
+            "height": 480,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/models/vladimir--480w--f7e24546e6.webp",
+            "width": 480,
+            "height": 720,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/models/vladimir--640w--f7e24546e6.webp",
+            "width": 640,
+            "height": 960,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/models/vladimir--960w--f7e24546e6.webp",
+            "width": 960,
+            "height": 1440,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/models/vladimir--1280w--f7e24546e6.webp",
+            "width": 1280,
+            "height": 1920,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/models/vladimir--1599w--f7e24546e6.webp",
+            "width": 1599,
+            "height": 2399,
+            "alpha": false
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/models/vladimir--thumb-160--f7e24546e6.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/models/vladimir--thumb-320--f7e24546e6.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/models/vladimir--full--f7e24546e6.webp",
+          "width": 1599,
+          "height": 2399,
+          "alpha": false
+        }
+      }
     }
   },
   "unusedSources": []
