@@ -54942,6 +54942,77 @@
           "alpha": false
         }
       }
+    },
+    "/images/wedding-testimonials/dora-adam.webp": {
+      "source": "/images/wedding-testimonials/dora-adam.webp",
+      "width": 1600,
+      "height": 1066,
+      "alpha": false,
+      "hash": "2f5be0d41c",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/wedding-testimonials/dora-adam--320w--2f5be0d41c.webp",
+            "width": 320,
+            "height": 213,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-testimonials/dora-adam--480w--2f5be0d41c.webp",
+            "width": 480,
+            "height": 320,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-testimonials/dora-adam--640w--2f5be0d41c.webp",
+            "width": 640,
+            "height": 426,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-testimonials/dora-adam--960w--2f5be0d41c.webp",
+            "width": 960,
+            "height": 640,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-testimonials/dora-adam--1280w--2f5be0d41c.webp",
+            "width": 1280,
+            "height": 853,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-testimonials/dora-adam--1600w--2f5be0d41c.webp",
+            "width": 1600,
+            "height": 1066,
+            "alpha": false
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/wedding-testimonials/dora-adam--thumb-160--2f5be0d41c.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-testimonials/dora-adam--thumb-320--2f5be0d41c.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/wedding-testimonials/dora-adam--full--2f5be0d41c.webp",
+          "width": 1600,
+          "height": 1066,
+          "alpha": false
+        }
+      }
     }
   },
   "unusedSources": []
