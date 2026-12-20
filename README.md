@@ -33,6 +33,8 @@ Use `npm run gallery:sync` only when intentionally refreshing every managed gall
 
 Releases are explicit too. Git is the source of truth, so commit and push source changes before building, then deploy the same commit that was reviewed. The release build creates `dist` first, runs type/route validation and both test suites against that output, then writes an ignored `output/release-manifest.json` containing the commit and a SHA-256 digest of every file in `dist`.
 
+For newsletter sending in Resend, including the correct workspace, key scope, public image requirements, Photographer segment, and API verification, see [`docs/RESEND-NEWSLETTER-RUNBOOK.md`](docs/RESEND-NEWSLETTER-RUNBOOK.md).
+
 ```bash
 # Push the reviewed release commit, then update the remote tracking refs.
 git push origin main

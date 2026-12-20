@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-03T10:44:59.179Z",
+  "generatedAt": "2026-12-05T11:09:45.358Z",
   "images": {
     "/images/equipment/A7301405.jpg": {
       "source": "/images/equipment/A7301405.jpg",
@@ -53415,6 +53415,2169 @@
           "src": "/images/generated/galleries/glamour/05-boudoir-pink-satin--full--1aff39d571.webp",
           "width": 2400,
           "height": 1600,
+          "alpha": false
+        }
+      }
+    },
+    "/images/galleries/portrait/08a-A7309630.jpg": {
+      "source": "/images/galleries/portrait/08a-A7309630.jpg",
+      "width": 4000,
+      "height": 6000,
+      "alpha": false,
+      "hash": "568f8ee427",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/galleries/portrait/08a-A7309630--320w--568f8ee427.webp",
+            "width": 320,
+            "height": 480,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/galleries/portrait/08a-A7309630--480w--568f8ee427.webp",
+            "width": 480,
+            "height": 720,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/galleries/portrait/08a-A7309630--640w--568f8ee427.webp",
+            "width": 640,
+            "height": 960,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/galleries/portrait/08a-A7309630--960w--568f8ee427.webp",
+            "width": 960,
+            "height": 1440,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/galleries/portrait/08a-A7309630--1280w--568f8ee427.webp",
+            "width": 1280,
+            "height": 1920,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/galleries/portrait/08a-A7309630--1600w--568f8ee427.webp",
+            "width": 1600,
+            "height": 2400,
+            "alpha": false
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/galleries/portrait/08a-A7309630--thumb-160--568f8ee427.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/galleries/portrait/08a-A7309630--thumb-320--568f8ee427.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/galleries/portrait/08a-A7309630--full--568f8ee427.webp",
+          "width": 1600,
+          "height": 2400,
+          "alpha": false
+        }
+      }
+    },
+    "/images/galleries/fitness/05a-A7307236.jpg": {
+      "source": "/images/galleries/fitness/05a-A7307236.jpg",
+      "width": 4000,
+      "height": 6000,
+      "alpha": false,
+      "hash": "3a7e22bed6",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/galleries/fitness/05a-A7307236--320w--3a7e22bed6.webp",
+            "width": 320,
+            "height": 480,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/galleries/fitness/05a-A7307236--480w--3a7e22bed6.webp",
+            "width": 480,
+            "height": 720,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/galleries/fitness/05a-A7307236--640w--3a7e22bed6.webp",
+            "width": 640,
+            "height": 960,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/galleries/fitness/05a-A7307236--960w--3a7e22bed6.webp",
+            "width": 960,
+            "height": 1440,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/galleries/fitness/05a-A7307236--1280w--3a7e22bed6.webp",
+            "width": 1280,
+            "height": 1920,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/galleries/fitness/05a-A7307236--1600w--3a7e22bed6.webp",
+            "width": 1600,
+            "height": 2400,
+            "alpha": false
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/galleries/fitness/05a-A7307236--thumb-160--3a7e22bed6.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/galleries/fitness/05a-A7307236--thumb-320--3a7e22bed6.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/galleries/fitness/05a-A7307236--full--3a7e22bed6.webp",
+          "width": 1600,
+          "height": 2400,
+          "alpha": false
+        }
+      }
+    },
+    "/images/home-wedding/couple-portrait.jpg": {
+      "source": "/images/home-wedding/couple-portrait.jpg",
+      "width": 4000,
+      "height": 6000,
+      "alpha": false,
+      "hash": "317024eda2",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/home-wedding/couple-portrait--320w--317024eda2.webp",
+            "width": 320,
+            "height": 480,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/home-wedding/couple-portrait--480w--317024eda2.webp",
+            "width": 480,
+            "height": 720,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/home-wedding/couple-portrait--640w--317024eda2.webp",
+            "width": 640,
+            "height": 960,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/home-wedding/couple-portrait--960w--317024eda2.webp",
+            "width": 960,
+            "height": 1440,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/home-wedding/couple-portrait--1280w--317024eda2.webp",
+            "width": 1280,
+            "height": 1920,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/home-wedding/couple-portrait--1600w--317024eda2.webp",
+            "width": 1600,
+            "height": 2400,
+            "alpha": false
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/home-wedding/couple-portrait--thumb-160--317024eda2.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/home-wedding/couple-portrait--thumb-320--317024eda2.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/home-wedding/couple-portrait--full--317024eda2.webp",
+          "width": 1600,
+          "height": 2400,
+          "alpha": false
+        }
+      }
+    },
+    "/images/wedding/bridal-boudoir-a7301180.webp": {
+      "source": "/images/wedding/bridal-boudoir-a7301180.webp",
+      "width": 1920,
+      "height": 1280,
+      "alpha": false,
+      "hash": "d625091455",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/wedding/bridal-boudoir-a7301180--320w--d625091455.webp",
+            "width": 320,
+            "height": 213,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding/bridal-boudoir-a7301180--480w--d625091455.webp",
+            "width": 480,
+            "height": 320,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding/bridal-boudoir-a7301180--640w--d625091455.webp",
+            "width": 640,
+            "height": 427,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding/bridal-boudoir-a7301180--960w--d625091455.webp",
+            "width": 960,
+            "height": 640,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding/bridal-boudoir-a7301180--1280w--d625091455.webp",
+            "width": 1280,
+            "height": 853,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding/bridal-boudoir-a7301180--1600w--d625091455.webp",
+            "width": 1600,
+            "height": 1067,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding/bridal-boudoir-a7301180--1920w--d625091455.webp",
+            "width": 1920,
+            "height": 1280,
+            "alpha": false
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/wedding/bridal-boudoir-a7301180--thumb-160--d625091455.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding/bridal-boudoir-a7301180--thumb-320--d625091455.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/wedding/bridal-boudoir-a7301180--full--d625091455.webp",
+          "width": 1920,
+          "height": 1280,
+          "alpha": false
+        }
+      }
+    },
+    "/images/wedding-bridal-boudoir/a7301084.webp": {
+      "source": "/images/wedding-bridal-boudoir/a7301084.webp",
+      "width": 1280,
+      "height": 1920,
+      "alpha": false,
+      "hash": "e56fdd82d2",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301084--320w--e56fdd82d2.webp",
+            "width": 320,
+            "height": 480,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301084--480w--e56fdd82d2.webp",
+            "width": 480,
+            "height": 720,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301084--640w--e56fdd82d2.webp",
+            "width": 640,
+            "height": 960,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301084--960w--e56fdd82d2.webp",
+            "width": 960,
+            "height": 1440,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301084--1280w--e56fdd82d2.webp",
+            "width": 1280,
+            "height": 1920,
+            "alpha": false
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301084--thumb-160--e56fdd82d2.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301084--thumb-320--e56fdd82d2.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/wedding-bridal-boudoir/a7301084--full--e56fdd82d2.webp",
+          "width": 1280,
+          "height": 1920,
+          "alpha": false
+        }
+      }
+    },
+    "/images/wedding-bridal-boudoir/a7301119.webp": {
+      "source": "/images/wedding-bridal-boudoir/a7301119.webp",
+      "width": 1280,
+      "height": 1920,
+      "alpha": false,
+      "hash": "18ae689b12",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301119--320w--18ae689b12.webp",
+            "width": 320,
+            "height": 480,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301119--480w--18ae689b12.webp",
+            "width": 480,
+            "height": 720,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301119--640w--18ae689b12.webp",
+            "width": 640,
+            "height": 960,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301119--960w--18ae689b12.webp",
+            "width": 960,
+            "height": 1440,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301119--1280w--18ae689b12.webp",
+            "width": 1280,
+            "height": 1920,
+            "alpha": false
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301119--thumb-160--18ae689b12.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301119--thumb-320--18ae689b12.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/wedding-bridal-boudoir/a7301119--full--18ae689b12.webp",
+          "width": 1280,
+          "height": 1920,
+          "alpha": false
+        }
+      }
+    },
+    "/images/wedding-bridal-boudoir/a7301151.webp": {
+      "source": "/images/wedding-bridal-boudoir/a7301151.webp",
+      "width": 1280,
+      "height": 1920,
+      "alpha": false,
+      "hash": "c3cdae8328",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301151--320w--c3cdae8328.webp",
+            "width": 320,
+            "height": 480,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301151--480w--c3cdae8328.webp",
+            "width": 480,
+            "height": 720,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301151--640w--c3cdae8328.webp",
+            "width": 640,
+            "height": 960,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301151--960w--c3cdae8328.webp",
+            "width": 960,
+            "height": 1440,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301151--1280w--c3cdae8328.webp",
+            "width": 1280,
+            "height": 1920,
+            "alpha": false
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301151--thumb-160--c3cdae8328.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301151--thumb-320--c3cdae8328.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/wedding-bridal-boudoir/a7301151--full--c3cdae8328.webp",
+          "width": 1280,
+          "height": 1920,
+          "alpha": false
+        }
+      }
+    },
+    "/images/wedding-bridal-boudoir/a7301164.webp": {
+      "source": "/images/wedding-bridal-boudoir/a7301164.webp",
+      "width": 1920,
+      "height": 1280,
+      "alpha": false,
+      "hash": "1e6f09d644",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301164--320w--1e6f09d644.webp",
+            "width": 320,
+            "height": 213,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301164--480w--1e6f09d644.webp",
+            "width": 480,
+            "height": 320,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301164--640w--1e6f09d644.webp",
+            "width": 640,
+            "height": 427,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301164--960w--1e6f09d644.webp",
+            "width": 960,
+            "height": 640,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301164--1280w--1e6f09d644.webp",
+            "width": 1280,
+            "height": 853,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301164--1600w--1e6f09d644.webp",
+            "width": 1600,
+            "height": 1067,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301164--1920w--1e6f09d644.webp",
+            "width": 1920,
+            "height": 1280,
+            "alpha": false
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301164--thumb-160--1e6f09d644.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301164--thumb-320--1e6f09d644.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/wedding-bridal-boudoir/a7301164--full--1e6f09d644.webp",
+          "width": 1920,
+          "height": 1280,
+          "alpha": false
+        }
+      }
+    },
+    "/images/wedding-bridal-boudoir/a7301185.webp": {
+      "source": "/images/wedding-bridal-boudoir/a7301185.webp",
+      "width": 1280,
+      "height": 1920,
+      "alpha": false,
+      "hash": "8015fb9a2d",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301185--320w--8015fb9a2d.webp",
+            "width": 320,
+            "height": 480,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301185--480w--8015fb9a2d.webp",
+            "width": 480,
+            "height": 720,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301185--640w--8015fb9a2d.webp",
+            "width": 640,
+            "height": 960,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301185--960w--8015fb9a2d.webp",
+            "width": 960,
+            "height": 1440,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301185--1280w--8015fb9a2d.webp",
+            "width": 1280,
+            "height": 1920,
+            "alpha": false
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301185--thumb-160--8015fb9a2d.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301185--thumb-320--8015fb9a2d.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/wedding-bridal-boudoir/a7301185--full--8015fb9a2d.webp",
+          "width": 1280,
+          "height": 1920,
+          "alpha": false
+        }
+      }
+    },
+    "/images/wedding-bridal-boudoir/a7301193.webp": {
+      "source": "/images/wedding-bridal-boudoir/a7301193.webp",
+      "width": 1920,
+      "height": 1280,
+      "alpha": false,
+      "hash": "37e6e75c2e",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301193--320w--37e6e75c2e.webp",
+            "width": 320,
+            "height": 213,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301193--480w--37e6e75c2e.webp",
+            "width": 480,
+            "height": 320,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301193--640w--37e6e75c2e.webp",
+            "width": 640,
+            "height": 427,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301193--960w--37e6e75c2e.webp",
+            "width": 960,
+            "height": 640,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301193--1280w--37e6e75c2e.webp",
+            "width": 1280,
+            "height": 853,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301193--1600w--37e6e75c2e.webp",
+            "width": 1600,
+            "height": 1067,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301193--1920w--37e6e75c2e.webp",
+            "width": 1920,
+            "height": 1280,
+            "alpha": false
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301193--thumb-160--37e6e75c2e.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301193--thumb-320--37e6e75c2e.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/wedding-bridal-boudoir/a7301193--full--37e6e75c2e.webp",
+          "width": 1920,
+          "height": 1280,
+          "alpha": false
+        }
+      }
+    },
+    "/images/wedding-bridal-boudoir/a7301195.webp": {
+      "source": "/images/wedding-bridal-boudoir/a7301195.webp",
+      "width": 1920,
+      "height": 1280,
+      "alpha": false,
+      "hash": "02483afaba",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301195--320w--02483afaba.webp",
+            "width": 320,
+            "height": 213,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301195--480w--02483afaba.webp",
+            "width": 480,
+            "height": 320,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301195--640w--02483afaba.webp",
+            "width": 640,
+            "height": 427,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301195--960w--02483afaba.webp",
+            "width": 960,
+            "height": 640,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301195--1280w--02483afaba.webp",
+            "width": 1280,
+            "height": 853,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301195--1600w--02483afaba.webp",
+            "width": 1600,
+            "height": 1067,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301195--1920w--02483afaba.webp",
+            "width": 1920,
+            "height": 1280,
+            "alpha": false
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301195--thumb-160--02483afaba.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding-bridal-boudoir/a7301195--thumb-320--02483afaba.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/wedding-bridal-boudoir/a7301195--full--02483afaba.webp",
+          "width": 1920,
+          "height": 1280,
+          "alpha": false
+        }
+      }
+    },
+    "/images/makeup/gemesi-eszter-01.jpg": {
+      "source": "/images/makeup/gemesi-eszter-01.jpg",
+      "width": 828,
+      "height": 1104,
+      "alpha": false,
+      "hash": "c5df2a2a6f",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/makeup/gemesi-eszter-01--320w--c5df2a2a6f.webp",
+            "width": 320,
+            "height": 427,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/makeup/gemesi-eszter-01--480w--c5df2a2a6f.webp",
+            "width": 480,
+            "height": 640,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/makeup/gemesi-eszter-01--640w--c5df2a2a6f.webp",
+            "width": 640,
+            "height": 853,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/makeup/gemesi-eszter-01--828w--c5df2a2a6f.webp",
+            "width": 828,
+            "height": 1104,
+            "alpha": false
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/makeup/gemesi-eszter-01--thumb-160--c5df2a2a6f.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/makeup/gemesi-eszter-01--thumb-320--c5df2a2a6f.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/makeup/gemesi-eszter-01--full--c5df2a2a6f.webp",
+          "width": 828,
+          "height": 1104,
+          "alpha": false
+        }
+      }
+    },
+    "/images/makeup/gemesi-eszter-02.jpg": {
+      "source": "/images/makeup/gemesi-eszter-02.jpg",
+      "width": 720,
+      "height": 932,
+      "alpha": false,
+      "hash": "7d2a83495e",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/makeup/gemesi-eszter-02--320w--7d2a83495e.webp",
+            "width": 320,
+            "height": 414,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/makeup/gemesi-eszter-02--480w--7d2a83495e.webp",
+            "width": 480,
+            "height": 621,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/makeup/gemesi-eszter-02--640w--7d2a83495e.webp",
+            "width": 640,
+            "height": 828,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/makeup/gemesi-eszter-02--720w--7d2a83495e.webp",
+            "width": 720,
+            "height": 932,
+            "alpha": false
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/makeup/gemesi-eszter-02--thumb-160--7d2a83495e.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/makeup/gemesi-eszter-02--thumb-320--7d2a83495e.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/makeup/gemesi-eszter-02--full--7d2a83495e.webp",
+          "width": 720,
+          "height": 932,
+          "alpha": false
+        }
+      }
+    },
+    "/images/makeup/gemesi-eszter-03.jpg": {
+      "source": "/images/makeup/gemesi-eszter-03.jpg",
+      "width": 828,
+      "height": 1242,
+      "alpha": false,
+      "hash": "f93a5910ec",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/makeup/gemesi-eszter-03--320w--f93a5910ec.webp",
+            "width": 320,
+            "height": 480,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/makeup/gemesi-eszter-03--480w--f93a5910ec.webp",
+            "width": 480,
+            "height": 720,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/makeup/gemesi-eszter-03--640w--f93a5910ec.webp",
+            "width": 640,
+            "height": 960,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/makeup/gemesi-eszter-03--828w--f93a5910ec.webp",
+            "width": 828,
+            "height": 1242,
+            "alpha": false
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/makeup/gemesi-eszter-03--thumb-160--f93a5910ec.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/makeup/gemesi-eszter-03--thumb-320--f93a5910ec.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/makeup/gemesi-eszter-03--full--f93a5910ec.webp",
+          "width": 828,
+          "height": 1242,
+          "alpha": false
+        }
+      }
+    },
+    "/images/makeup/gemesi-eszter-04.jpg": {
+      "source": "/images/makeup/gemesi-eszter-04.jpg",
+      "width": 828,
+      "height": 1242,
+      "alpha": false,
+      "hash": "f421cf7d6b",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/makeup/gemesi-eszter-04--320w--f421cf7d6b.webp",
+            "width": 320,
+            "height": 480,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/makeup/gemesi-eszter-04--480w--f421cf7d6b.webp",
+            "width": 480,
+            "height": 720,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/makeup/gemesi-eszter-04--640w--f421cf7d6b.webp",
+            "width": 640,
+            "height": 960,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/makeup/gemesi-eszter-04--828w--f421cf7d6b.webp",
+            "width": 828,
+            "height": 1242,
+            "alpha": false
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/makeup/gemesi-eszter-04--thumb-160--f421cf7d6b.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/makeup/gemesi-eszter-04--thumb-320--f421cf7d6b.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/makeup/gemesi-eszter-04--full--f421cf7d6b.webp",
+          "width": 828,
+          "height": 1242,
+          "alpha": false
+        }
+      }
+    },
+    "/images/makeup/gemesi-eszter-05.jpg": {
+      "source": "/images/makeup/gemesi-eszter-05.jpg",
+      "width": 828,
+      "height": 828,
+      "alpha": false,
+      "hash": "0ae65ece06",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/makeup/gemesi-eszter-05--320w--0ae65ece06.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/makeup/gemesi-eszter-05--480w--0ae65ece06.webp",
+            "width": 480,
+            "height": 480,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/makeup/gemesi-eszter-05--640w--0ae65ece06.webp",
+            "width": 640,
+            "height": 640,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/makeup/gemesi-eszter-05--828w--0ae65ece06.webp",
+            "width": 828,
+            "height": 828,
+            "alpha": false
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/makeup/gemesi-eszter-05--thumb-160--0ae65ece06.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/makeup/gemesi-eszter-05--thumb-320--0ae65ece06.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/makeup/gemesi-eszter-05--full--0ae65ece06.webp",
+          "width": 828,
+          "height": 828,
+          "alpha": false
+        }
+      }
+    },
+    "/images/makeup/gemesi-eszter-06.jpg": {
+      "source": "/images/makeup/gemesi-eszter-06.jpg",
+      "width": 828,
+      "height": 1244,
+      "alpha": false,
+      "hash": "28610a283b",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/makeup/gemesi-eszter-06--320w--28610a283b.webp",
+            "width": 320,
+            "height": 481,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/makeup/gemesi-eszter-06--480w--28610a283b.webp",
+            "width": 480,
+            "height": 721,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/makeup/gemesi-eszter-06--640w--28610a283b.webp",
+            "width": 640,
+            "height": 962,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/makeup/gemesi-eszter-06--828w--28610a283b.webp",
+            "width": 828,
+            "height": 1244,
+            "alpha": false
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/makeup/gemesi-eszter-06--thumb-160--28610a283b.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/makeup/gemesi-eszter-06--thumb-320--28610a283b.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/makeup/gemesi-eszter-06--full--28610a283b.webp",
+          "width": 828,
+          "height": 1244,
+          "alpha": false
+        }
+      }
+    },
+    "/images/makeup/gemesi-eszter.jpg": {
+      "source": "/images/makeup/gemesi-eszter.jpg",
+      "width": 828,
+      "height": 1379,
+      "alpha": false,
+      "hash": "baf8049b24",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/makeup/gemesi-eszter--320w--baf8049b24.webp",
+            "width": 320,
+            "height": 533,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/makeup/gemesi-eszter--480w--baf8049b24.webp",
+            "width": 480,
+            "height": 799,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/makeup/gemesi-eszter--640w--baf8049b24.webp",
+            "width": 640,
+            "height": 1066,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/makeup/gemesi-eszter--828w--baf8049b24.webp",
+            "width": 828,
+            "height": 1379,
+            "alpha": false
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/makeup/gemesi-eszter--thumb-160--baf8049b24.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/makeup/gemesi-eszter--thumb-320--baf8049b24.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/makeup/gemesi-eszter--full--baf8049b24.webp",
+          "width": 828,
+          "height": 1379,
+          "alpha": false
+        }
+      }
+    },
+    "/images/models/snake-01.jpg": {
+      "source": "/images/models/snake-01.jpg",
+      "width": 1794,
+      "height": 2691,
+      "alpha": false,
+      "hash": "b6b98bb43a",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/models/snake-01--320w--b6b98bb43a.webp",
+            "width": 320,
+            "height": 480,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/models/snake-01--480w--b6b98bb43a.webp",
+            "width": 480,
+            "height": 720,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/models/snake-01--640w--b6b98bb43a.webp",
+            "width": 640,
+            "height": 960,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/models/snake-01--960w--b6b98bb43a.webp",
+            "width": 960,
+            "height": 1440,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/models/snake-01--1280w--b6b98bb43a.webp",
+            "width": 1280,
+            "height": 1920,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/models/snake-01--1600w--b6b98bb43a.webp",
+            "width": 1600,
+            "height": 2400,
+            "alpha": false
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/models/snake-01--thumb-160--b6b98bb43a.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/models/snake-01--thumb-320--b6b98bb43a.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/models/snake-01--full--b6b98bb43a.webp",
+          "width": 1600,
+          "height": 2400,
+          "alpha": false
+        }
+      }
+    },
+    "/images/models/snake-02.jpg": {
+      "source": "/images/models/snake-02.jpg",
+      "width": 1633,
+      "height": 2449,
+      "alpha": false,
+      "hash": "76c89294e3",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/models/snake-02--320w--76c89294e3.webp",
+            "width": 320,
+            "height": 480,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/models/snake-02--480w--76c89294e3.webp",
+            "width": 480,
+            "height": 720,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/models/snake-02--640w--76c89294e3.webp",
+            "width": 640,
+            "height": 960,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/models/snake-02--960w--76c89294e3.webp",
+            "width": 960,
+            "height": 1440,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/models/snake-02--1280w--76c89294e3.webp",
+            "width": 1280,
+            "height": 1920,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/models/snake-02--1600w--76c89294e3.webp",
+            "width": 1600,
+            "height": 2400,
+            "alpha": false
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/models/snake-02--thumb-160--76c89294e3.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/models/snake-02--thumb-320--76c89294e3.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/models/snake-02--full--76c89294e3.webp",
+          "width": 1600,
+          "height": 2400,
+          "alpha": false
+        }
+      }
+    },
+    "/images/galleries/selfie/00-01-floral-candle-portrait.jpg": {
+      "source": "/images/galleries/selfie/00-01-floral-candle-portrait.jpg",
+      "width": 2768,
+      "height": 4160,
+      "alpha": false,
+      "hash": "90ca730082",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/galleries/selfie/00-01-floral-candle-portrait--320w--90ca730082.webp",
+            "width": 320,
+            "height": 481,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/galleries/selfie/00-01-floral-candle-portrait--480w--90ca730082.webp",
+            "width": 480,
+            "height": 721,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/galleries/selfie/00-01-floral-candle-portrait--640w--90ca730082.webp",
+            "width": 640,
+            "height": 962,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/galleries/selfie/00-01-floral-candle-portrait--960w--90ca730082.webp",
+            "width": 960,
+            "height": 1443,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/galleries/selfie/00-01-floral-candle-portrait--1280w--90ca730082.webp",
+            "width": 1280,
+            "height": 1924,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/galleries/selfie/00-01-floral-candle-portrait--1596w--90ca730082.webp",
+            "width": 1596,
+            "height": 2399,
+            "alpha": false
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/galleries/selfie/00-01-floral-candle-portrait--thumb-160--90ca730082.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/galleries/selfie/00-01-floral-candle-portrait--thumb-320--90ca730082.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/galleries/selfie/00-01-floral-candle-portrait--full--90ca730082.webp",
+          "width": 1596,
+          "height": 2399,
+          "alpha": false
+        }
+      }
+    },
+    "/images/galleries/selfie/00-02-family-christmas-portrait.jpg": {
+      "source": "/images/galleries/selfie/00-02-family-christmas-portrait.jpg",
+      "width": 2768,
+      "height": 4160,
+      "alpha": false,
+      "hash": "ce62279691",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/galleries/selfie/00-02-family-christmas-portrait--320w--ce62279691.webp",
+            "width": 320,
+            "height": 481,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/galleries/selfie/00-02-family-christmas-portrait--480w--ce62279691.webp",
+            "width": 480,
+            "height": 721,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/galleries/selfie/00-02-family-christmas-portrait--640w--ce62279691.webp",
+            "width": 640,
+            "height": 962,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/galleries/selfie/00-02-family-christmas-portrait--960w--ce62279691.webp",
+            "width": 960,
+            "height": 1443,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/galleries/selfie/00-02-family-christmas-portrait--1280w--ce62279691.webp",
+            "width": 1280,
+            "height": 1924,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/galleries/selfie/00-02-family-christmas-portrait--1596w--ce62279691.webp",
+            "width": 1596,
+            "height": 2399,
+            "alpha": false
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/galleries/selfie/00-02-family-christmas-portrait--thumb-160--ce62279691.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/galleries/selfie/00-02-family-christmas-portrait--thumb-320--ce62279691.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/galleries/selfie/00-02-family-christmas-portrait--full--ce62279691.webp",
+          "width": 1596,
+          "height": 2399,
+          "alpha": false
+        }
+      }
+    },
+    "/images/selfie-business/employee-selfie-gift-voucher-en.webp": {
+      "source": "/images/selfie-business/employee-selfie-gift-voucher-en.webp",
+      "width": 1000,
+      "height": 750,
+      "alpha": false,
+      "hash": "ee2f872b88",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/selfie-business/employee-selfie-gift-voucher-en--320w--ee2f872b88.webp",
+            "width": 320,
+            "height": 240,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/selfie-business/employee-selfie-gift-voucher-en--480w--ee2f872b88.webp",
+            "width": 480,
+            "height": 360,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/selfie-business/employee-selfie-gift-voucher-en--640w--ee2f872b88.webp",
+            "width": 640,
+            "height": 480,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/selfie-business/employee-selfie-gift-voucher-en--960w--ee2f872b88.webp",
+            "width": 960,
+            "height": 720,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/selfie-business/employee-selfie-gift-voucher-en--1000w--ee2f872b88.webp",
+            "width": 1000,
+            "height": 750,
+            "alpha": false
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/selfie-business/employee-selfie-gift-voucher-en--thumb-160--ee2f872b88.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/selfie-business/employee-selfie-gift-voucher-en--thumb-320--ee2f872b88.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/selfie-business/employee-selfie-gift-voucher-en--full--ee2f872b88.webp",
+          "width": 1000,
+          "height": 750,
+          "alpha": false
+        }
+      }
+    },
+    "/images/selfie-business/employee-selfie-gift-voucher.webp": {
+      "source": "/images/selfie-business/employee-selfie-gift-voucher.webp",
+      "width": 1000,
+      "height": 750,
+      "alpha": false,
+      "hash": "a70c890bf1",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/selfie-business/employee-selfie-gift-voucher--320w--a70c890bf1.webp",
+            "width": 320,
+            "height": 240,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/selfie-business/employee-selfie-gift-voucher--480w--a70c890bf1.webp",
+            "width": 480,
+            "height": 360,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/selfie-business/employee-selfie-gift-voucher--640w--a70c890bf1.webp",
+            "width": 640,
+            "height": 480,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/selfie-business/employee-selfie-gift-voucher--960w--a70c890bf1.webp",
+            "width": 960,
+            "height": 720,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/selfie-business/employee-selfie-gift-voucher--1000w--a70c890bf1.webp",
+            "width": 1000,
+            "height": 750,
+            "alpha": false
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/selfie-business/employee-selfie-gift-voucher--thumb-160--a70c890bf1.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/selfie-business/employee-selfie-gift-voucher--thumb-320--a70c890bf1.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/selfie-business/employee-selfie-gift-voucher--full--a70c890bf1.webp",
+          "width": 1000,
+          "height": 750,
+          "alpha": false
+        }
+      }
+    },
+    "/images/selfie-business/selfie-gift-voucher-envelope.webp": {
+      "source": "/images/selfie-business/selfie-gift-voucher-envelope.webp",
+      "width": 600,
+      "height": 600,
+      "alpha": true,
+      "hash": "f5c6d32162",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/selfie-business/selfie-gift-voucher-envelope--320w--f5c6d32162.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": true
+          },
+          {
+            "src": "/images/generated/selfie-business/selfie-gift-voucher-envelope--480w--f5c6d32162.webp",
+            "width": 480,
+            "height": 480,
+            "alpha": true
+          },
+          {
+            "src": "/images/generated/selfie-business/selfie-gift-voucher-envelope--600w--f5c6d32162.webp",
+            "width": 600,
+            "height": 600,
+            "alpha": true
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/selfie-business/selfie-gift-voucher-envelope--thumb-160--f5c6d32162.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": true
+          },
+          {
+            "src": "/images/generated/selfie-business/selfie-gift-voucher-envelope--thumb-320--f5c6d32162.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": true
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/selfie-business/selfie-gift-voucher-envelope--full--f5c6d32162.webp",
+          "width": 600,
+          "height": 600,
+          "alpha": true
+        }
+      }
+    },
+    "/images/selfie-business/selfie-team-building.webp": {
+      "source": "/images/selfie-business/selfie-team-building.webp",
+      "width": 1000,
+      "height": 750,
+      "alpha": false,
+      "hash": "fb626e07e1",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/selfie-business/selfie-team-building--320w--fb626e07e1.webp",
+            "width": 320,
+            "height": 240,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/selfie-business/selfie-team-building--480w--fb626e07e1.webp",
+            "width": 480,
+            "height": 360,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/selfie-business/selfie-team-building--640w--fb626e07e1.webp",
+            "width": 640,
+            "height": 480,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/selfie-business/selfie-team-building--960w--fb626e07e1.webp",
+            "width": 960,
+            "height": 720,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/selfie-business/selfie-team-building--1000w--fb626e07e1.webp",
+            "width": 1000,
+            "height": 750,
+            "alpha": false
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/selfie-business/selfie-team-building--thumb-160--fb626e07e1.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/selfie-business/selfie-team-building--thumb-320--fb626e07e1.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/selfie-business/selfie-team-building--full--fb626e07e1.webp",
+          "width": 1000,
+          "height": 750,
+          "alpha": false
+        }
+      }
+    },
+    "/images/models/nati.jpg": {
+      "source": "/images/models/nati.jpg",
+      "width": 2000,
+      "height": 3000,
+      "alpha": false,
+      "hash": "041707c481",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/models/nati--320w--041707c481.webp",
+            "width": 320,
+            "height": 480,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/models/nati--480w--041707c481.webp",
+            "width": 480,
+            "height": 720,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/models/nati--640w--041707c481.webp",
+            "width": 640,
+            "height": 960,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/models/nati--960w--041707c481.webp",
+            "width": 960,
+            "height": 1440,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/models/nati--1280w--041707c481.webp",
+            "width": 1280,
+            "height": 1920,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/models/nati--1600w--041707c481.webp",
+            "width": 1600,
+            "height": 2400,
+            "alpha": false
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/models/nati--thumb-160--041707c481.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/models/nati--thumb-320--041707c481.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/models/nati--full--041707c481.webp",
+          "width": 1600,
+          "height": 2400,
+          "alpha": false
+        }
+      }
+    },
+    "/images/models/vladimir.jpg": {
+      "source": "/images/models/vladimir.jpg",
+      "width": 1643,
+      "height": 2465,
+      "alpha": false,
+      "hash": "f7e24546e6",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/models/vladimir--320w--f7e24546e6.webp",
+            "width": 320,
+            "height": 480,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/models/vladimir--480w--f7e24546e6.webp",
+            "width": 480,
+            "height": 720,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/models/vladimir--640w--f7e24546e6.webp",
+            "width": 640,
+            "height": 960,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/models/vladimir--960w--f7e24546e6.webp",
+            "width": 960,
+            "height": 1440,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/models/vladimir--1280w--f7e24546e6.webp",
+            "width": 1280,
+            "height": 1920,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/models/vladimir--1599w--f7e24546e6.webp",
+            "width": 1599,
+            "height": 2399,
+            "alpha": false
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/models/vladimir--thumb-160--f7e24546e6.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/models/vladimir--thumb-320--f7e24546e6.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/models/vladimir--full--f7e24546e6.webp",
+          "width": 1599,
+          "height": 2399,
+          "alpha": false
+        }
+      }
+    },
+    "/images/photoshoot-gift-voucher-envelope.webp": {
+      "source": "/images/photoshoot-gift-voucher-envelope.webp",
+      "width": 600,
+      "height": 600,
+      "alpha": true,
+      "hash": "c36fd209cd",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/photoshoot-gift-voucher-envelope--320w--c36fd209cd.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": true
+          },
+          {
+            "src": "/images/generated/photoshoot-gift-voucher-envelope--480w--c36fd209cd.webp",
+            "width": 480,
+            "height": 480,
+            "alpha": true
+          },
+          {
+            "src": "/images/generated/photoshoot-gift-voucher-envelope--600w--c36fd209cd.webp",
+            "width": 600,
+            "height": 600,
+            "alpha": true
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/photoshoot-gift-voucher-envelope--thumb-160--c36fd209cd.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": true
+          },
+          {
+            "src": "/images/generated/photoshoot-gift-voucher-envelope--thumb-320--c36fd209cd.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": true
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/photoshoot-gift-voucher-envelope--full--c36fd209cd.webp",
+          "width": 600,
+          "height": 600,
+          "alpha": true
+        }
+      }
+    },
+    "/images/studio/nutmeg-67.png": {
+      "source": "/images/studio/nutmeg-67.png",
+      "width": 500,
+      "height": 500,
+      "alpha": false,
+      "hash": "ba284bd25d",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/studio/nutmeg-67--320w--ba284bd25d.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/studio/nutmeg-67--480w--ba284bd25d.webp",
+            "width": 480,
+            "height": 480,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/studio/nutmeg-67--500w--ba284bd25d.webp",
+            "width": 500,
+            "height": 500,
+            "alpha": false
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/studio/nutmeg-67--thumb-160--ba284bd25d.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/studio/nutmeg-67--thumb-320--ba284bd25d.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/studio/nutmeg-67--full--ba284bd25d.webp",
+          "width": 500,
+          "height": 500,
+          "alpha": false
+        }
+      }
+    },
+    "/images/studio-voucher-envelope.webp": {
+      "source": "/images/studio-voucher-envelope.webp",
+      "width": 360,
+      "height": 360,
+      "alpha": true,
+      "hash": "48b70a6bf3",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/studio-voucher-envelope--320w--48b70a6bf3.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": true
+          },
+          {
+            "src": "/images/generated/studio-voucher-envelope--360w--48b70a6bf3.webp",
+            "width": 360,
+            "height": 360,
+            "alpha": true
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/studio-voucher-envelope--thumb-160--48b70a6bf3.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": true
+          },
+          {
+            "src": "/images/generated/studio-voucher-envelope--thumb-320--48b70a6bf3.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": true
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/studio-voucher-envelope--full--48b70a6bf3.webp",
+          "width": 360,
+          "height": 360,
+          "alpha": true
+        }
+      }
+    },
+    "/images/wedding/dora-adam-testimonial.webp": {
+      "source": "/images/wedding/dora-adam-testimonial.webp",
+      "width": 1600,
+      "height": 1066,
+      "alpha": false,
+      "hash": "2f5be0d41c",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/wedding/dora-adam-testimonial--320w--2f5be0d41c.webp",
+            "width": 320,
+            "height": 213,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding/dora-adam-testimonial--480w--2f5be0d41c.webp",
+            "width": 480,
+            "height": 320,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding/dora-adam-testimonial--640w--2f5be0d41c.webp",
+            "width": 640,
+            "height": 426,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding/dora-adam-testimonial--960w--2f5be0d41c.webp",
+            "width": 960,
+            "height": 640,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding/dora-adam-testimonial--1280w--2f5be0d41c.webp",
+            "width": 1280,
+            "height": 853,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding/dora-adam-testimonial--1600w--2f5be0d41c.webp",
+            "width": 1600,
+            "height": 1066,
+            "alpha": false
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/wedding/dora-adam-testimonial--thumb-160--2f5be0d41c.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding/dora-adam-testimonial--thumb-320--2f5be0d41c.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/wedding/dora-adam-testimonial--full--2f5be0d41c.webp",
+          "width": 1600,
+          "height": 1066,
+          "alpha": false
+        }
+      }
+    },
+    "/images/wedding/wedding-photographers-fp4.webp": {
+      "source": "/images/wedding/wedding-photographers-fp4.webp",
+      "width": 1400,
+      "height": 1758,
+      "alpha": false,
+      "hash": "01677ed263",
+      "regular": {
+        "webp": [
+          {
+            "src": "/images/generated/wedding/wedding-photographers-fp4--320w--01677ed263.webp",
+            "width": 320,
+            "height": 402,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding/wedding-photographers-fp4--480w--01677ed263.webp",
+            "width": 480,
+            "height": 603,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding/wedding-photographers-fp4--640w--01677ed263.webp",
+            "width": 640,
+            "height": 804,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding/wedding-photographers-fp4--960w--01677ed263.webp",
+            "width": 960,
+            "height": 1205,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding/wedding-photographers-fp4--1280w--01677ed263.webp",
+            "width": 1280,
+            "height": 1607,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding/wedding-photographers-fp4--1400w--01677ed263.webp",
+            "width": 1400,
+            "height": 1758,
+            "alpha": false
+          }
+        ]
+      },
+      "thumb": {
+        "webp": [
+          {
+            "src": "/images/generated/wedding/wedding-photographers-fp4--thumb-160--01677ed263.webp",
+            "width": 160,
+            "height": 160,
+            "alpha": false
+          },
+          {
+            "src": "/images/generated/wedding/wedding-photographers-fp4--thumb-320--01677ed263.webp",
+            "width": 320,
+            "height": 320,
+            "alpha": false
+          }
+        ]
+      },
+      "full": {
+        "webp": {
+          "src": "/images/generated/wedding/wedding-photographers-fp4--full--01677ed263.webp",
+          "width": 1400,
+          "height": 1758,
           "alpha": false
         }
       }
