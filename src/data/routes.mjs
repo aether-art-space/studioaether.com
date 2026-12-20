@@ -60,6 +60,8 @@ const sourcePages = [
   route("/make-up-artists", "en", "Make-up / hair artists", "Make-up Artists & Hair Stylists in Budapest | aether art space", "make-up artists / hair stylists", "/hu/make-up-artists", { priority: "Medium", description: "Book make-up artists and hair stylists in Budapest for portrait, glamour, boudoir, commercial and creative photoshoots at aether art space." }),
   route("/hu/make-up-artists", "hu", "Make-up / hair artists", "Sminkesek és fodrászok Budapesten | aether art space", "sminkesek / fodrászok", "/make-up-artists", { priority: "Medium", description: "Profi sminkesek és fodrászok Budapesten portré-, glamour-, boudoir-, reklám- és kreatív fotózásokhoz." }),
 
+  route("/gift-cards", "en", "Studio gift cards", "Gift Cards & Studio Vouchers | aether art space", "Gift cards for aether art space", "/hu/gift-cards", { section: "gift-cards", description: "Give a private selfie session, a studio membership voucher, or a photoshoot with an Aether photographer in Budapest." }),
+  route("/hu/gift-cards", "hu", "Studio gift cards", "Ajándékutalványok | aether art space", "Aether ajándékutalványok", "/gift-cards", { section: "gift-cards", description: "Ajándékozz privát szelfifotózást, stúdiótagságot vagy fotózást az Aether egyik fotósával Budapesten." }),
   route("/packages", "en", "Photography packages", "Photography Packages in Budapest | aether art space", "all packages and services", "/hu/packages", { priority: "Critical", description: "Book portrait, business, glamour, boudoir, model polaroid, pet, and creative photography packages in Budapest with the resident photographers at aether art space." }),
   route("/hu/packages", "hu", "Photography packages", "Fotózási csomagok Budapesten | aether art space", "fotózási és kombinált csomagjaink", "/packages", { priority: "Critical", description: "Foglalj portré-, üzleti-, glamour-, boudoir-, modellpolaroid-, kisállat- és kreatív fotózási csomagokat Budapesten az aether art space rezidens csapatával." }),
   route("/commercial-photography-budapest", "en", "Commercial photography", "Commercial Photography in Budapest | aether art space", "Commercial Photography in Budapest", "/hu/commercial-photography-budapest", { priority: "Critical", description: "Discover Aether Art Space in Budapest – your partner for high-end commercial photography. Our professional studio delivers polished visuals for product launches, corporate campaigns, and social media, helping brands stand out and build trust." }),
@@ -121,6 +123,7 @@ const germanRouteCopy = {
   "/models-budapest": ["Modelle in Budapest | aether art space", "ausgewählte Models", "Lerne Models für Fotoshootings, Kampagnen, kreative Projekte und Portfolioarbeiten in Budapest kennen."],
   "/stylists": ["Stylist:innen & Brand Designer in Budapest | aether", "Stylist:innen / Brand Designer", "Finde Stylist:innen und Brand Designer in Budapest für Fotoshootings, Personal Branding, Kampagnen und kreative Projekte."],
   "/make-up-artists": ["Make-up-Artists & Hair-Stylist:innen in Budapest | aether", "Make-up-Artists / Hair-Stylist:innen", "Buche Make-up-Artists und Hair-Stylist:innen in Budapest für Porträt-, Glamour-, Boudoir-, Werbe- und kreative Shootings."],
+  "/gift-cards": ["Geschenkgutscheine | aether art space", "Geschenkgutscheine für das Aether Studio", "Verschenke ein privates Selfie-Shooting, eine Studiomitgliedschaft oder ein Fotoshooting mit dem Aether-Team in Budapest."],
   "/packages": ["Fotoshooting-Pakete in Budapest | aether art space", "alle Pakete und Leistungen", "Buche Porträt-, Business-, Glamour-, Boudoir-, Model-Digitals-, Tier- und kreative Fotoshooting-Pakete in Budapest."],
   "/commercial-photography-budapest": ["Werbefotografie in Budapest | aether art space", "Werbefotografie in Budapest", "Aether Art Space ist dein Partner für hochwertige Werbefotografie in Budapest – für Produkteinführungen, Kampagnen und Social Media."],
   "/business-selfie-studio-budapest": ["Self-Service-Businessporträts in Budapest | Bewerbung, LinkedIn & Teams", "Business-Selfie-Shootings in Budapest", "Mach Bewerbungs-, LinkedIn- oder Teamporträts bei Aether in Budapest. Mit Studiolicht, Live-Vorschau und einem Galerielink mit allen Fotos innerhalb einer Stunde."],
@@ -200,6 +203,7 @@ export const navGroups = [
     links: [
       ["/studio", "photo studio", "fotóstúdió"],
       ["/selfie-studio-budapest", "selfie studio", "szelfi stúdió"],
+      ["/gift-cards", "gift cards", "ajándékutalványok"],
       ["/equipment", "lights & equipment", "fények és eszközök", "light-sources"],
       ["/equipment", "cameras and lenses for rent", "bérelhető kamerák és lencsék", "cameras-for-rent"],
       ["/props", "furniture & props", "bútorok és kellékek", "props-collection"],

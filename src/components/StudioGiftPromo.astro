@@ -1,0 +1,55 @@
+---
+import { localizedPath } from "../lib/site.mjs";
+import ResponsiveImage from "./ResponsiveImage.astro";
+
+interface Props {
+  language: "en" | "hu" | "de";
+}
+
+const { language } = Astro.props;
+const copy = {
+  en: { title: "Give a studio experience", lead: "Choose a selfie session, a studio membership voucher, or a photoshoot with one of our photographers.", action: "Explore gift cards" },
+  hu: { title: "Ajándékozz stúdióélményt", lead: "Válassz szelfifotózást, stúdiótagsági utalványt vagy fotózást az egyik fotósunkkal.", action: "Ajándékutalványok megtekintése" },
+  de: { title: "Verschenke ein Studioerlebnis", lead: "Wähle ein Selfie-Shooting, einen Mitgliedschaftsgutschein oder ein Fotoshooting mit unserem Team.", action: "Geschenkgutscheine ansehen" }
+}[language];
+---
+
+<section class="studio-gift-promo" aria-labelledby="studio-gift-promo-title">
+  <div class="studio-gift-promo__content">
+    <ResponsiveImage className="studio-gift-promo__image" image={{ src: "/images/studio-voucher-envelope.webp", alt: "", width: 360, height: 360 }} role="decorative" loading="lazy" />
+    <div>
+      <h2 id="studio-gift-promo-title">{copy.title}</h2>
+      <p>{copy.lead}</p>
+    </div>
+  </div>
+  <a class="button button--dark studio-gift-promo__action" href={localizedPath("/gift-cards", language)}>{copy.action}</a>
+</section>
+
+<style>
+  .studio-gift-promo {
+    display: flex;
+    width: min(1000px, calc(100% - 48px));
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin: 12px auto 36px;
+    padding: 12px clamp(16px, 3vw, 30px);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--accent);
+    color: var(--ink);
+  }
+  .studio-gift-promo__content { display: flex; min-width: 0; align-items: center; gap: clamp(12px, 3vw, 24px); }
+  .studio-gift-promo__image { display: block; width: clamp(88px, 12vw, 125px); height: auto; flex: 0 0 auto; margin-block: -32px; filter: drop-shadow(0 8px 12px rgb(0 0 0 / 20%)); }
+  .studio-gift-promo h2 { margin: 0; font: 400 clamp(21px, 2.5vw, 27px)/1.12 var(--serif); }
+  .studio-gift-promo p { margin: 6px 0 0; color: var(--muted); font: var(--text-small); }
+  .studio-gift-promo__action { width: auto; min-height: 44px; flex: 0 0 auto; padding: 8px 18px; text-align: center; }
+  @media (max-width: 700px) {
+    .studio-gift-promo { width: calc(100% - 36px); }
+  }
+  @media (max-width: 600px) {
+    .studio-gift-promo { flex-direction: column; align-items: stretch; gap: 12px; }
+    .studio-gift-promo__image { width: clamp(64px, 20vw, 80px); margin-block: -16px; }
+    .studio-gift-promo__action { width: 100%; }
+  }
+</style>

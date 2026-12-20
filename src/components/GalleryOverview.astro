@@ -1,0 +1,148 @@
+---
+import GalleryImage from "./GalleryImage.astro";
+
+interface Props {
+  id: string;
+  title: string;
+  description: string;
+  inclusionLabel: string;
+  inclusion: string;
+  images: Array<{ src?: string; alt?: string; width?: number; height?: number } | undefined>;
+  hu?: boolean;
+  de?: boolean;
+}
+
+const { id, title, description, inclusionLabel, inclusion, images, hu = false, de = false } = Astro.props;
+const photos = images.filter((image) => image != null);
+const columns = Math.max(1, Math.min(3, photos.length));
+const sizes = columns === 1
+  ? "(max-width: 464px) calc(100vw - 24px), 440px"
+  : columns === 2
+    ? "(max-width: 700px) calc((100vw - 34px) / 2), (max-width: 1120px) calc((100vw - 60px) / 2), 530px"
+    : "(max-width: 700px) calc((100vw - 34px) / 2), (max-width: 1120px) calc((100vw - 72px) / 3), 350px";
+---
+<dialog id={id} class="gallery-overview" aria-labelledby={`${id}-title`} aria-describedby={`${id}-description ${id}-inclusion`} data-gallery-overview data-gallery>
+  <header class="gallery-overview__header">
+    <div>
+      <h2 id={`${id}-title`}>{title}</h2>
+      <p id={`${id}-description`} class="gallery-overview__description">{description}</p>
+      <p id={`${id}-inclusion`} class="gallery-overview__description">{inclusionLabel} <strong>{inclusion}</strong></p>
+    </div>
+    <form class="gallery-overview__controls" method="dialog">
+      <button class="gallery-overview__close" aria-label={de ? "Galerie schließen" : hu ? "Galéria bezárása" : "Close gallery"} autofocus>×</button>
+    </form>
+  </header>
+  <div class="gallery-overview__grid" style={`--gallery-columns: ${columns}`}>
+    {photos.map((image, index) => (
+      <GalleryImage
+        className="gallery-overview__photo"
+        image={{ ...image, sizes }}
+        title={title}
+        label={de ? `Bild ${index + 1} öffnen` : hu ? `${index + 1}. kép megnyitása` : `Open image ${index + 1}`}
+      />
+    ))}
+  </div>
+</dialog>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-gallery-overview-trigger]").forEach((trigger) => {
+    const dialog = document.getElementById(trigger.getAttribute("aria-controls") || "");
+    if (!(dialog instanceof HTMLDialogElement)) return;
+    trigger.addEventListener("click", () => {
+      dialog.scrollTop = 0;
+      dialog.showModal();
+    });
+    dialog.addEventListener("close", () => trigger.focus());
+  });
+</script>
+
+<style>
+  .gallery-overview {
+    box-sizing: border-box;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .gallery-overview::backdrop {
+    background: rgb(255 255 255 / 78%);
+    backdrop-filter: blur(14px);
+  }
+  :global(html:has(dialog[data-gallery-overview][open])) { overflow: hidden; }
+
+  .gallery-overview__header {
+    --gallery-inset: max(24px, calc((100% - 1072px) / 2));
+    padding: 12px calc(var(--gallery-inset) + 56px) 12px var(--gallery-inset);
+  }
+
+  .gallery-overview__controls {
+    position: fixed;
+    top: 12px;
+    right: var(--gallery-inset);
+    z-index: 1;
+  }
+
+  .gallery-overview__header h2 { margin: 0; font: var(--font-subsection-title); }
+  .gallery-overview__description { max-width: 65ch; margin: 6px 0 0; font: var(--text-small); }
+  .gallery-overview__description strong { font: inherit; font-weight: 700; }
+
+  .gallery-overview__close {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 92%);
+    color: inherit;
+    cursor: pointer;
+    font: 400 28px/1 var(--sans);
+  }
+
+  .gallery-overview__grid {
+    box-sizing: border-box;
+    max-width: 1120px;
+    margin-inline: auto;
+    columns: var(--gallery-columns);
+    column-gap: 12px;
+    padding: 0 24px 24px;
+  }
+
+  .gallery-overview__grid:has(:global(.gallery-overview__photo:only-child)) {
+    max-width: 488px;
+  }
+
+  .gallery-overview__grid :global(.gallery-overview__photo) {
+    display: block;
+    width: 100%;
+    margin: 0 0 12px;
+    padding: 0;
+    break-inside: avoid;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+  }
+
+  .gallery-overview__grid :global(.gallery-overview__photo img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+  }
+  .gallery-overview :global(button:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+
+  @media (max-width: 700px) {
+    .gallery-overview__header { --gallery-inset: 12px; padding-block: 8px; }
+    .gallery-overview__controls { top: 8px; }
+    .gallery-overview__header h2 { font-size: clamp(24px, 6vw, 36px); }
+    .gallery-overview__grid { columns: min(2, var(--gallery-columns)); column-gap: 10px; padding: 0 12px 12px; }
+    .gallery-overview__grid:has(:global(.gallery-overview__photo:only-child)) { max-width: 464px; }
+  }
+</style>

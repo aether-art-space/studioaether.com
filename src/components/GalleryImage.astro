@@ -4,7 +4,7 @@ import { inferGalleryMetadata } from "../lib/galleryMetadata.mjs";
 import ResponsiveImage from "./ResponsiveImage.astro";
 
 interface Props {
-  image: { src?: string; source?: string; alt?: string; width?: number; height?: number; title?: string; description?: string };
+  image: { src?: string; source?: string; alt?: string; width?: number; height?: number; title?: string; description?: string; sizes?: string };
   index?: number;
   label: string;
   className?: string;

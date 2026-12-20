@@ -1,0 +1,1 @@
+document.querySelectorAll(`[data-gallery-overview-trigger]`).forEach(e=>{let t=document.getElementById(e.getAttribute(`aria-controls`)||``);t instanceof HTMLDialogElement&&(e.addEventListener(`click`,()=>{t.scrollTop=0,t.showModal()}),t.addEventListener(`close`,()=>e.focus()))});

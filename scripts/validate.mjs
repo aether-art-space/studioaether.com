@@ -109,7 +109,7 @@ for (const page of renderedPages) {
   const jsonLdNodes = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>(.*?)<\/script>/gis)].map((match) => JSON.parse(match[1]));
   if (jsonLdNodes.length === 0) fail.push(`missing JSON-LD: ${page.path}`);
   const faqNode = jsonLdNodes.find((node) => node["@type"] === "FAQPage");
-  if (page.section === "faq" && (!faqNode || faqNode.mainEntity?.length !== 21)) fail.push(`FAQPage schema does not match visible FAQ content: ${page.path}`);
+  if (page.section === "faq" && (!faqNode || faqNode.mainEntity?.length !== [...html.matchAll(/class="faq-item"/g)].length)) fail.push(`FAQPage schema does not match visible FAQ content: ${page.path}`);
   if (page.section !== "faq" && faqNode) fail.push(`unexpected FAQPage schema: ${page.path}`);
 }
 

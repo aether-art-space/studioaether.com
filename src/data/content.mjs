@@ -249,7 +249,7 @@ export const studioContent = {
     backdropHeading: "Backdrops",
     backdropCopy: "We offer a wide range of high-quality color paper backdrops, carefully maintained and frequently replaced to ensure they always look fresh. In addition, we have a selection of textile backdrops and a custom-built backdrop to suit any creative vision.",
     backdropCta: "Want something unique? Ask us to build the perfect set for you and with you — just share your vision, and we’ll bring it to life!",
-    backdropList: ["Pure White", "Stone Grey", "Ultra Black", "Crimson", "Orange", "Deep Yellow", "Olive Green", "Ultramarine", "Blue Mist", "Orchid", "Coral", "Eggnog", "Dark Green Wall — 4m x 4m", "Moveable Crimson Wall — 2m x 1.2m", "Moveable Black Wall — 2m x 1.2m", "Crimson Textile Backdrop", "Teal Textile Backdrop", "Mustard Textile Backdrop x2", "Dark Blue Textile Backdrop x2"],
+    backdropList: ["Pure White", "Stone Grey", "Ultra Black", "Crimson", "Orange", "Deep Yellow", "Olive Green", "Ultramarine", "Blue Mist", "Orchid", "Coral", "Eggnog", "Nutmeg #67", "Dark Green Wall — 4m x 4m", "Moveable Crimson Wall — 2m x 1.2m", "Moveable Black Wall — 2m x 1.2m", "Crimson Textile Backdrop", "Teal Textile Backdrop", "Mustard Textile Backdrop x2", "Dark Blue Textile Backdrop x2"],
     backdropNote: "Our paper backdrops are 2.7m wide.\nOn request we can order any color that you wish."
   },
   hu: {
@@ -276,7 +276,7 @@ export const studioContent = {
     backdropHeading: "Hátterek",
     backdropCopy: "Széles választékban kínálunk kiváló minőségű színes papír háttereket, amelyeket gondosan karbantartunk és gyakran cserélünk, hogy mindig frissnek tűnjenek. Ezen kívül többféle textil hátteret és egyedi építésű hátteret is kínálunk, hogy bármilyen kreatív víziót megvalósíthass.",
     backdropCta: "Szeretnél valami egyedit? Mi megépítjük a tökéletes szettet veled együttműködve — oszd meg velünk az elképzeléseidet, és mi életre keltjük!",
-    backdropList: ["Pure White (Tiszta fehér)", "Stone Grey (Szikla szürke)", "Ultra Black (Ultra Fekete)", "Crimson (Bordó)", "Orange (Narancs)", "Deep Yellow (Mély-sárga)", "Olive Green (Olívazöld)", "Ultramarine (Ultramarin)", "Blue Mist (Kék Köd)", "Orchid (Orchidea)", "Coral (Korall)", "Eggnog (Tojáslikőr)", "Sötétzöld ál-fal — 4m x 4m", "Bordó ál-fal — 2m x 1,2m", "Fekete ál-fal — 2m x 1,2m", "Bordó textil háttér", "Türkiz textil háttér", "Mustársárga textil háttér", "Sötétkék textil háttér"],
+    backdropList: ["Pure White (Tiszta fehér)", "Stone Grey (Szikla szürke)", "Ultra Black (Ultra Fekete)", "Crimson (Bordó)", "Orange (Narancs)", "Deep Yellow (Mély-sárga)", "Olive Green (Olívazöld)", "Ultramarine (Ultramarin)", "Blue Mist (Kék Köd)", "Orchid (Orchidea)", "Coral (Korall)", "Eggnog (Tojáslikőr)", "Nutmeg #67 (Szerecsendió)", "Sötétzöld ál-fal — 4m x 4m", "Bordó ál-fal — 2m x 1,2m", "Fekete ál-fal — 2m x 1,2m", "Bordó textil háttér", "Türkiz textil háttér", "Mustársárga textil háttér", "Sötétkék textil háttér"],
     backdropNote: "Papír háttereink 2,7m szélesek.\nIgény szerint bármilyen további színt be tudunk szerezni."
   },
   de: {
@@ -303,7 +303,7 @@ export const studioContent = {
     backdropHeading: "Hintergründe",
     backdropCopy: "Wir bieten eine große Auswahl hochwertiger Papierhintergründe in verschiedenen Farben. Wir pflegen und erneuern sie regelmäßig, damit sie immer frisch aussehen. Außerdem stehen Textilhintergründe und ein individuell gebauter Hintergrund für unterschiedlichste kreative Ideen bereit.",
     backdropCta: "Du suchst etwas Besonderes? Wir entwickeln und bauen mit dir das perfekte Set – erzähl uns einfach von deiner Idee, und wir setzen sie um!",
-    backdropList: ["Reinweiß", "Steingrau", "Tiefschwarz", "Karmesinrot", "Orange", "Tiefgelb", "Olivgrün", "Ultramarin", "Nebelblau", "Orchidee", "Koralle", "Eierlikör", "dunkelgrüne Wand – 4 m × 4 m", "bewegliche karmesinrote Wand – 2 m × 1,2 m", "bewegliche schwarze Wand – 2 m × 1,2 m", "karmesinroter Textilhintergrund", "petrolfarbener Textilhintergrund", "senfgelber Textilhintergrund ×2", "dunkelblauer Textilhintergrund ×2"],
+    backdropList: ["Reinweiß", "Steingrau", "Tiefschwarz", "Karmesinrot", "Orange", "Tiefgelb", "Olivgrün", "Ultramarin", "Nebelblau", "Orchidee", "Koralle", "Eierlikör", "Muskatnuss #67", "dunkelgrüne Wand – 4 m × 4 m", "bewegliche karmesinrote Wand – 2 m × 1,2 m", "bewegliche schwarze Wand – 2 m × 1,2 m", "karmesinroter Textilhintergrund", "petrolfarbener Textilhintergrund", "senfgelber Textilhintergrund ×2", "dunkelblauer Textilhintergrund ×2"],
     backdropNote: "Unsere Papierhintergründe sind 2,7 m breit.\nAuf Wunsch bestellen wir jede Farbe, die du dir wünschst."
   }
 };
@@ -542,6 +542,7 @@ export const studioBackdropImages = [
   { src: "/images/studio/backdrop-09.jpg", alt: "Orchid paper backdrop" },
   { src: "/images/studio/backdrop-10.png", alt: "Coral paper backdrop" },
   { src: "/images/studio/backdrop-11.png", alt: "Eggnog paper backdrop" },
+  { src: "/images/studio/nutmeg-67.png", alt: "Nutmeg #67 paper backdrop" },
   { src: "/images/studio/backdrop-12.jpg", alt: "Dark green wall backdrop" },
   { src: "/images/studio/backdrop-13.jpg", alt: "Moveable crimson wall backdrop" },
   { src: "/images/studio/backdrop-14.jpg", alt: "Moveable black wall backdrop" },
@@ -1120,7 +1121,9 @@ export const modelImages = {
   ],
   animals: [
     modelImage("snake-01.jpg", "Lilith, Mexican black kingsnake", "50% 50%"),
-    modelImage("snake-02.jpg", "Gülü, Texas white rat snake", "50% 50%")
+    modelImage("snake-02.jpg", "Gülü, Texas white rat snake", "50% 50%"),
+    modelImage("nati.jpg", "Nati, corn snake"),
+    modelImage("vladimir.jpg", "Vladimir, corn snake")
   ],
   platform: modelImage("model-20.png", "Naebula creative platform", "50% 50%")
 };
@@ -1186,12 +1189,14 @@ export const modelsContent = {
     animalHeading: "our non-human models", animalIntro: ["If you book a pet and the studio together, you’ll get an even better price!", "Since we’re not an agency, there’s no added margin on booking these pets. It’s all about making your creative process smoother and more affordable."],
     animalPricing: animalPricing.en, animals: [
       { name: "Lilith", description: "Mexican black kingsnake", measurementsTitle: "Measurements", measurements: [["length: 120 cm"], ["legs: 0"]], contactPrefix: "Want to shoot with Lilith", contactSuffix: "?" },
-      { name: "Gülü", description: "Texas white rat snake", measurementsTitle: "Measurements", measurements: [["length: 120 cm"], ["legs: 0"]], contactPrefix: "Want to shoot with Gülü", contactSuffix: "?" }
+      { name: "Gülü", description: "Texas white rat snake", measurementsTitle: "Measurements", measurements: [["length: 120 cm"], ["legs: 0"]], contactPrefix: "Want to shoot with Gülü", contactSuffix: "?" },
+      { name: "Nati", description: "Corn snake", measurementsTitle: "Measurements", measurements: [["length: 110 cm"]], contactPrefix: "Want to shoot with Nati", contactSuffix: "?" },
+      { name: "Vladimir", description: "Corn snake", measurementsTitle: "Measurements", measurements: [["length: 100 cm"]], contactPrefix: "Want to shoot with Vladimir", contactSuffix: "?" }
     ],
     platform: { heading: "Still looking for a model?", subheading: "Try our free platform for finding models / photographers and creatives!", paragraphs: ["We are building a free online platform where you can easily find your next creative partner for your shoot. TFP or paid work, beginners or pros.", "Browse creatives around you or create a project and wait for them to join.", "Try it out for free!"], cta: "go to naebula.app" }
   },
   de: {
-    heroHeading: "zuverlässige Models", heroCopy: "eine Auswahl zuverlässiger professioneller Fotomodelle, mit denen du in unserem Budapester Studio zu einem Festpreis arbeiten kannst", intro: ["Wenn du für dein Fotoshooting ein Model suchst, findest du bei aether art space eine Auswahl zuverlässiger professioneller Models, mit denen wir bereits gern gearbeitet haben. Diese erfahrenen Models wissen, wie sie das Beste aus Fashion-, Porträt- und Kreativshootings herausholen.", "Wenn du Model und Studio zusammen buchst, erhältst du einen noch besseren Preis. Da wir keine Agentur sind, gibt es keinen zusätzlichen Aufschlag für die Buchung unserer Models. So wird dein kreativer Prozess einfacher und erschwinglicher."], feeTitle: "Grundhonorar für Models", feePrice: "15.000 HUF / Stunde", contactLabel: "Kontakt", measurementsTitle: "Maße", contactPrefix: "Möchtest du mit", contactSuffix: "arbeiten?", people: modelProfilesDeWithContact, animalHeading: "unsere nichtmenschlichen Models", animalIntro: ["Wenn du ein Tier und das Studio zusammen buchst, erhältst du einen noch besseren Preis.", "Da wir keine Agentur sind, gibt es keinen zusätzlichen Aufschlag für die Buchung dieser Tiere. So wird dein kreativer Prozess einfacher und erschwinglicher."], animalPricing: animalPricing.de, animals: [{ name: "Lilith", description: "eine mexikanische schwarze Königsnatter", measurementsTitle: "Maße", measurements: [["Länge: 120 cm"], ["Beine: 0"]], contactPrefix: "Möchtest du mit Lilith arbeiten", contactSuffix: "?" }, { name: "Gülü", description: "eine texanische weiße Rattennatter", measurementsTitle: "Maße", measurements: [["Länge: 120 cm"], ["Beine: 0"]], contactPrefix: "Möchtest du mit Gülü arbeiten", contactSuffix: "?" }], platform: { heading: "Suchst du noch ein Model?", subheading: "Teste unsere kostenlose Plattform, um Models, Fotograf:innen und Kreative zu finden.", paragraphs: ["Wir bauen eine kostenlose Online-Plattform, auf der du unkompliziert deine nächsten kreativen Partner:innen für ein Shooting findest – TFP oder bezahlt, Anfänger:innen oder Profis.", "Entdecke Kreative in deiner Nähe oder erstelle ein Projekt und warte, bis sie mitmachen.", "Teste sie kostenlos!"], cta: "zu naebula.app" }
+    heroHeading: "zuverlässige Models", heroCopy: "eine Auswahl zuverlässiger professioneller Fotomodelle, mit denen du in unserem Budapester Studio zu einem Festpreis arbeiten kannst", intro: ["Wenn du für dein Fotoshooting ein Model suchst, findest du bei aether art space eine Auswahl zuverlässiger professioneller Models, mit denen wir bereits gern gearbeitet haben. Diese erfahrenen Models wissen, wie sie das Beste aus Fashion-, Porträt- und Kreativshootings herausholen.", "Wenn du Model und Studio zusammen buchst, erhältst du einen noch besseren Preis. Da wir keine Agentur sind, gibt es keinen zusätzlichen Aufschlag für die Buchung unserer Models. So wird dein kreativer Prozess einfacher und erschwinglicher."], feeTitle: "Grundhonorar für Models", feePrice: "15.000 HUF / Stunde", contactLabel: "Kontakt", measurementsTitle: "Maße", contactPrefix: "Möchtest du mit", contactSuffix: "arbeiten?", people: modelProfilesDeWithContact, animalHeading: "unsere nichtmenschlichen Models", animalIntro: ["Wenn du ein Tier und das Studio zusammen buchst, erhältst du einen noch besseren Preis.", "Da wir keine Agentur sind, gibt es keinen zusätzlichen Aufschlag für die Buchung dieser Tiere. So wird dein kreativer Prozess einfacher und erschwinglicher."], animalPricing: animalPricing.de, animals: [{ name: "Lilith", description: "eine mexikanische schwarze Königsnatter", measurementsTitle: "Maße", measurements: [["Länge: 120 cm"], ["Beine: 0"]], contactPrefix: "Möchtest du mit Lilith arbeiten", contactSuffix: "?" }, { name: "Gülü", description: "eine texanische weiße Rattennatter", measurementsTitle: "Maße", measurements: [["Länge: 120 cm"], ["Beine: 0"]], contactPrefix: "Möchtest du mit Gülü arbeiten", contactSuffix: "?" }, { name: "Nati", description: "eine Kornnatter", measurementsTitle: "Maße", measurements: [["Länge: 110 cm"]], contactPrefix: "Möchtest du mit Nati arbeiten", contactSuffix: "?" }, { name: "Vladimir", description: "eine Kornnatter", measurementsTitle: "Maße", measurements: [["Länge: 100 cm"]], contactPrefix: "Möchtest du mit Vladimir arbeiten", contactSuffix: "?" }], platform: { heading: "Suchst du noch ein Model?", subheading: "Teste unsere kostenlose Plattform, um Models, Fotograf:innen und Kreative zu finden.", paragraphs: ["Wir bauen eine kostenlose Online-Plattform, auf der du unkompliziert deine nächsten kreativen Partner:innen für ein Shooting findest – TFP oder bezahlt, Anfänger:innen oder Profis.", "Entdecke Kreative in deiner Nähe oder erstelle ein Projekt und warte, bis sie mitmachen.", "Teste sie kostenlos!"], cta: "zu naebula.app" }
   },
   hu: {
     heroHeading: "kedvenc modelleink", heroCopy: "megbízható és professzionális fotómodelleink, akikkel budapesti stúdiónkban fix áron alkothatsz",
@@ -1201,7 +1206,9 @@ export const modelsContent = {
     animalHeading: "állat modelleink", animalIntro: ["Ha együtt foglalsz egy állatot és a stúdiót, még jobb árat kapsz – mivel nem vagyunk ügynökség, ezeknek a kisállatoknak a lefoglalása nem jár plusz költséggel. Célunk az, hogy kreatív folyamatod gördülékenyebbé és megfizethetővé tegyük."],
     animalPricing: animalPricing.hu, animals: [
       { name: "Lilith", description: "mexikói fekete királysikló", measurementsTitle: "Méretek", measurements: [["hossz: 120 cm"], ["lábak: 0"]], contactPrefix: "Szeretnél Lilithtel dolgozni", contactSuffix: "?" },
-      { name: "Gülü", description: "texasi fehér patkánysikló", measurementsTitle: "Méretek", measurements: [["hossz: 120 cm"], ["lábak: 0"]], contactPrefix: "Szeretnél Gülüvel dolgozni", contactSuffix: "?" }
+      { name: "Gülü", description: "texasi fehér patkánysikló", measurementsTitle: "Méretek", measurements: [["hossz: 120 cm"], ["lábak: 0"]], contactPrefix: "Szeretnél Gülüvel dolgozni", contactSuffix: "?" },
+      { name: "Nati", description: "gabonasikló", measurementsTitle: "Méretek", measurements: [["hossz: 110 cm"]], contactPrefix: "Szeretnél Natival dolgozni", contactSuffix: "?" },
+      { name: "Vladimir", description: "gabonasikló", measurementsTitle: "Méretek", measurements: [["hossz: 100 cm"]], contactPrefix: "Szeretnél Vladimirral dolgozni", contactSuffix: "?" }
     ],
     platform: { heading: "Még mindig modellt keresel?", subheading: "Próbáld ki ingyenes platformunkat, ahol modelleket, fotósokat és további kreatívokat találhatsz!", paragraphs: ["Egy ingyenes online platformot építünk, ahol könnyedén megtalálhatod a következő kreatív partneredet a fotózásodhoz. TFP vagy fizetett munka, kezdőknek és profiknak egyaránt.", "Böngéssz a környékeden lévő kreatívok között, vagy hozz létre egy projektet, és várd meg, amíg csatlakoznak.", "Próbáld ki ingyen!"], cta: "tovább a naebula.app-ra" }
   }
@@ -2046,7 +2053,7 @@ export const weddingSectionImages = {
   ],
   options: [
     { src: "/images/wix/wedding/source-sections/options-01.png", width: 1000, height: 667, alt: "Engagement photoshoot" },
-    { src: "/images/wix/wedding/source-sections/options-02.jpg", width: 1500, height: 1000, alt: "Bridal boudoir photography" },
+    { src: "/images/wedding/bridal-boudoir-a7301180.webp", width: 1920, height: 1280, alt: "Bridal boudoir photography" },
     { src: "/images/wedding-analogue/film-strip.jpg", width: 5149, height: 3433, alt: "Black-and-white wedding portraits on Ilford film" },
     { src: "/images/wix/wedding/source-sections/options-04.png", width: 928, height: 522, alt: "Polaroid camera rental" },
     { src: "/images/wix/wedding/source-sections/options-05.jpg", width: 6240, height: 4160, alt: "Selfie corner rental" }
@@ -2059,6 +2066,16 @@ export const weddingSectionImages = {
   ],
   testimonial: { src: "/images/wix/wedding/source-sections/testimonial.jpg", width: 1000, height: 1500, alt: "Wedding photography testimonial" }
 };
+
+export const weddingBridalBoudoirImages = [
+  { src: "/images/wedding-bridal-boudoir/a7301084.webp", alt: "Bride in a layered white gown standing in a doorway" },
+  { src: "/images/wedding-bridal-boudoir/a7301195.webp", alt: "White bridal heels beside a rose and scattered pearls" },
+  { src: "/images/wedding-bridal-boudoir/a7301193.webp", alt: "Close-up of a lace bridal garter and pearl jewellery" },
+  { src: "/images/wedding-bridal-boudoir/a7301164.webp", alt: "Bridal portrait on a bed beneath sheer curtains" },
+  { src: "/images/wedding-bridal-boudoir/a7301151.webp", alt: "Bride holding a white rose beneath a veil" },
+  { src: "/images/wedding-bridal-boudoir/a7301185.webp", alt: "Overhead bridal portrait with pearls and a white rose" },
+  { src: "/images/wedding-bridal-boudoir/a7301119.webp", alt: "Bride in a white robe seated beneath sheer curtains" }
+];
 
 const privacySections = [
   ["Interpretation and Definitions", ["The words of which the initial letter is capitalized have meanings defined under the following conditions. The following definitions shall have the same meaning regardless of whether they appear in singular or in plural.", "For the purposes of this Privacy Policy:", "Account means a unique account created for You to access our Service or parts of our Service.", "Affiliate means an entity that controls, is controlled by or is under common control with a party, where \"control\" means ownership of 50% or more of the shares, equity interest or other securities entitled to vote for election of directors or other managing authority.", "Company (referred to as either \"the Company\", \"We\", \"Us\" or \"Our\" in this Agreement) refers to aether art space, Budapest, Tátra utca 29b.", "Cookies are small files that are placed on Your computer, mobile device or any other device by a website, containing the details of Your browsing history on that website among its many uses.", "Country refers to: Hungary", "Device means any device that can access the Service such as a computer, a cellphone or a digital tablet.", "Personal Data is any information that relates to an identified or identifiable individual.", "Service refers to the Website.", "Service Provider means any natural or legal person who processes the data on behalf of the Company. It refers to third-party companies or individuals employed by the Company to facilitate the Service, to provide the Service on behalf of the Company, to perform services related to the Service or to assist the Company in analyzing how the Service is used.", "Usage Data refers to data collected automatically, either generated by the use of the Service or from the Service infrastructure itself (for example, the duration of a page visit).", "Website refers to aether art space, accessible from https://studioaether.com", "You means the individual accessing or using the Service, or the company, or other legal entity on behalf of which such individual is accessing or using the Service, as applicable."]],

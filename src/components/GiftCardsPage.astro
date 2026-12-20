@@ -1,0 +1,420 @@
+---
+import PageHero from "./PageHero.astro";
+import PriceCard from "./PriceCard.astro";
+import ResponsiveImage from "./ResponsiveImage.astro";
+import { packagesContent, selfieContent } from "../data/content.mjs";
+import { creativePrice } from "../data/creativePricing.mjs";
+import { studioPriceLabels, studioPricing } from "../data/studioPricing.mjs";
+import { giftCardGenres } from "../data/giftCardDetails.mjs";
+import { localizedPath } from "../lib/site.mjs";
+import { web3FormsAccessKey } from "../lib/web3forms.mjs";
+
+interface Props {
+  page: { language: "en" | "hu" | "de"; h1: string };
+}
+
+const { page } = Astro.props;
+const { language } = page;
+const copy = {
+  en: {
+    lead: "Give someone a private selfie session, time to create in the studio, or a photoshoot with one of our photographers in Budapest.",
+    studioHeading: "Studio gifts", photoshootHeading: "Photoshoot gift cards",
+    studioLead: "Give someone the studio to themselves, for a selfie session or their own photography projects.",
+    photoshootLead: "Choose a package to give. The recipient can choose from the photoshoot genres below.",
+    selfieEyebrow: "For anyone", membershipEyebrow: "For photographers",
+    selfie: "Selfie Studio",
+    selfieSubtitle: "Gift Card",
+    selfieDescription: "Give them a studio all to themselves. They can come alone or bring someone along and take as many photos as they like at their own pace.",
+    selfieFeatures: ["60-minute private session for 1–4 people", "Studio lighting and a camera with a remote shutter", "Unlimited photos during the session"],
+    membership: "Photo Studio",
+    membershipSubtitle: "Membership Voucher",
+    membershipDescription: "A gift for photographers who want a dedicated space for their own shoots, from testing a new lighting setup to working on a portfolio.",
+    membershipFeatures: [`${studioPricing.passHours} hours of photo studio time, bookable by the hour across visits`, "Studio lighting and equipment included", "Backdrops and other extras are available separately"],
+    photoshootSubtitle: "Gift Card",
+    photoshoots: [
+      { description: "Give someone a relaxed introduction to a professional photoshoot, with a handful of portraits they can keep, share, or use as profile photos.", features: ["6 magazine-quality photos", "One person, one outfit and one studio setup"] },
+      { description: "A gift for someone who’d enjoy a variety of portraits, or for a couple or two friends who want photos together.", features: ["15 magazine-quality photos", "For one or two people", "Up to 3 outfits and 3 studio setups"] },
+      { description: "Give them a chance to bring an ambitious idea to life with custom sets or special lighting, or get a group together for photos worth keeping.", features: ["21 magazine-quality photos", "For one person or a group", "Up to 3 outfits and 3 studio setups"] }
+    ],
+    studioIncluded: "Studio rental included",
+    genresIncluded: "Redeemable for any genre shown below",
+    genresTitle: "Photoshoot genres",
+    genresSubtitle: "Explore the styles the recipient can choose for their photoshoot.",
+    redeemTitle: "How to redeem your gift card",
+    redeemBooking: "Keep the voucher email and use our contact form when you’re ready to book. Mention the voucher and share a few dates that work for you.",
+    redeemOptions: "For a photoshoot gift, tell us the genre you’d like. For a studio membership voucher, book your studio time by the hour and use it across multiple visits.",
+    close: "Close gift card request",
+    addon: "Add make-up & hair", notes: "Additional message (optional)",
+    choose: "Choose this gift", title: "Request a gift card",
+    payment: "We’ll confirm the details and price by email, then send an invoice for bank transfer. Once payment arrives, we’ll email you the voucher so you can give it to the recipient.",
+    type: "Gift type", select: "Choose a gift type", recipient: "Recipient’s name", name: "Billing name", email: "Your email address",
+    address: "Billing address",
+    submit: "Send gift card request", sending: "Sending…", success: "Thank you. We’ll email you to confirm your gift card details.",
+    error: "We couldn’t send your request. Please try again.", contact: "Open the contact form"
+  },
+  hu: {
+    lead: "Ajándékozz privát szelfifotózást, alkotóidőt a stúdióban vagy fotózást budapesti fotósaink egyikével.",
+    studioHeading: "Stúdióajándékok", photoshootHeading: "Fotózás-ajándékutalványok",
+    studioLead: "Ajándékozz privát stúdióidőt szelfifotózásra vagy saját fotós projektekhez.",
+    photoshootLead: "Válassz fotózási csomagot ajándékba. A megajándékozott az alábbi fotózási műfajok közül választhat.",
+    selfieEyebrow: "Bárkinek", membershipEyebrow: "Fotósoknak",
+    selfie: "Szelfistúdió",
+    selfieSubtitle: "Ajándékutalvány",
+    selfieDescription: "Ajándékozz egy stúdiót, ahol csak ők vannak. A megajándékozott jöhet egyedül vagy társasággal, és a saját tempójában annyi képet készíthet, amennyit szeretne.",
+    selfieFeatures: ["60 perc privát stúdióhasználat 1–4 főnek", "Stúdióvilágítás és távirányítós fényképezőgép", "Korlátlan számú kép a fotózás alatt"],
+    membership: "Fotóstúdió",
+    membershipSubtitle: "Tagsági utalvány",
+    membershipDescription: "Ajándék fotósoknak, akik saját projektekhez keresnek helyet, legyen szó új világítás kipróbálásáról vagy portfólióépítésről.",
+    membershipFeatures: [`${studioPricing.passHours} óra stúdióhasználat, óránként foglalható akár több alkalomra`, "Stúdióvilágítás és felszerelés benne van az árban", "A hátterek és egyéb extrák külön kérhetők"],
+    photoshootSubtitle: "Ajándékutalvány",
+    photoshoots: [
+      { description: "Ajándékozz egy kötetlen profi fotózást és néhány portrét, amelyeket a megajándékozott megőrizhet, megoszthat vagy profilképként használhat.", features: ["6 magazinminőségű fotó", "Egy fő, egy öltözék és egy stúdióbeállítás"] },
+      { description: "Ajándék annak, aki többféle portrét szeretne, vagy egy párnak, két barátnak, akik közös képekre vágynak.", features: ["15 magazinminőségű fotó", "Egy vagy két fő részére", "Akár 3 öltözék és 3 stúdióbeállítás"] },
+      { description: "Ajándékozz lehetőséget egy merész ötlet megvalósítására egyedi díszlettel vagy különleges fényekkel, akár egy egész társaságnak.", features: ["21 magazinminőségű fotó", "Egy főtől akár csoportoknak is", "Akár 3 öltözék és 3 stúdióbeállítás"] }
+    ],
+    studioIncluded: "A stúdióbérlés benne van az árban",
+    genresIncluded: "Az alább látható műfajok bármelyikére beváltható",
+    genresTitle: "Fotózási műfajok",
+    genresSubtitle: "Nézd meg, milyen stílusú fotózások közül választhat a megajándékozott.",
+    redeemTitle: "Az ajándékutalvány beváltása",
+    redeemBooking: "Őrizd meg az utalványt tartalmazó e-mailt, és használd a kapcsolatfelvételi űrlapot, amikor foglalni szeretnél. Jelezd, hogy utalványt használsz, és adj meg néhány számodra megfelelő időpontot.",
+    redeemOptions: "Fotózás-ajándékutalvány esetén írd meg, milyen műfajt szeretnél. Stúdiótagsági utalvánnyal óránként foglalhatod a stúdiót, akár több alkalomra is.",
+    close: "Ajándékutalvány-igénylés bezárása",
+    addon: "Smink és frizura hozzáadása", notes: "További üzenet (nem kötelező)",
+    choose: "Ezt választom", title: "Ajándékutalvány igénylése",
+    payment: "E-mailben egyeztetjük a részleteket és az árat, majd küldjük a banki átutalással fizethető számlát. A befizetés után e-mailben küldjük az átadható ajándékutalványt.",
+    type: "Utalvány típusa", select: "Válassz utalványtípust", recipient: "A megajándékozott neve", name: "Számlázási név", email: "E-mail-címed",
+    address: "Számlázási cím",
+    submit: "Igénylés elküldése", sending: "Küldés…", success: "Köszönjük! E-mailben egyeztetjük az ajándékutalvány részleteit.",
+    error: "Az igénylést nem sikerült elküldeni. Próbáld újra.", contact: "Kapcsolatfelvételi űrlap megnyitása"
+  },
+  de: {
+    lead: "Verschenke ein privates Selfie-Shooting, Zeit zum kreativen Arbeiten im Studio oder ein Fotoshooting mit unserem Team in Budapest.",
+    studioHeading: "Studio-Gutscheine", photoshootHeading: "Fotoshooting-Gutscheine",
+    studioLead: "Verschenke private Studiozeit für ein Selfie-Shooting oder für eigene Fotoprojekte.",
+    photoshootLead: "Wähle ein Paket zum Verschenken. Die beschenkte Person kann aus den unten gezeigten Genres wählen.",
+    selfieEyebrow: "Für alle", membershipEyebrow: "Für Fotografen",
+    selfie: "Selfie-Studio",
+    selfieSubtitle: "Geschenkgutschein",
+    selfieDescription: "Verschenke ein Studio ganz für sie allein. Die beschenkte Person kann allein oder in Begleitung kommen und in ihrem eigenen Tempo so viele Fotos machen, wie sie möchte.",
+    selfieFeatures: ["60 Minuten exklusiv im Studio für 1–4 Personen", "Studiolicht und Kamera mit Fernauslöser", "Unbegrenzt viele Fotos während der Session"],
+    membership: "Fotostudio",
+    membershipSubtitle: "Mitgliedschaftsgutschein",
+    membershipDescription: "Ein Geschenk für Fotografen, die Raum für eigene Shootings brauchen, etwa um neues Licht auszuprobieren oder ihr Portfolio zu erweitern.",
+    membershipFeatures: [`${studioPricing.passHours} Stunden im Fotostudio, stundenweise über mehrere Termine buchbar`, "Studiolicht und Studioausstattung inklusive", "Hintergründe und weitere Extras sind separat buchbar"],
+    photoshootSubtitle: "Geschenkgutschein",
+    photoshoots: [
+      { description: "Verschenke einen entspannten Einstieg in ein professionelles Fotoshooting mit Porträts zum Aufbewahren, Teilen oder für ein neues Profilbild.", features: ["6 Fotos in Magazinqualität", "Eine Person, ein Outfit und ein Studio-Set"] },
+      { description: "Ein Geschenk für jemanden, der sich abwechslungsreiche Porträts wünscht, oder für ein Paar oder zwei Freunde, die gemeinsame Fotos möchten.", features: ["15 Fotos in Magazinqualität", "Für eine oder zwei Personen", "Bis zu 3 Outfits und 3 Studio-Sets"] },
+      { description: "Verschenke ein Shooting, bei dem eine ausgefallene Idee mit eigenem Set oder besonderem Licht Wirklichkeit werden kann. Auch für gemeinsame Bilder mit einer Gruppe.", features: ["21 Fotos in Magazinqualität", "Für Einzelpersonen oder Gruppen", "Bis zu 3 Outfits und 3 Studio-Sets"] }
+    ],
+    studioIncluded: "Studiomiete inklusive",
+    genresIncluded: "Für alle unten gezeigten Genres einlösbar",
+    genresTitle: "Fotoshooting-Genres",
+    genresSubtitle: "Entdecke die Stile, aus denen die beschenkte Person wählen kann.",
+    redeemTitle: "So löst du deinen Gutschein ein",
+    redeemBooking: "Bewahre die Gutschein-E-Mail auf und nutze das Kontaktformular, sobald du buchen möchtest. Erwähne den Gutschein und nenne uns ein paar passende Termine.",
+    redeemOptions: "Bei einem Fotoshooting-Gutschein teile uns dein Wunschgenre mit. Mit einem Mitgliedschaftsgutschein kannst du das Studio stundenweise über mehrere Termine buchen.",
+    close: "Gutscheinanfrage schließen",
+    addon: "Make-up & Haarstyling hinzufügen", notes: "Weitere Nachricht (optional)",
+    choose: "Gutschein auswählen", title: "Gutschein anfragen",
+    payment: "Wir bestätigen die Details und den Preis per E-Mail und senden dir eine Rechnung zur Zahlung per Überweisung. Nach Zahlungseingang erhältst du den Gutschein per E-Mail zum Verschenken.",
+    type: "Gutscheinart", select: "Wähle eine Gutscheinart", recipient: "Name der beschenkten Person", name: "Name für die Rechnung", email: "Deine E-Mail-Adresse",
+    address: "Rechnungsanschrift",
+    submit: "Anfrage senden", sending: "Wird gesendet …", success: "Vielen Dank. Wir melden uns per E-Mail, um die Details zu bestätigen.",
+    error: "Die Anfrage konnte nicht gesendet werden. Versuche es erneut.", contact: "Kontaktformular öffnen"
+  }
+}[language];
+
+const addonPrice = creativePrice("makeupAndHair", language);
+const addonLabel = `${copy.addon} · +${addonPrice}`;
+const selfiePrice = String(selfieContent[language].prices[1][2]);
+const normalizePrice = (price: string) => price.replace(/\.(?=\s|$)/g, "").replace(/HUF$/, language === "hu" ? "Ft" : "HUF");
+const studioGifts = [
+  { id: "selfie-studio", eyebrow: copy.selfieEyebrow, title: copy.selfie, subtitle: copy.selfieSubtitle, description: copy.selfieDescription, price: normalizePrice(selfiePrice.split(" / ")[0]), features: copy.selfieFeatures, addon: true },
+  { id: "studio-membership", eyebrow: copy.membershipEyebrow, title: copy.membership, subtitle: copy.membershipSubtitle, description: copy.membershipDescription, price: studioPriceLabels(language).pass, features: copy.membershipFeatures, addon: false }
+];
+const photoshootIds = ["small-photoshoot", "standard-photoshoot", "all-inclusive-photoshoot"];
+const photoshootGifts = packagesContent[language].packages.map((item, index) => ({
+  title: item.title,
+  eyebrow: "",
+  id: photoshootIds[index],
+  subtitle: copy.photoshootSubtitle,
+  description: copy.photoshoots[index].description,
+  features: [copy.genresIncluded, ...copy.photoshoots[index].features, copy.studioIncluded],
+  price: normalizePrice(item.price),
+  addon: true
+}));
+const gifts = [...studioGifts, ...photoshootGifts];
+const genres = giftCardGenres(language);
+---
+
+<PageHero variant="packages" headingId="gift-page-title" title={page.h1} lead={copy.lead} />
+
+{[
+  { heading: copy.studioHeading, lead: copy.studioLead, id: "studio-gifts", gifts: studioGifts },
+  { heading: copy.photoshootHeading, lead: copy.photoshootLead, id: "photoshoot-gifts", gifts: photoshootGifts }
+].map((group) => (
+  <section class="service-section service-section--packages price-section gift-pricing" aria-labelledby={group.id} data-reveal-section>
+    <h2 id={group.id} data-reveal-item>{group.heading}</h2>
+    <p data-reveal-item>{group.lead}</p>
+    <div class:list={["service-package-grid", { "gift-pricing__studio": group.gifts.length === 2 }]}>
+      {group.gifts.map(({ id, addon, eyebrow, title, subtitle, description, price, features }) => (
+        <PriceCard id={id} className="gift-pricing__offer"
+          eyebrow={eyebrow} title={title} subtitle={subtitle} description={description} price={price}
+          features={addon ? [...features, addonLabel] : features}
+          cta={{ label: copy.choose, href: `#order-${id}` }} />
+      ))}
+    </div>
+  </section>
+))}
+
+<section class="service-section gift-genres" aria-labelledby="gift-genres-title" data-reveal-section>
+  <div class="gift-genres__heading">
+    <h2 id="gift-genres-title" data-reveal-item>{copy.genresTitle}</h2>
+    <p data-reveal-item>{copy.genresSubtitle}</p>
+  </div>
+  <ul class="gift-genres__list">
+    {genres.map(({ path, label, image, objectPosition }) => (
+      <li data-reveal-item>
+        <a class="gift-genres__tile" href={localizedPath(path, language)}>
+          <ResponsiveImage image={{ ...image, alt: "", sizes: "(max-width: 640px) 50vw, (max-width: 900px) 33vw, 25vw" }} role="card" objectPosition={objectPosition} />
+          <span class="gift-genres__label">{label}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<section class="service-section gift-redeem" aria-labelledby="gift-redeem-title" data-reveal-section>
+  <h2 id="gift-redeem-title" data-reveal-item>{copy.redeemTitle}</h2>
+  <p data-reveal-item>{copy.redeemBooking}</p>
+  <p data-reveal-item>{copy.redeemOptions}</p>
+  <button class="gift-contact" type="button" data-site-contact-open aria-controls="site-contact-modal">{copy.contact}</button>
+</section>
+
+<dialog class="gift-order" id="gift-order" aria-labelledby="gift-order-title">
+  <div class="gift-order__body">
+    <div class="gift-order__header">
+      <h2 id="gift-order-title">{copy.title}</h2>
+      <button class="gift-order__close" type="button" aria-label={copy.close} data-gift-close>×</button>
+    </div>
+    <p>{copy.payment}</p>
+    <form class="gift-form" data-gift-form data-sending={copy.sending} data-success={copy.success} data-error={copy.error} action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value={web3FormsAccessKey} />
+      <input type="hidden" name="form_type" value="gift_card_order" />
+      <input type="hidden" name="language" value={language} />
+      <input type="checkbox" name="botcheck" hidden tabindex="-1" />
+      <label>{copy.type}
+        <select name="gift_type" required>
+          <option value="" disabled selected>{copy.select}</option>
+          {gifts.map((gift) => <option value={gift.id} data-addon={gift.addon ? "true" : undefined}>{`${gift.title} · ${gift.subtitle}`}</option>)}
+        </select>
+      </label>
+      <label class="gift-form__addon gift-form__wide" data-gift-addon hidden>
+        <input type="checkbox" name="makeup_and_hair" value={addonPrice} disabled />
+        {addonLabel}
+      </label>
+      <label>{copy.recipient}<input name="recipient_name" type="text" required /></label>
+      <label>{copy.name}<input name="name" type="text" autocomplete="billing name" required /></label>
+      <label>{copy.email}<input name="email" type="email" autocomplete="email" required /></label>
+      <label class="gift-form__wide">{copy.address}<textarea name="billing_address" autocomplete="billing street-address" rows="2" required></textarea></label>
+      <label class="gift-form__wide">{copy.notes}<textarea name="message" rows="3"></textarea></label>
+      <button class="button button--dark" type="submit">{copy.submit}</button>
+      <p class="gift-form__wide" data-gift-status role="status"></p>
+    </form>
+  </div>
+</dialog>
+
+<script>
+  import { submitWeb3Form } from "../../public/form-submission.js";
+
+  const dialog = document.querySelector<HTMLDialogElement>("#gift-order");
+  const form = dialog?.querySelector<HTMLFormElement>("[data-gift-form]");
+  const type = form?.querySelector<HTMLSelectElement>("select[name=gift_type]");
+  const button = form?.querySelector<HTMLButtonElement>("button[type=submit]");
+  const status = form?.querySelector<HTMLElement>("[data-gift-status]");
+
+  const addonLabel = form?.querySelector<HTMLLabelElement>("[data-gift-addon]");
+  const addon = addonLabel?.querySelector<HTMLInputElement>("input");
+  if (dialog && form && type && button && status && addonLabel && addon) {
+    const updateAddon = () => {
+      const eligible = type.selectedOptions[0]?.dataset.addon === "true";
+      addonLabel.hidden = !eligible;
+      addon.disabled = !eligible;
+      if (!eligible) addon.checked = false;
+    };
+
+    const openGift = (hash: string) => {
+      const prefix = "#order-";
+      if (!hash.startsWith(prefix)) return;
+      const id = hash.slice(prefix.length);
+      if (!Array.from(type.options).some((option) => option.value === id)) return;
+      type.value = id;
+      updateAddon();
+      if (!dialog.open) dialog.showModal();
+    };
+
+    type.addEventListener("change", updateAddon);
+    dialog.querySelector("[data-gift-close]")?.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    document.querySelectorAll<HTMLAnchorElement>('.gift-pricing a[href^="#order-"]').forEach((link) => {
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        openGift(link.hash);
+      });
+    });
+    openGift(window.location.hash);
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (button.disabled) return;
+      button.disabled = true;
+      status.textContent = form.dataset.sending ?? "";
+      try {
+        await submitWeb3Form(form, {
+          formType: "gift_card_order",
+          pagePath: window.location.pathname,
+          location: "gift-cards",
+          subjectPrefix: "Gift card request"
+        });
+        form.reset();
+        updateAddon();
+        status.textContent = form.dataset.success ?? "";
+      } catch {
+        status.textContent = form.dataset.error ?? "";
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+</script>
+
+<style>
+  .gift-pricing :global(.gift-pricing__offer) { scroll-margin-block-start: 120px; }
+  .gift-pricing :global(.gift-pricing__offer .price-card__subtitle) {
+    display: table;
+    max-width: 100%;
+    padding: 5px 9px;
+    border: 1px solid var(--price-card-edge);
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--price-card-edge) 15%, transparent);
+    color: color-mix(in srgb, var(--price-card-edge) 65%, white);
+    overflow-wrap: anywhere;
+  }
+  .gift-contact { text-decoration: underline; text-underline-offset: .2em; }
+  .gift-contact {
+    padding: 8px 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .gift-genres__heading { text-align: center; }
+  .gift-genres__heading p { margin: 8px auto 0; }
+  .gift-genres .gift-genres__list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 24px;
+    padding: 0;
+    list-style: none;
+  }
+  .gift-genres__list li { margin: 0; }
+  .gift-genres__tile {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--ink);
+    color: white;
+    text-decoration: none;
+  }
+  .gift-genres__tile :global(picture) {
+    display: block;
+    position: absolute;
+    inset: 0;
+  }
+  .gift-genres__tile :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .gift-genres__label {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 1;
+    padding: 18px clamp(8px, 2vw, 18px) clamp(8px, 2vw, 16px);
+    background: linear-gradient(transparent, rgb(0 0 0 / 90%) 75%);
+    color: #fff;
+    font: 700 clamp(14px, 2vw, 20px)/1.2 var(--sans);
+    overflow-wrap: anywhere;
+  }
+  .gift-genres__tile:hover .gift-genres__label,
+  .gift-genres__tile:focus-visible .gift-genres__label { text-decoration: underline; }
+  @media (max-width: 900px) {
+    .gift-genres .gift-genres__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .gift-genres .gift-genres__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .gift-redeem { margin-bottom: clamp(24px, 5vw, 72px); }
+  .gift-order {
+    width: min(760px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .gift-order::backdrop { background: rgb(0 0 0 / 65%); }
+  .gift-order__body { padding: clamp(18px, 4vw, 36px); }
+  .gift-order__header { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+  .gift-order h2 { margin: 0; }
+  .gift-order__close {
+    flex: 0 0 44px;
+    min-height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 24px;
+    cursor: pointer;
+  }
+  .gift-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    justify-items: start;
+    gap: 16px;
+    margin-block: 24px 16px;
+  }
+  .gift-form label { display: grid; gap: 6px; width: 100%; }
+  .gift-form input:not([hidden]):not([type=checkbox]), .gift-form select, .gift-form textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--muted);
+    border-radius: 6px;
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+  }
+  .gift-form__wide { grid-column: 1 / -1; }
+  [data-gift-status]:empty { display: none; }
+  .gift-form .gift-form__addon { display: flex; align-items: center; }
+  .gift-form .gift-form__addon[hidden] { display: none; }
+  @media (min-width: 761px) {
+    .gift-pricing__studio { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 760px) {
+    .gift-form { grid-template-columns: 1fr; }
+  }
+</style>

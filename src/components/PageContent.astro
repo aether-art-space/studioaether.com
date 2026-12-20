@@ -3,13 +3,14 @@ import { koreanSelfie } from "../data/koreanSelfie.mjs";
 import { idPhotoPricing } from "../data/idPhotoPricing.mjs";
 import { bookingExtrasFor } from "../data/bookingExtras.mjs";
 import { studioPriceLabels } from "../data/studioPricing.mjs";
-import { faqGroupsFor, introFor, site, localizedNav, localizedPath, naturalGerman } from "../lib/site.mjs";
-import { homeContent, studioContent, studioImages, studioGalleryImages, studioBackdropImages, selfieContent, selfieImages, equipmentContent, equipmentImages, equipmentCaptions, propsContent, propsImages, propsCaptions, residentArtistContent, residentArtistImages, modelsContent, modelImages, modelDigitalsGuideContent, packagesContent, photoPackageSets, commonUpgrades, weddingCreativeUpgrades, serviceContent, serviceImages, corporateGalleryImages, specialContent, specialImages, mentoringContent, mentoringImages, seasonalContent, seasonalImages, profileContent, profileImages, postBookingContent, selfiePostBookingContent, weddingContent, weddingSecondTestimonial, weddingContentCreation, weddingCategoryGalleries, weddingImages, weddingSectionImages, legalContent, homeImages } from "../data/content.mjs";
+import { faqGroupsFor, giftCardFaq, introFor, site, localizedNav, localizedPath, naturalGerman } from "../lib/site.mjs";
+import { homeContent, studioContent, studioImages, studioGalleryImages, studioBackdropImages, selfieContent, selfieImages, equipmentContent, equipmentImages, equipmentCaptions, propsContent, propsImages, propsCaptions, residentArtistContent, residentArtistImages, modelsContent, modelImages, modelDigitalsGuideContent, packagesContent, photoPackageSets, commonUpgrades, weddingCreativeUpgrades, serviceContent, serviceImages, corporateGalleryImages, specialContent, specialImages, mentoringContent, mentoringImages, seasonalContent, seasonalImages, profileContent, profileImages, postBookingContent, selfiePostBookingContent, weddingContent, weddingSecondTestimonial, weddingContentCreation, weddingCategoryGalleries, weddingImages, weddingSectionImages, weddingBridalBoudoirImages, legalContent, homeImages } from "../data/content.mjs";
 import ArtistCard from "./ArtistCard.astro";
 import BusinessSelfie from "./BusinessSelfie.astro";
 import SelfieProcess from "./SelfieProcess.astro";
 import SelfiePricing from "./SelfiePricing.astro";
 import SelfieGiftBanner from "./SelfieGiftBanner.astro";
+import StudioGiftPromo from "./StudioGiftPromo.astro";
 import CircularCard from "./CircularCard.astro";
 import ExtrasCard from "./ExtrasCard.astro";
 import GalleryLightbox from "./GalleryLightbox.astro";
@@ -30,6 +31,8 @@ import StudioSection from "./StudioSection.astro";
 import ServiceTestimonials from "./ServiceTestimonials.astro";
 import ResponsiveImage from "./ResponsiveImage.astro";
 import GalleryImage from "./GalleryImage.astro";
+import GalleryOverview from "./GalleryOverview.astro";
+import GalleryOverviewTrigger from "./GalleryOverviewTrigger.astro";
 import { resolveImage } from "../lib/images.mjs";
 import { inferGalleryMetadata } from "../lib/galleryMetadata.mjs";
 import { InstagramLogoIcon, XLogoIcon } from "@phosphor-icons/react/ssr";
@@ -151,11 +154,14 @@ const modelDigitalsGuideImage = specialImages.modelCard;
 const modelDigitalsPackages = (photoPackageSets as any).models[language];
 const modelDetails = specialType === "models" ? specialPageAny.sections.slice(0, -1) : [];
 const modelFaceCard = specialType === "models" ? specialPageAny.sections.at(-1) : null;
-const specialFaq = specialType === "models" && specialPageAny?.faq?.length
+const specialFaqItems = specialType === "models" && specialPageAny?.faq?.length
   ? specialPageAny.faq.map((item: any[], index: number) => index === specialPageAny.faq.length - 1
     ? [item[0], [{ type: "paragraph", text: item[1] }, { type: "link", text: de ? "Vollständiger Vorbereitungsguide" : hu ? "Teljes felkészülési útmutató" : "Full preparation guide", href: localizedPath("/model-digitals-preparation", language), className: "button button--secondary" }]]
     : item)
   : specialPageAny?.faq;
+const specialFaq = specialType === "glamour" || specialType === "models"
+  ? [...(specialFaqItems ?? []), giftCardFaq(language, specialType)]
+  : specialFaqItems;
 const isIdPhoto = isLocalizedRoute("/id-photo");
 const formatIdPhotoPrice = (amount: number) => {
   const formatted = new Intl.NumberFormat("en-US").format(amount).replace(/,/g, de ? "." : hu ? " " : ",");
@@ -990,6 +996,7 @@ const relatedHref = localizedPath("/packages", language);
         {packagesPageWithTitleLines.map((packageItem: any) => <PriceCard title={packageItem.title} titleLines={packageItem.titleLines} description={packageItem.description} price={packageItem.price} features={packageItem.features} cta={priceCardCtas.contact} />)}
       </div>
     </section>
+    <SelfieGiftBanner language={language} photoshoot="packages" />
     <UpgradeSection items={packagesPageAny.upgrades} cardsOnly ariaLabel={de ? "Zusatzleistungen" : hu ? "Kiegészítő szolgáltatások" : "Upgrade options"} />
     <section class="home-services packages-genres" aria-labelledby="packages-genres-title">
       <div class="home-services__intro">
@@ -1048,7 +1055,7 @@ const relatedHref = localizedPath("/packages", language);
       </section>
       <div class="models-animal__cards">
         {modelPageAny.animals.map((animal: any, index: number) => <article class="model-animal">
-          <ResponsiveImage image={de
+          <ResponsiveImage image={index >= 2 ? { ...modelImages.animals[index], alt: animal.name + (hu ? ", gabonasikló" : de ? ", Kornnatter" : ", corn snake") } : de
             ? { ...modelImages.animals[index], alt: index === 0 ? "Lilith, mexikanische schwarze Königsnatter" : "Gülü, texanische weiße Rattennatter" }
             : hu
               ? { ...modelImages.animals[index], alt: index === 0 ? "Lilith, mexikói fekete királysikló" : "Gülü, texasi fehér patkánysikló" }
@@ -1056,7 +1063,7 @@ const relatedHref = localizedPath("/packages", language);
           <div class="model-animal__body">
             <h3>{animal.name}</h3>
             <p>{animal.description}</p>
-            <h4>{animal.measurementsTitle}</h4>
+            {animal.measurementsTitle && <h4>{animal.measurementsTitle}</h4>}
             <div class="model-measurements">{animal.measurements.map((group: string[]) => <p>{group.map((line) => <span>{line}</span>)}</p>)}</div>
             <div class="model-card__action"><p>{animal.contactPrefix}{animal.contactSuffix}</p><button class="button button--outline" type="button" data-contact-open aria-controls="footer-contact-modal">{modelPageAny.contactLabel}</button></div>
           </div>
@@ -1163,6 +1170,7 @@ const relatedHref = localizedPath("/packages", language);
     <PriceSection className="seasonal-price-section seasonal-price-section--with-upgrades" heading={seasonalPage.packageHeading} lead={seasonalPage.packageLead} packages={seasonalPackages} includesLabel={de ? "Im Paket enthalten:" : hu ? "A csomag tartalma:" : "This package includes:"} headingId="seasonal-packages-title" cta={priceCardCtas.contact}>
       <PricingTabs slot="tabs" language={page.language} active="packages" includePackages />
     </PriceSection>
+    <SelfieGiftBanner language={language} photoshoot="christmas" />
       <UpgradeSection items={packagesContent[language].upgrades} cardsOnly ariaLabel={de ? "Zusatzleistungen" : hu ? "Kiegészítő szolgáltatások" : "Upgrade options"} />
     <StudioSection className="christmas-photoshoot-studio-section" heading={seasonalPage.studioHeading} intro={seasonalPage.studioIntro} bullets={seasonalPage.studioBullets} tail={seasonalPage.studioTail} imageSrc={localizedSeasonalStudioIntroImage?.src || studioSectionImage} imageAlt={localizedSeasonalStudioIntroImage?.alt || studioSectionImageAlt} imageWidth={localizedSeasonalStudioIntroImage?.width || 2345} imageHeight={localizedSeasonalStudioIntroImage?.height || 2931} emphasizeBulletLeadins />
     <ServiceTestimonials language={language} service="christmas" />
@@ -1266,8 +1274,32 @@ const relatedHref = localizedPath("/packages", language);
     </section>
     <section class="wedding-glance"><div class="wedding-glance__copy"><h2>{weddingPage.glanceHeading}</h2><p>{weddingPage.glanceIntro}</p><ul>{weddingPage.glance.map((item: string) => <li>{item}</li>)}</ul></div><ResponsiveImage image={localizedWeddingSectionImages.glance} role="content" loading="lazy" /></section>
     <section id="wedding-packages" class="wedding-packages"><h2>{weddingPage.packagesHeading}</h2><p>{weddingPage.packagesIntro}</p><div class="service-package-grid wedding-package-grid">{weddingPage.packageCards.map((packageItem: any, index: number) => <PriceCard className="wedding-package-card" eyebrow={weddingPackageLabels[index]} title="" titleLines={packageItem.titleLines} description={packageItem.description} price={packageItem.price} includesLabel={weddingUi.includes} features={packageItem.features} featureBreaks={weddingPackageFeatureBreaks[index]} highlightedFeatures={weddingPackageHighlights[index]} cta={priceCardCtas.contact} />)}</div><ExtrasSection heading={de ? "Make-up, Haare & Styling" : hu ? "Smink, haj és styling" : "Make-up, hair & styling"} items={serviceUpgradesWithLinks} showLinks className="wedding-creative-extras" headingId="wedding-creative-extras-title" /><h2 class="wedding-included-heading">{weddingPage.includedHeading}</h2><div class="wedding-included-grid">{weddingPage.included.map((item: string[]) => <article><h3>{hu && item[0] === "Gyors átadás" ? <>Gyors{" "}<br class="wedding-included-title-break" />átadás</> : item[0]}</h3><p>{item[1]}</p></article>)}</div></section>
-    <section class="wedding-build"><h2>{weddingPage.buildHeading}</h2><p>{weddingPage.buildIntro}</p><div class="service-upgrade-grid wedding-feature-grid">{weddingCoverageCards.map((card: any, index: number) => <div class="wedding-coverage-gallery" data-gallery><ExtrasCard className="wedding-feature-card" title={card.title} description={card.description} priceLabel={card.priceLabel} price={card.price} image={localizedWeddingSectionImages.coverage[index]}><button slot="action" class="text-link wedding-gallery-link" type="button" data-gallery-trigger aria-label={`${de ? "Galerie ansehen" : hu ? "Galéria megtekintése" : "View gallery"}: ${card.title}`}>{de ? "Galerie ansehen" : hu ? "Galéria megtekintése" : "View gallery"} <svg class="wedding-gallery-link__arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" /></svg></button></ExtrasCard><div hidden>{weddingCoverageGalleryImages[index].map((image: any) => { const asset = resolveImage(image, "gallery"); return <span data-gallery-image data-gallery-src={asset.lightbox.fallback} data-gallery-avif={asset.lightbox.avif} data-gallery-webp={asset.lightbox.webp} data-gallery-fallback={asset.lightbox.fallback} data-gallery-width={asset.lightbox.width} data-gallery-height={asset.lightbox.height} data-gallery-alt={image.alt} data-gallery-title={card.title} />; })}</div></div>)}</div><p class="wedding-choice-note">{weddingUi.choice}</p><p class="wedding-choice-note wedding-choice-note--followup"><a class="text-link" href="#wedding-contact">{weddingUi.contact}</a> {weddingUi.followup}</p></section>
-    <section class="wedding-options"><h2>{weddingPage.optionalHeading}</h2><p>{weddingPage.optionalIntro}</p><div class="service-upgrade-grid wedding-option-grid wedding-option-grid--primary">{weddingPrimaryOptionCards.map((card: any) => <ExtrasCard className="wedding-option-card" title={card.title} description={card.description} priceLabel={card.priceLabel} price={card.price} image={card.image} />)}</div><h2 class="wedding-addons-heading" id="wedding-extras">{weddingUi.addOns}</h2><p>{weddingUi.addOnsIntro}</p><div class="service-upgrade-grid wedding-option-grid wedding-option-grid--addons"><ExtrasCard className="wedding-option-card" {...weddingContentCreationCard} />{weddingAddonCards.map((card: any) => <ExtrasCard className="wedding-option-card" title={card.title} description={card.description} priceLabel={card.priceLabel} price={card.price} image={card.image} />)}</div><p class="wedding-choice-note">{weddingUi.choice}</p><p class="wedding-choice-note wedding-choice-note--followup"><a class="text-link" href="#wedding-contact">{weddingUi.contact}</a> {weddingUi.followup}</p></section>
+    <section class="wedding-build">
+      <h2>{weddingPage.buildHeading}</h2>
+      <p>{weddingPage.buildIntro}</p>
+      <div class="service-upgrade-grid wedding-feature-grid">
+        {weddingCoverageCards.map((card: any, index: number) => (
+          <div class="wedding-coverage-gallery">
+            <ExtrasCard className="wedding-feature-card" title={card.title} description={card.description} priceLabel={card.priceLabel} price={card.price} image={localizedWeddingSectionImages.coverage[index]}>
+              <GalleryOverviewTrigger slot="action" id={`wedding-gallery-${index}`} title={card.title} hu={hu} de={de} />
+            </ExtrasCard>
+            <GalleryOverview id={`wedding-gallery-${index}`} title={card.title} description={card.description} inclusionLabel={card.priceLabel} inclusion={card.price} images={weddingCoverageGalleryImages[index]} hu={hu} de={de} />
+          </div>
+        ))}
+      </div>
+      <p class="wedding-choice-note">{weddingUi.choice}</p>
+      <p class="wedding-choice-note wedding-choice-note--followup"><a class="text-link" href="#wedding-contact">{weddingUi.contact}</a> {weddingUi.followup}</p>
+    </section>
+    <section class="wedding-options"><h2>{weddingPage.optionalHeading}</h2><p>{weddingPage.optionalIntro}</p><div class="service-upgrade-grid wedding-option-grid wedding-option-grid--primary">
+      {weddingPrimaryOptionCards.map((card: any, index: number) => (
+        <div class="wedding-coverage-gallery">
+          <ExtrasCard className="wedding-option-card" {...card}>
+            <GalleryOverviewTrigger slot="action" id={`wedding-option-gallery-${index}`} title={card.title} hu={hu} de={de} />
+          </ExtrasCard>
+          <GalleryOverview id={`wedding-option-gallery-${index}`} title={card.title} description={card.description} inclusionLabel={card.priceLabel} inclusion={card.price} images={index === 1 ? [card.image, ...weddingBridalBoudoirImages] : [card.image]} hu={hu} de={de} />
+        </div>
+      ))}
+    </div><h2 class="wedding-addons-heading" id="wedding-extras">{weddingUi.addOns}</h2><p>{weddingUi.addOnsIntro}</p><div class="service-upgrade-grid wedding-option-grid wedding-option-grid--addons"><ExtrasCard className="wedding-option-card" {...weddingContentCreationCard} />{weddingAddonCards.map((card: any) => <ExtrasCard className="wedding-option-card" title={card.title} description={card.description} priceLabel={card.priceLabel} price={card.price} image={card.image} />)}</div><p class="wedding-choice-note">{weddingUi.choice}</p><p class="wedding-choice-note wedding-choice-note--followup"><a class="text-link" href="#wedding-contact">{weddingUi.contact}</a> {weddingUi.followup}</p></section>
     <section class="wedding-photographers"><div class="wedding-photographers__copy"><h2>{weddingPage.photographersHeading}</h2><p class="wedding-photographers__intro">{weddingUi.photographerIntro}</p><p>{weddingPage.photographersIntro.replace(weddingUi.photographerIntro + " ", "")}</p>{weddingPage.photographers.map((person: string[]) => <div class="wedding-photographer"><h3>{person[0]}</h3><strong>{person[1]}</strong><p>{person[2]}</p></div>)}<p class="wedding-photographers__tail">{weddingUi.photographerTail}</p></div><div class="wedding-photographers__image"><ResponsiveImage image={{ src: "/images/wedding/wedding-photographers-fp4.webp", width: 1400, height: 1758, alt: de ? "Die beiden Hochzeitsfotograf:innen" : hu ? "A két esküvői fotós" : "The two wedding photographers" }} role="content" loading="lazy" /></div></section>
     <section class="wedding-approach"><h2>{weddingPage.approachHeading}</h2><p>{weddingPage.approachIntro}</p><div class="wedding-approach-grid">{weddingPage.approach.map((item: string[], index: number) => <CircularCard variant="feature" className="wedding-approach-card" title={item[0]} copy={item[1]} image={localizedWeddingSectionImages.approach[index]} />)}<CircularCard variant="feature" className="wedding-approach-card" title={de ? "Durchdachte Planung" : hu ? "Átgondolt tervezés" : "Thoughtful Planning"} copy={de ? "Wir planen nach euren Wünschen und schaffen Zeit für Porträts, damit ihr eure Feier entspannt genießen könnt." : hu ? "A számotokra fontos dolgokhoz igazítjuk a fotózást, hogy a portrék mellett az ünneplésre is maradjon időtök." : "We plan around your priorities, making time for portraits while leaving you free to enjoy the celebration."} image={{ src: "/images/wedding/thoughtful-planning.webp", width: 640, height: 640, alt: de ? "Braut genießt den Hochzeitstanz" : hu ? "Menyasszony az esküvői tánc közben" : "Bride enjoying the wedding dance" }} /></div></section>
     <section class="wedding-testimonials"><h2>{weddingPage.testimonialHeading}</h2><p class="wedding-testimonials__intro">{weddingPage.testimonialIntro}</p><div class="wedding-testimonials__slides" aria-live="polite"><div class="wedding-testimonial"><ResponsiveImage image={localizedWeddingSectionImages.testimonial} role="content" loading="lazy" /><div><blockquote>{weddingPage.testimonial.split("\n").map((paragraph: string) => <p>{paragraph}</p>)}</blockquote><cite>{weddingPage.testimonialName}</cite></div></div><div class="wedding-testimonial wedding-testimonial--second"><ResponsiveImage image={{ src: "/images/wedding/dora-adam-testimonial.webp", width: 1600, height: 1067, alt: de ? "Dóra und Ádám im Weinberg" : hu ? "Dóra és Ádám a szőlőben" : "Dóra and Ádám in a vineyard" }} role="content" loading="lazy" objectPosition="70% center" /><div><blockquote>{weddingSecondTestimonial[de ? "de" : hu ? "hu" : "en"].text.split("\n").filter(Boolean).map((paragraph: string) => <p>{paragraph}</p>)}</blockquote><cite>{weddingSecondTestimonial[de ? "de" : hu ? "hu" : "en"].name}</cite></div></div></div><div class="wedding-testimonials__controls" hidden><button type="button" data-testimonial-prev aria-label={de ? "Vorherige Bewertung" : hu ? "Előző vélemény" : "Previous testimonial"}><span aria-hidden="true">‹</span></button><span class="wedding-testimonials__counter" aria-hidden="true">1 / 2</span><button type="button" data-testimonial-next aria-label={de ? "Nächste Bewertung" : hu ? "Következő vélemény" : "Next testimonial"}><span aria-hidden="true">›</span></button></div></section>
@@ -1323,6 +1355,7 @@ const relatedHref = localizedPath("/packages", language);
     {specialType === "models" && modelFaceCard && <section class="model-face-card-section" aria-label={de ? "Kostenlose PDF-Modelkarte" : hu ? "Digitális modell-kártya" : "Free PDF face-card"}><GalleryImage image={de ? { ...specialImages.modelCard, alt: "digitale Modelkarte als PDF" } : specialImages.modelCard} className="model-face-card-section__image" label={de ? "Kostenlose PDF-Modelkarte öffnen" : hu ? "Digitális modell-kártya megnyitása" : "Open free PDF face-card"} /><div class="model-face-card-section__copy"><h2>{modelFaceCard[0]}</h2><p>{modelFaceCard[1]}</p></div></section>}
     {specialType === "glamour" && <section class="service-section service-special-sections glamour-details"><div class="glamour-details-grid">{specialPageAny.sections.map((item: string[]) => <div class="service-info"><h3>{item[0]}</h3><p>{item[1]}</p></div>)}</div></section>}
     <PriceSection heading={specialPageAny.packageHeading} lead={specialPageAny.packageLead} packages={specialPackages} includesLabel={de ? "Im Paket enthalten:" : hu ? "A csomag tartalma:" : "This package includes:"} headingId="special-packages-title" cta={priceCardCtas.contact} />
+    {specialType && <SelfieGiftBanner language={language} photoshoot={specialType} />}
     {specialType !== "pet" && <ExtrasSection heading={de ? "Zusatzleistungen" : hu ? "kiegészítő szolgáltatások" : "upgrade your shoot"} intro={[de ? "Buche unser komplettes Kreativteam" : hu ? "vedd igénybe teljes kreatív csapatunkat" : "use our entire creative team", de ? "Buche alles bequem in einem Schritt" : hu ? "foglalj le mindent egyszerre fotózásodhoz" : "save the hassle and book everything in one go"]} items={commonUpgrades[language]} headingId="special-extras-title" />}
     <StudioSection heading={specialPageAny.studioHeading} intro={specialPageAny.studioIntro} bullets={specialPageAny.studioBullets} tail={specialPageAny.studioTail} imageSrc={studioSectionImage} imageAlt={studioSectionImageAlt} emphasizeBulletLeadins />
     <ServiceTestimonials language={language} service={specialType!} />
@@ -1348,6 +1381,7 @@ const relatedHref = localizedPath("/packages", language);
       <HorizontalMasonryGallery {...galleryA11y} images={localizedServiceImagesAny} label={de ? "Porträtfotografie-Galerie" : hu ? "Portréfotózási galéria" : "Portrait photography gallery"} />
       </section>
       <PriceSection note={servicePageAny.firstTimers} heading={servicePageAny.packageHeading} lead={servicePageAny.packageLead} packages={servicePackages} includesLabel={de ? "Im Paket enthalten:" : hu ? "A csomag tartalma:" : "This package includes:"} headingId="portrait-packages-title" cta={priceCardCtas.contact} />
+      <SelfieGiftBanner language={language} photoshoot="portrait" />
       <ExtrasSection heading={de ? "Zusatzleistungen" : hu ? "kiegészítő szolgáltatások" : "upgrade your shoot"} intro={[de ? "Buche unser komplettes Kreativteam" : hu ? "vedd igénybe teljes kreatív csapatunkat" : "use our entire creative team", de ? "Buche alles bequem in einem Schritt" : hu ? "foglalj le mindent egyszerre fotózásodhoz" : "save the hassle and book everything in one go"]} items={serviceUpgradesWithLinks} showLinks headingId="portrait-extras-title" />
     </>}
     {serviceType === "fitness" && <>
@@ -1356,6 +1390,7 @@ const relatedHref = localizedPath("/packages", language);
       </section>
       <section class="service-section service-section--audience"><h2>{servicePageAny.audienceHeading}</h2><p>{servicePageAny.audienceIntro}</p><div class="service-audience-grid">{servicePageAny.audience.map((item: string[], index: number) => <article><ResponsiveImage image={{ ...localizedFitnessAudienceImages[index], width: 258, height: 258, sizes: "(min-width: 1200px) 20vw, (min-width: 761px) 32vw, 100vw" }} role="card" loading="lazy" /><h3>{item[0]}</h3><p>{item[1]}</p></article>)}</div></section>
       <PriceSection heading={servicePageAny.packageHeading} lead={servicePageAny.packageLead} packages={servicePageAny.packages} includesLabel={de ? "Im Paket enthalten:" : hu ? "A csomag tartalma:" : "This package includes:"} headingId="fitness-packages-title" cta={priceCardCtas.contact} />
+      <SelfieGiftBanner language={language} photoshoot="fitness" />
       <ExtrasSection heading={servicePageAny.upgradesHeading} intro={[servicePageAny.upgradesSubheading, servicePageAny.upgradesIntro]} items={serviceUpgrades} headingId="fitness-extras-title" />
     </>}
     {serviceType === "corporate" && <>
@@ -1366,6 +1401,7 @@ const relatedHref = localizedPath("/packages", language);
         <section class="service-section corporate-details"><div class="corporate-details-grid">{servicePageAny.sections.map((item: string[]) => <div class="service-info"><h3>{item[0]}</h3><p>{item[1]}</p></div>)}</div></section>
       </section>
       <PriceSection className="service-section--corporate-packages" gridClassName="service-package-grid--corporate" heading={servicePageAny.packageHeading} lead={servicePageAny.packageLead} packages={servicePageAny.packages} includesLabel={de ? "Im Paket enthalten:" : hu ? "A csomag tartalma:" : "This package includes:"} headingId="corporate-packages-title" cta={priceCardCtas.contact} />
+      <SelfieGiftBanner language={language} photoshoot="corporate" />
     </>}
     {serviceType !== "commercial" && serviceType !== "corporate" && <><StudioSection heading={servicePageAny.studioHeading} intro={servicePageAny.studioIntro} bullets={servicePageAny.studioBullets} tail={servicePageAny.studioTail} imageSrc={studioSectionImage} imageAlt={studioSectionImageAlt} emphasizeBulletLeadins /><ServiceTestimonials language={language} service={serviceType!} /></>}
     {serviceType === "corporate" && <>
@@ -1389,6 +1425,7 @@ const relatedHref = localizedPath("/packages", language);
       <PriceSection id="studio-pricing" className="booking-price-section booking-price-section--with-upgrades" gridClassName="booking-price-grid" packages={bookingPackages} headingId="booking-prices-title" ariaLabel={de ? "Studio-Mietpreise" : hu ? "Stúdióbérlés árak" : "Studio rental rates"} cta={priceCardCtas.studio}>
       <PricingTabs slot="tabs" language={page.language} active="studio" />
     </PriceSection>
+    <StudioGiftPromo language={page.language} />
     <UpgradeSection items={packagesContent[language].upgrades} cardsOnly ariaLabel={de ? "Zusatzleistungen" : hu ? "Kiegészítő szolgáltatások" : "Upgrade options"} />
     <InfoBox class="booking-note">
       <ul>
