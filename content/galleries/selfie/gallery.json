@@ -66,6 +66,18 @@
       "alt": "Selfie studio portrait with black backdrop",
       "width": 3936,
       "height": 2648
+    },
+    "01a-snake-portrait.jpg": {
+      "alt": "Studio portrait with a black snake"
+    },
+    "03a-beauty-portrait.jpg": {
+      "alt": "Close-up beauty portrait with gold earrings"
+    },
+    "05a-pink-angel-wings.jpg": {
+      "alt": "Portrait in pink with white angel wings"
+    },
+    "07a-pink-lollipop-portrait.jpg": {
+      "alt": "Portrait with a lollipop against a pink backdrop"
     }
   }
 }
