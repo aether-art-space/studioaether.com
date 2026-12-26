@@ -7,7 +7,7 @@ const { page, content } = Astro.props;
 const hu = page.language === 'hu';
 const de = page.language === 'de';
 const selfie = page.path.endsWith("/selfie-post-booking");
-const care = studioCare[page.language];
+const care = studioCare[page.language as "en" | "hu" | "de" | "ko"];
 const footwear = hu
   ? 'A hátterekre cipő nélkül vagy alaposan megtisztított cipőben léphetsz.'
   : de
