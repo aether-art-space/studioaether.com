@@ -112,7 +112,7 @@ for (const page of renderedPages) {
   const isSelfieFaqPage = page.path.endsWith("/selfie-studio-budapest");
   const visibleSelfieFaqCount = [...html.matchAll(/<details\b[^>]*class=["'][^"']*selfie-faq__item/g)].length;
   if (page.section === "faq" && (!faqNode || faqNode.mainEntity?.length !== [...html.matchAll(/class="faq-item"/g)].length)) fail.push(`FAQPage schema does not match visible FAQ content: ${page.path}`);
-  if (isSelfieFaqPage && (!faqNode || faqNode.mainEntity?.length !== 6 || visibleSelfieFaqCount !== 6)) fail.push(`Selfie FAQ schema does not match the six visible accordions: ${page.path}`);
+  if (isSelfieFaqPage && (!faqNode || faqNode.mainEntity?.length !== 7 || visibleSelfieFaqCount !== 7)) fail.push(`Selfie FAQ schema does not match the seven visible accordions: ${page.path}`);
   if (page.section !== "faq" && !isSelfieFaqPage && faqNode) fail.push(`unexpected FAQPage schema: ${page.path}`);
 }
 

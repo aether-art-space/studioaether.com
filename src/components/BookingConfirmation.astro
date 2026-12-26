@@ -1,0 +1,95 @@
+---
+import { ClockIcon, CreditCardIcon, MapPinIcon, ArrowUpRightIcon, ShieldCheckIcon } from '@phosphor-icons/react/ssr';
+import { studioCare } from '../lib/site.mjs';
+import InfoBox from './InfoBox.astro';
+import { site } from '../data/routes.mjs';
+const { page, content } = Astro.props;
+const hu = page.language === 'hu';
+const de = page.language === 'de';
+const selfie = page.path.endsWith("/selfie-post-booking");
+const care = studioCare[page.language];
+const footwear = hu
+  ? 'A hátterekre cipő nélkül vagy alaposan megtisztított cipőben léphetsz.'
+  : de
+    ? 'Betritt die Hintergründe bitte ohne Schuhe oder mit gründlich gereinigten Schuhen.'
+    : 'Please step onto the backdrops without shoes or with thoroughly cleaned shoes.';
+const rules = [
+  hu ? 'Szabályaink' : de ? 'Unsere Regeln' : 'Our rules',
+  [
+    footwear,
+    ...(selfie ? [care.selfieUse + " " + care.damage] : [
+      care.rentalBackdrop,
+      care.damage,
+      care.responsibility,
+      hu
+        ? 'Távozás előtt kérjük, tedd vissza a felszerelést és a kellékeket a helyükre.'
+        : de
+          ? 'Bitte stelle die Ausrüstung und Requisiten vor deinem Gehen wieder an ihren Platz.'
+          : 'Please put the equipment and props back in their places before you leave.'
+    ]),
+    ...(selfie ? [care.responsibility] : [])
+  ]
+];
+const assistance = hu
+  ? [
+      'Referenciafotó alapján történő fénybeállításhoz vagy a fényképezőgéped beállításához előre kérhetsz profi fotóst 4 000 Ft/óra díjért.',
+      'Fotós asszisztens nélkül csak recepciós munkatárs lesz a stúdióban.'
+    ]
+  : de
+    ? [
+        'Wenn du eine Lichtsetzung anhand eines Referenzfotos nachstellen oder deine Kamera einstellen möchtest, kannst du vorab professionelle Unterstützung durch einen Fotografen für 4.000 HUF pro Stunde buchen.',
+        'Ohne diese Buchung ist nur ein Mitarbeiter am Empfang im Studio.'
+      ]
+    : [
+        'To recreate lighting from a reference photo or set up your camera, you can book a professional photographer in advance for HUF 4,000 per hour.',
+        'Without this booking, only a front desk assistant will be in the studio.'
+      ];
+const rentalTiming = hu
+  ? ['Lemondás a fotózás előtt 7 napon belül, de több mint 24 órával korábban', 'Lemondás a fotózás előtti 24 órán belül']
+  : de
+    ? ['Stornierung innerhalb von 7 Tagen, aber mehr als 24 Stunden vor dem Shooting', 'Stornierung innerhalb von 24 Stunden vor dem Shooting']
+    : ['Cancellation within 7 days of your shoot but more than 24 hours before it starts', 'Cancellation within 24 hours of your shoot'];
+const rentalFees = hu
+  ? ['A bérleti díj 50%-a', 'A teljes bérleti díj']
+  : de
+    ? ['50 % der Mietgebühr', 'Die volle Mietgebühr']
+    : ['50% of the rental fee', 'The full rental fee'];
+const copy = hu ? { next: 'A fotózásod előtt', timing: '7 napon belül, de több mint 24 órával előtte', late: '24 órán belül', half: 'A foglalási díj 50%-a', full: 'A teljes foglalási díj', directions: 'Útvonaltervezés', doorbell: 'Földszint 4. · 4-es kapucsengő', email: 'Írj nekünk', call: 'Hívj minket' } : de ? { next: 'Vor deiner Session', timing: 'Innerhalb von 7 Tagen, mehr als 24 Stunden vorher', late: 'Innerhalb von 24 Stunden', half: '50 % der Buchungsgebühr', full: 'Die volle Buchungsgebühr', directions: 'Route planen', doorbell: 'Erdgeschoss 4 · Klingel Nr. 4', email: 'E-Mail schreiben', call: 'Anrufen' } : { next: 'Before your session', timing: 'Within 7 days, more than 24 hours before', late: 'Within 24 hours', half: '50% of the booking fee', full: 'The full booking fee', directions: 'Get directions', doorbell: 'Ground floor 4 · Doorbell #4', email: 'Email us', call: 'Call us' };
+---
+<div class="booking-confirmation" class:list={{ "booking-confirmation--studio": !selfie }}>
+  <header class="booking-confirmation__header">
+    <h1 id="post-booking-title">{page.h1}</h1>
+    {!selfie && <p class="booking-confirmation__welcome">{hu ? 'Örömmel várunk a stúdióban. Íme néhány tudnivaló, hogy gördülékeny legyen a látogatásod.' : de ? 'Wir freuen uns darauf, dich bei uns willkommen zu heißen. Hier findest du ein paar Hinweise für deinen Besuch.' : 'We’re looking forward to welcoming you. Here are a few things to help your visit go smoothly.'}</p>}
+    <InfoBox class="booking-confirmation__status"><p>{content.intro}</p></InfoBox>
+  </header>
+  <section aria-labelledby="preparation-title">
+    <h2 id="preparation-title">{selfie ? copy.next : content.rulesHeading}</h2>
+    <div class="booking-confirmation__cards">
+      {[{ section: content.sections[2], Icon: ClockIcon }, { section: content.sections[1], Icon: CreditCardIcon }, { section: rules, Icon: ShieldCheckIcon }].map(({section, Icon}) => <section class="booking-confirmation__card">
+        <div class="booking-confirmation__card-heading"><Icon size={28} weight="regular" aria-hidden="true" /><h3>{section[0]}</h3></div>
+        {section[1].map((text: string, index: number) => !selfie && section === rules && text === care.damage
+          ? <p class="booking-confirmation__damage-note">{text.slice(0, text.indexOf(hu ? '10 000 Ft' : de ? '10.000 HUF' : '10,000 HUF'))}<strong>{hu ? '10 000 Ft' : de ? '10.000 HUF' : '10,000 HUF'}</strong>{text.slice(text.indexOf(hu ? '10 000 Ft' : de ? '10.000 HUF' : '10,000 HUF') + (hu ? '10 000 Ft' : de ? '10.000 HUF' : '10,000 HUF').length)}</p>
+          : !selfie && section === content.sections[2] && index === section[1].length - 1
+            ? <p class="booking-confirmation__arrival-note">{text}</p>
+            : <p>{text}</p>)}
+        {!selfie && section === content.sections[1] && <div class="booking-confirmation__assistance">{assistance.map((paragraph: string, index: number) => <p>{index === 1 ? <strong>{paragraph}</strong> : paragraph}</p>)}</div>}
+        {!selfie && section === content.sections[2] && <p>{hu ? 'Segítünk elindulni a stúdiófelszereléssel.' : de ? 'Wir helfen dir beim Einstieg mit unserer Studioausrüstung.' : 'We’ll help you get started with our equipment.'}</p>}
+      </section>)}
+    </div>
+  </section>
+  <section class="booking-confirmation__cancellation" aria-labelledby="cancellation-title">
+    <h2 id="cancellation-title">{content.sections[0][0]}</h2>
+    <p>{content.sections[0][1][0]}</p>
+    <dl class="booking-confirmation__fees">
+      <div><dt>{selfie ? copy.timing : rentalTiming[0]}</dt><dd>{selfie ? copy.half : rentalFees[0]}</dd></div>
+      <div><dt>{selfie ? copy.late : rentalTiming[1]}</dt><dd>{selfie ? copy.full : rentalFees[1]}</dd></div>
+    </dl>
+    <div class="booking-confirmation__contact"><a href={`mailto:${site.email}`}>{copy.email}</a><a href="tel:+36703861739">{copy.call}</a></div>
+  </section>
+  <section class="booking-confirmation__location" aria-label={hu ? 'Itt találkozunk' : de ? 'Hier findest du uns' : 'Find us here'}>
+    <MapPinIcon size={28} weight="regular" aria-hidden="true" />
+    <div><h2>aether art space</h2><p>1093 Budapest, Lónyay utca 60.<br />{copy.doorbell}</p></div>
+    <a class="button button--secondary" href={site.mapsUrl} target="_blank" rel="noreferrer noopener">{copy.directions}<ArrowUpRightIcon size={18} aria-hidden="true" /></a>
+  </section>
+  <p class="booking-confirmation__closing">{!selfie && <>{content.closing[0]}<br /></>}<strong>{content.closing[1]}</strong></p>
+</div>

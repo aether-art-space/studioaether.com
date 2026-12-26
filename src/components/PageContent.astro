@@ -17,7 +17,7 @@ import GalleryLightbox from "./GalleryLightbox.astro";
 import HorizontalMasonryGallery from "./HorizontalMasonryGallery.astro";
 import ImageHero from "./ImageHero.astro";
 import InfoBox from "./InfoBox.astro";
-import SelfieConfirmation from "./SelfieConfirmation.astro";
+import BookingConfirmation from "./BookingConfirmation.astro";
 import ExtrasSection from "./ExtrasSection.astro";
 import FaqSection from "./FaqSection.astro";
 import SelfieFaqSection from "./SelfieFaqSection.astro";
@@ -664,10 +664,8 @@ const profileImageSet: any = isProfile ? (profileImages as any)[profileKey] : nu
 const localizedProfileImageSet: any = profileImageSet ? { ...profileImageSet, portrait: localizeImage(profileImageSet.portrait), gallery: localizeGalleryImages(profileImageSet.gallery) } : profileImageSet;
 const profileSocials = profilePage?.socials ?? [];
 const isPostBooking = page.path.includes("post-booking");
-const postBookingPage: any = isPostBooking ? (postBookingContent as any)[language] : null;
 const isSelfieBooking = isLocalizedRoute("/selfie-booking");
-const isSelfiePostBooking = isLocalizedRoute("/selfie-post-booking");
-const selfiePostBookingPage: any = (isSelfiePostBooking ? selfiePostBookingContent : null)?.[language];
+const confirmationContent = isLocalizedRoute("/selfie-post-booking") ? selfiePostBookingContent : postBookingContent;
 const isWedding = page.path.includes("wedding-photography");
 const weddingPage: any = localizeCopy(isWedding ? (weddingContent as any)[language] : null);
 const weddingWeb3FormsAccessKey = import.meta.env.PUBLIC_WEDDING_WEB3FORMS_ACCESS_KEY || "d92ec586-0336-439d-a756-005f41e36de4";
@@ -1254,20 +1252,8 @@ const relatedHref = localizedPath("/packages", language);
     <PageHero variant="service" headingId="selfie-booking-title" title={page.h1} />
     <SelfieBookingEmbed page={page} />
   </>
-) : isSelfiePostBooking ? (
-  <SelfieConfirmation page={page} content={selfiePostBookingPage} />
 ) : isPostBooking ? (
-  <>
-    <PageHero variant="service" headingId="post-booking-title" title={page.h1} description={postBookingPage.intro} />
-    <section class="post-booking" aria-labelledby="post-booking-rules-title">
-      <h2 id="post-booking-rules-title" class="post-booking__rules-heading">{postBookingPage.rulesHeading}</h2>
-      {postBookingPage.sections.map((section: [string, string[]]) => <section class="post-booking__section">
-        <h3>{section[0]}</h3>
-        <ul>{section[1].map((item: string) => <li>{item}</li>)}</ul>
-      </section>)}
-      <p class="post-booking__closing">{postBookingPage.closing[0]}<br />{postBookingPage.closing[1]}</p>
-    </section>
-  </>
+  <BookingConfirmation page={page} content={confirmationContent[language]} />
 ) : isWedding ? (
   <>
     <section class="wedding-hero"><h1>{de || hu ? page.h1 : <>Wedding Photography in<br />Budapest &amp; Across Hungary</>}</h1><p>{weddingPage.hero}</p><p>{weddingPage.intro}</p><p>{weddingPage.subIntro || ""}</p><div class="actions"><a class="button" href="#wedding-contact">{weddingUi.availability}</a><a class="button button--secondary" href="#wedding-packages">{weddingUi.packages}</a></div></section>

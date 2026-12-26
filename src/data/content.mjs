@@ -1770,8 +1770,7 @@ export const postBookingContent = {
       ["Arriving", [
         "Your booking starts at the reserved time. If you arrive early and the studio is open, you’re welcome to wait with a coffee.",
         "If the studio is available, you may start early or extend your booking by the hour.",
-        "Setup and cleanup are part of your booking time. Please leave the studio as you found it.",
-        "Need help? Assistance is available for 4,000 HUF per hour."
+        "Setup and cleanup are part of your booking time. Setting up the lights or doing make-up in the studio also counts toward your booked time.",
       ]]
     ]
   },
@@ -1793,8 +1792,7 @@ export const postBookingContent = {
       ["Érkezés", [
         "A foglalásod a lefoglalt időpontban kezdődik. Ha korábban érkezel és már nyitva vagyunk, várakozhatsz nálunk egy kávé mellett.",
         "Ha a stúdió szabad, korábban is kezdhetsz, illetve óránként hosszabbíthatsz.",
-        "A berendezés és az elpakolás a foglalási idő része. Kérjük, úgy add vissza a stúdiót, ahogy kaptad.",
-        "Asszisztenciát 4 000 Ft/óra díjért kérhetsz."
+        "A berendezés és az elpakolás a foglalási idő része. A lámpák beállítása és a stúdióban történő sminkelés is beleszámít a foglalási időbe.",
       ]]
     ]
   }
@@ -1802,7 +1800,7 @@ export const postBookingContent = {
 
 postBookingContent.de = {
   intro: "Wir bestätigen deinen Termin innerhalb von 24 Stunden per E-Mail.", rulesHeading: "Wichtige Hinweise:", closing: ["Danke, dass du uns hilfst, das Studio sauber und reibungslos zu betreiben.", "Bis bald!"],
-  sections: [["Stornierungen und Änderungen", ["Für eine Stornierung oder Umbuchung kontaktiere uns bitte per E-Mail oder Telefon.", "Stornierungen mehr als 24 Stunden, aber innerhalb von sieben Tagen vor dem Shooting werden mit 50 % der Mietgebühr berechnet.", "Bei einer Stornierung innerhalb von 24 Stunden fällt die volle Gebühr an."]], ["Zahlung", ["Du zahlst vor Ort bar oder mit Karte.", "Banküberweisungen akzeptieren wir nicht.", "Eine offizielle Rechnung mit Mehrwertsteuer erhältst du vor Ort."]], ["Ankunft", ["Deine Buchung beginnt zur reservierten Zeit. Wenn du früher kommst und das Studio geöffnet ist, kannst du bei einem Kaffee warten.", "Ist das Studio frei, kannst du früher beginnen oder stundenweise verlängern.", "Auf- und Abbau gehören zur Buchungszeit. Bitte hinterlasse das Studio so, wie du es vorgefunden hast.", "Assistenz ist für 4.000 HUF pro Stunde verfügbar."]]]
+  sections: [["Stornierungen und Änderungen", ["Für eine Stornierung oder Umbuchung kontaktiere uns bitte per E-Mail oder Telefon.", "Stornierungen mehr als 24 Stunden, aber innerhalb von sieben Tagen vor dem Shooting werden mit 50 % der Mietgebühr berechnet.", "Bei einer Stornierung innerhalb von 24 Stunden fällt die volle Gebühr an."]], ["Zahlung", ["Du zahlst vor Ort bar oder mit Karte.", "Banküberweisungen akzeptieren wir nicht.", "Eine offizielle Rechnung mit Mehrwertsteuer erhältst du vor Ort."]], ["Ankunft", ["Deine Buchung beginnt zur reservierten Zeit. Wenn du früher kommst und das Studio geöffnet ist, kannst du bei einem Kaffee warten.", "Ist das Studio frei, kannst du früher beginnen oder stundenweise verlängern.", "Auf- und Abbau gehören zur Buchungszeit. Auch das Einrichten der Beleuchtung und das Schminken im Studio zählen zur gebuchten Zeit."]]]
 };
 
 export const selfiePostBookingContent = {
@@ -1822,7 +1820,7 @@ export const selfiePostBookingContent = {
       ]],
       ["Your time", [
         "Your session starts at your booked time. Please avoid arriving much earlier, as entry before your booking is not guaranteed.",
-        "Your booking includes setup and cleanup time. Please leave the studio as you found it."
+        "Your booking includes setup and cleanup time."
       ]]
     ]
   },
@@ -1842,7 +1840,7 @@ export const selfiePostBookingContent = {
       ]],
       ["A te időd", [
         "A foglalásod a lefoglalt időpontban kezdődik. Kérjük, ne érkezz jóval korábban, mert az időpontod előtti bejutást nem tudjuk garantálni.",
-        "A foglalási idő a berendezést és az elpakolást is tartalmazza. Kérjük, úgy add vissza a stúdiót, ahogy kaptad."
+        "A foglalási idő a berendezést és az elpakolást is tartalmazza."
       ]]
     ]
   },
@@ -1862,7 +1860,7 @@ export const selfiePostBookingContent = {
       ]],
       ["Deine Zeit", [
         "Deine Session beginnt zur gebuchten Zeit. Bitte komm nicht viel früher, da wir den Einlass vor deinem Termin nicht garantieren können.",
-        "Auf- und Abbau gehören zur Buchungszeit. Bitte hinterlasse das Studio so, wie du es vorgefunden hast."
+        "Auf- und Abbau gehören zur Buchungszeit. Auch das Einrichten der Beleuchtung und das Schminken im Studio zählen zur gebuchten Zeit."
       ]]
     ]
   }
