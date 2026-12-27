@@ -32,7 +32,7 @@ const navigationLabel = copy.navigation;
                 <ul>
                   {group.links.map(([href, label], linkIndex) => <li class:list={{
                     "nav-dropdown__item--emphasis": (index === 0 && linkIndex < 2) || (index === 2 && linkIndex === 0),
-                    "nav-dropdown__item--separator": (index === 0 && linkIndex === 1) || (index === 2 && linkIndex === 0),
+                    "nav-dropdown__item--separator": (index === 0 && (linkIndex === 1 || linkIndex === 2)) || (index === 2 && linkIndex === 0),
                     "nav-dropdown__item--separator-before": href.includes("/christmas-")
                   }}><a href={href}>{label}</a></li>)}
                 </ul>
@@ -72,7 +72,7 @@ const navigationLabel = copy.navigation;
                   <div class="mobile-nav-accordion__content">
                     {group.links.map(([href, label], linkIndex) => <a class:list={{
                       "mobile-nav-accordion__link--emphasis": (groupIndex === 0 && linkIndex < 2) || (groupIndex === 2 && linkIndex === 0),
-                      "mobile-nav-accordion__link--separator": (groupIndex === 0 && linkIndex === 1) || (groupIndex === 2 && linkIndex === 0),
+                      "mobile-nav-accordion__link--separator": (groupIndex === 0 && (linkIndex === 1 || linkIndex === 2)) || (groupIndex === 2 && linkIndex === 0),
                       "mobile-nav-accordion__link--separator-before": href.includes("/christmas-")
                     }} href={href}>{label}</a>)}
                   </div>

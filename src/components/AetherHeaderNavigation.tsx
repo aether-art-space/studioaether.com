@@ -97,7 +97,7 @@ export default function AetherHeaderNavigation({
                     <li
                       className={[
                         (index === 0 && linkIndex < 2) || (index === 2 && linkIndex === 0) ? "nav-dropdown__item--emphasis" : "",
-                        (index === 0 && linkIndex === 1) || (index === 2 && linkIndex === 0) ? "nav-dropdown__item--separator" : "",
+                        (index === 0 && (linkIndex === 1 || linkIndex === 2)) || (index === 2 && linkIndex === 0) ? "nav-dropdown__item--separator" : "",
                         link.href.includes("/christmas-") ? "nav-dropdown__item--separator-before" : ""
                       ].filter(Boolean).join(" ")}
                       key={`${link.href}-${linkIndex}`}
@@ -163,7 +163,7 @@ export default function AetherHeaderNavigation({
                           <a
                             className={[
                               (groupIndex === 0 && linkIndex < 2) || (groupIndex === 2 && linkIndex === 0) ? "mobile-nav-accordion__link--emphasis" : "",
-                              (groupIndex === 0 && linkIndex === 1) || (groupIndex === 2 && linkIndex === 0) ? "mobile-nav-accordion__link--separator" : "",
+                              (groupIndex === 0 && (linkIndex === 1 || linkIndex === 2)) || (groupIndex === 2 && linkIndex === 0) ? "mobile-nav-accordion__link--separator" : "",
                               link.href.includes("/christmas-") ? "mobile-nav-accordion__link--separator-before" : ""
                             ].filter(Boolean).join(" ")}
                             href={link.href}

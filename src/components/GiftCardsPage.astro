@@ -20,7 +20,10 @@ const copy = {
     lead: "Give someone a private selfie session, time to create in the studio, or a photoshoot with one of our photographers in Budapest.",
     studioHeading: "Studio gifts", photoshootHeading: "Photoshoot gift cards",
     studioLead: "Give someone the studio to themselves, for a selfie session or their own photography projects.",
+    selfieGiftLine: "The Selfie Studio gift card is a fun gift for birthdays, Valentine’s Day, anniversaries, and stag or hen parties.",
+    membershipGiftLine: "The Photo Studio membership voucher is a thoughtful gift for photographers who regularly shoot in a studio or are just starting out.",
     photoshootLead: "Choose a package to give. The recipient can choose from the photoshoot genres below.",
+    photoshootOccasions: "A thoughtful gift for birthdays, Christmas, Valentine’s Day, graduations, anniversaries, and other special occasions.",
     selfieEyebrow: "For anyone", membershipEyebrow: "For photographers",
     selfie: "Selfie Studio",
     selfieSubtitle: "Gift Card",
@@ -28,7 +31,7 @@ const copy = {
     selfieFeatures: ["60-minute private session for 1–4 people", "Studio lighting and a camera with a remote shutter", "Unlimited photos during the session"],
     membership: "Photo Studio",
     membershipSubtitle: "Membership Voucher",
-    membershipDescription: "A gift for photographers who want a dedicated space for their own shoots, from testing a new lighting setup to working on a portfolio.",
+    membershipDescription: `Give them ${studioPricing.passHours} hours to create in the photo studio. They can book by the hour across multiple visits, with studio lighting and equipment included.`,
     membershipFeatures: [`${studioPricing.passHours} hours of photo studio time, bookable by the hour across visits`, "Studio lighting and equipment included", "Backdrops and other extras are available separately"],
     photoshootSubtitle: "Gift Card",
     photoshoots: [
@@ -50,13 +53,16 @@ const copy = {
     type: "Gift type", select: "Choose a gift type", recipient: "Recipient’s name", name: "Billing name", email: "Your email address",
     address: "Billing address",
     submit: "Send gift card request", sending: "Sending…", success: "Thank you. We’ll email you to confirm your gift card details.",
-    error: "We couldn’t send your request. Please try again.", contact: "Open the contact form"
+    error: "We couldn’t send your request. Please try again.", contact: "Contact us"
   },
   hu: {
     lead: "Ajándékozz privát szelfifotózást, alkotóidőt a stúdióban vagy fotózást budapesti fotósaink egyikével.",
     studioHeading: "Stúdióajándékok", photoshootHeading: "Fotózás-ajándékutalványok",
     studioLead: "Ajándékozz privát stúdióidőt szelfifotózásra vagy saját fotós projektekhez.",
+    selfieGiftLine: "A Szelfistúdió-ajándékutalvány remek ajándék születésnapra, Valentin-napra, évfordulóra, legénybúcsúra vagy leánybúcsúra.",
+    membershipGiftLine: "A Fotóstúdió tagsági utalvány remek ajándék annak, aki rendszeresen stúdióban fotózik, vagy éppen most kezd ismerkedni a fotózással.",
     photoshootLead: "Válassz fotózási csomagot ajándékba. A megajándékozott az alábbi fotózási műfajok közül választhat.",
+    photoshootOccasions: "Személyes ajándék születésnapra, karácsonyra, Valentin-napra, ballagásra, évfordulóra és más jeles alkalmakra.",
     selfieEyebrow: "Bárkinek", membershipEyebrow: "Fotósoknak",
     selfie: "Szelfistúdió",
     selfieSubtitle: "Ajándékutalvány",
@@ -64,7 +70,7 @@ const copy = {
     selfieFeatures: ["60 perc privát stúdióhasználat 1–4 főnek", "Stúdióvilágítás és távirányítós fényképezőgép", "Korlátlan számú kép a fotózás alatt"],
     membership: "Fotóstúdió",
     membershipSubtitle: "Tagsági utalvány",
-    membershipDescription: "Ajándék fotósoknak, akik saját projektekhez keresnek helyet, legyen szó új világítás kipróbálásáról vagy portfólióépítésről.",
+    membershipDescription: `Ajándékozz ${studioPricing.passHours} órányi alkotóidőt a fotóstúdióban. A megajándékozott több alkalomra is foglalhat óránként, a stúdióvilágítást és felszerelést is használhatja.`,
     membershipFeatures: [`${studioPricing.passHours} óra stúdióhasználat, óránként foglalható akár több alkalomra`, "Stúdióvilágítás és felszerelés benne van az árban", "A hátterek és egyéb extrák külön kérhetők"],
     photoshootSubtitle: "Ajándékutalvány",
     photoshoots: [
@@ -86,13 +92,16 @@ const copy = {
     type: "Utalvány típusa", select: "Válassz utalványtípust", recipient: "A megajándékozott neve", name: "Számlázási név", email: "E-mail-címed",
     address: "Számlázási cím",
     submit: "Igénylés elküldése", sending: "Küldés…", success: "Köszönjük! E-mailben egyeztetjük az ajándékutalvány részleteit.",
-    error: "Az igénylést nem sikerült elküldeni. Próbáld újra.", contact: "Kapcsolatfelvételi űrlap megnyitása"
+    error: "Az igénylést nem sikerült elküldeni. Próbáld újra.", contact: "Kapcsolat"
   },
   de: {
     lead: "Verschenke ein privates Selfie-Shooting, Zeit zum kreativen Arbeiten im Studio oder ein Fotoshooting mit unserem Team in Budapest.",
     studioHeading: "Studio-Gutscheine", photoshootHeading: "Fotoshooting-Gutscheine",
     studioLead: "Verschenke private Studiozeit für ein Selfie-Shooting oder für eigene Fotoprojekte.",
+    selfieGiftLine: "Der Selfie-Studio-Gutschein ist ein schönes Geschenk zum Geburtstag, Valentinstag, Jahrestag oder für Junggesellen- und Junggesellinnenabschiede.",
+    membershipGiftLine: "Der Fotostudio-Mitgliedschaftsgutschein ist ein schönes Geschenk für Fotografen, die regelmäßig im Studio arbeiten oder gerade mit der Fotografie anfangen.",
     photoshootLead: "Wähle ein Paket zum Verschenken. Die beschenkte Person kann aus den unten gezeigten Genres wählen.",
+    photoshootOccasions: "Ein persönliches Geschenk zum Geburtstag, zu Weihnachten, zum Valentinstag, zum Schulabschluss, zum Jahrestag und zu anderen besonderen Anlässen.",
     selfieEyebrow: "Für alle", membershipEyebrow: "Für Fotografen",
     selfie: "Selfie-Studio",
     selfieSubtitle: "Geschenkgutschein",
@@ -100,7 +109,7 @@ const copy = {
     selfieFeatures: ["60 Minuten exklusiv im Studio für 1–4 Personen", "Studiolicht und Kamera mit Fernauslöser", "Unbegrenzt viele Fotos während der Session"],
     membership: "Fotostudio",
     membershipSubtitle: "Mitgliedschaftsgutschein",
-    membershipDescription: "Ein Geschenk für Fotografen, die Raum für eigene Shootings brauchen, etwa um neues Licht auszuprobieren oder ihr Portfolio zu erweitern.",
+    membershipDescription: `Verschenke ${studioPricing.passHours} Stunden Zeit im Fotostudio. Die beschenkte Person kann die Stunden über mehrere Termine hinweg einzeln buchen; Studiolicht und Ausstattung sind inklusive.`,
     membershipFeatures: [`${studioPricing.passHours} Stunden im Fotostudio, stundenweise über mehrere Termine buchbar`, "Studiolicht und Studioausstattung inklusive", "Hintergründe und weitere Extras sind separat buchbar"],
     photoshootSubtitle: "Geschenkgutschein",
     photoshoots: [
@@ -122,7 +131,7 @@ const copy = {
     type: "Gutscheinart", select: "Wähle eine Gutscheinart", recipient: "Name der beschenkten Person", name: "Name für die Rechnung", email: "Deine E-Mail-Adresse",
     address: "Rechnungsanschrift",
     submit: "Anfrage senden", sending: "Wird gesendet …", success: "Vielen Dank. Wir melden uns per E-Mail, um die Details zu bestätigen.",
-    error: "Die Anfrage konnte nicht gesendet werden. Versuche es erneut.", contact: "Kontaktformular öffnen"
+    error: "Die Anfrage konnte nicht gesendet werden. Versuche es erneut.", contact: "Kontaktiere uns"
   }
 }[language];
 
@@ -152,12 +161,14 @@ const genres = giftCardGenres(language);
 <PageHero variant="packages" headingId="gift-page-title" title={page.h1} lead={copy.lead} />
 
 {[
-  { heading: copy.studioHeading, lead: copy.studioLead, id: "studio-gifts", gifts: studioGifts },
-  { heading: copy.photoshootHeading, lead: copy.photoshootLead, id: "photoshoot-gifts", gifts: photoshootGifts }
+  { heading: copy.studioHeading, lead: copy.studioLead, giftLines: [copy.selfieGiftLine, copy.membershipGiftLine], id: "studio-gifts", gifts: studioGifts },
+  { heading: copy.photoshootHeading, lead: copy.photoshootLead, occasion: copy.photoshootOccasions, id: "photoshoot-gifts", gifts: photoshootGifts }
 ].map((group) => (
   <section class="service-section service-section--packages price-section gift-pricing" aria-labelledby={group.id} data-reveal-section>
     <h2 id={group.id} data-reveal-item>{group.heading}</h2>
     <p data-reveal-item>{group.lead}</p>
+    {group.giftLines?.map((line) => <p data-reveal-item>{line}</p>)}
+    {group.occasion && <p data-reveal-item>{group.occasion}</p>}
     <div class:list={["service-package-grid", { "gift-pricing__studio": group.gifts.length === 2 }]}>
       {group.gifts.map(({ id, addon, eyebrow, title, subtitle, description, price, features }) => (
         <PriceCard id={id} className="gift-pricing__offer"
@@ -190,7 +201,7 @@ const genres = giftCardGenres(language);
   <h2 id="gift-redeem-title" data-reveal-item>{copy.redeemTitle}</h2>
   <p data-reveal-item>{copy.redeemBooking}</p>
   <p data-reveal-item>{copy.redeemOptions}</p>
-  <button class="gift-contact" type="button" data-site-contact-open aria-controls="site-contact-modal">{copy.contact}</button>
+  <button class="button button--secondary gift-contact" type="button" data-site-contact-open aria-controls="site-contact-modal">{copy.contact}</button>
 </section>
 
 <dialog class="gift-order" id="gift-order" aria-labelledby="gift-order-title">
@@ -304,16 +315,6 @@ const genres = giftCardGenres(language);
     color: color-mix(in srgb, var(--price-card-edge) 65%, white);
     overflow-wrap: anywhere;
   }
-  .gift-contact { text-decoration: underline; text-underline-offset: .2em; }
-  .gift-contact {
-    padding: 8px 0;
-    border: 0;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    font-weight: 700;
-    cursor: pointer;
-  }
   .gift-genres__heading { text-align: center; }
   .gift-genres__heading p { margin: 8px auto 0; }
   .gift-genres .gift-genres__list {
@@ -346,26 +347,31 @@ const genres = giftCardGenres(language);
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 320ms ease;
   }
+  .gift-genres__tile:hover :global(img),
+  .gift-genres__tile:focus-visible :global(img) { transform: scale(1.045); }
   .gift-genres__label {
     position: absolute;
     inset: auto 0 0;
     z-index: 1;
-    padding: 18px clamp(8px, 2vw, 18px) clamp(8px, 2vw, 16px);
+    padding: 18px clamp(5px, 1.2vw, 12px) clamp(8px, 2vw, 16px);
     background: linear-gradient(transparent, rgb(0 0 0 / 90%) 75%);
     color: #fff;
-    font: 700 clamp(14px, 2vw, 20px)/1.2 var(--sans);
-    overflow-wrap: anywhere;
+    font: 700 clamp(10px, 1.4vw, 16px)/1.2 var(--sans);
+    white-space: nowrap;
   }
-  .gift-genres__tile:hover .gift-genres__label,
-  .gift-genres__tile:focus-visible .gift-genres__label { text-decoration: underline; }
   @media (max-width: 900px) {
     .gift-genres .gift-genres__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (max-width: 640px) {
     .gift-genres .gift-genres__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-  .gift-redeem { margin-bottom: clamp(24px, 5vw, 72px); }
+  .gift-redeem {
+    margin-bottom: clamp(24px, 5vw, 72px);
+    text-align: center;
+  }
+  .gift-redeem > p { max-width: 820px; margin-right: auto; margin-left: auto; }
   .gift-order {
     width: min(760px, calc(100% - 32px));
     max-height: calc(100dvh - 32px);
