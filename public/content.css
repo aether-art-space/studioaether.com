@@ -262,6 +262,9 @@
 .contact-form__submit:disabled { cursor: wait; opacity: .6; }
 .contact-form__status { min-height: 24px; margin: 0; font: var(--font-body); text-align: center; }
 .contact-form__status[data-error="true"] { color: #8c251b; }
+.contact-form__status[data-success="true"] { box-sizing: border-box; width: 100%; padding: 12px 16px; border: 1px solid #6f806a; border-radius: 6px; background: #f0f4ee; color: #31482f; font-weight: 600; text-align: left; }
+.wedding-contact__submit .contact-form__status[data-success="true"] { flex: 1 1 0; width: auto; }
+.contact-form__submit[data-sent="true"] { background: #42613d; border-color: #42613d; cursor: default; opacity: 1; }
 @media (max-width: 1050px) and (min-width: 761px) {
   .beginner-section { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); column-gap: 38px; margin-right: 24px; margin-left: 24px; }
   .studio-showcase__visuals { align-self: stretch; min-height: 0; padding-bottom: 0; overflow: visible; }

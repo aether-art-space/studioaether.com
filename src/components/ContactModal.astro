@@ -5,34 +5,52 @@ import { absoluteUrl } from "../lib/site.mjs";
 const { page } = Astro.props;
 const hu = page.language === "hu";
 const de = page.language === "de";
+const isWedding = page.path.includes("wedding-photography");
 const copy = de ? { title: "Schreib uns", close: "Schließen", subject: "Neue Nachricht über die aether Website", name: "Name", email: "E-Mail", message: "Nachricht", send: "Nachricht senden" } : hu ? { title: "Írj nekünk", close: "Bezárás", subject: "Új kapcsolatfelvétel az aether weboldaláról", name: "Név", email: "E-mail", message: "Üzenet", send: "Üzenet küldése" } : { title: "Send us a message", close: "Close", subject: "New contact from the aether website", name: "Name", email: "Email", message: "Message", send: "Send message" };
-const contactSuccessUrl = `${absoluteUrl(page.path)}?site-contact=success#site-contact-form`;
+const weddingCopy = de
+  ? { title: "Erzählt uns von eurer Hochzeit", subject: "Neue Hochzeitsanfrage über die aether-Website", name: "Name *", email: "E-Mail *", date: "Hochzeitstermin", location: "Ort / Veranstaltungsadresse", message: "Erzählt uns von eurer Hochzeit", send: "Verfügbarkeit prüfen" }
+  : hu
+    ? { title: "Meséljetek az esküvőtökről", subject: "Új esküvői érdeklődés az aether weboldaláról", name: "Név *", email: "E-mail *", date: "Esküvő dátuma", location: "Helyszín / cím", message: "Mesélj az esküvőtökről", send: "Elérhetőség ellenőrzése" }
+    : { title: "Tell us about your wedding", subject: "New wedding enquiry from the aether website", name: "Name *", email: "Email *", date: "Wedding Date", location: "Location / Venue Address", message: "Tell us about your wedding", send: "Check Availability" };
+const contactSuccessUrl = isWedding
+  ? `${absoluteUrl(page.path)}?wedding=success#wedding-contact-form`
+  : `${absoluteUrl(page.path)}?site-contact=success#site-contact-form`;
+const accessKey = isWedding ? import.meta.env.PUBLIC_WEDDING_WEB3FORMS_ACCESS_KEY || "d92ec586-0336-439d-a756-005f41e36de4" : web3FormsAccessKey;
+const activeCopy = isWedding ? weddingCopy : copy;
 ---
 <dialog class="contact-modal site-contact-modal" id="site-contact-modal" data-site-contact-modal aria-labelledby="site-contact-modal-title">
   <div class="contact-modal__header">
-    <h2 id="site-contact-modal-title">{copy.title}</h2>
-    <button class="contact-modal__close" type="button" data-site-contact-close aria-label={copy.close}>×</button>
+    <h2 id="site-contact-modal-title">{activeCopy.title}</h2>
+    <button class="contact-modal__close" type="button" data-site-contact-close aria-label={isWedding ? (de ? "Schließen" : hu ? "Bezárás" : "Close") : copy.close}>×</button>
   </div>
   <form class="contact-form" id="site-contact-form" action="https://api.web3forms.com/submit" method="POST" data-site-web3forms>
-    <input type="hidden" name="access_key" value={web3FormsAccessKey} />
+    <input type="hidden" name="access_key" value={accessKey} />
     <input type="hidden" name="from_name" value="aether art space" />
-    <input type="hidden" name="subject" value={copy.subject} />
+    <input type="hidden" name="subject" value={isWedding ? weddingCopy.subject : copy.subject} />
     <input type="hidden" name="page" value={page.path} />
     <input type="hidden" name="redirect" value={contactSuccessUrl} />
     <input type="checkbox" name="botcheck" class="contact-form__botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
     <label>
-      <span>{copy.name}</span>
+      <span>{isWedding ? weddingCopy.name : copy.name}</span>
       <input type="text" name="name" autocomplete="name" required />
     </label>
     <label>
-      <span>{copy.email}</span>
+      <span>{isWedding ? weddingCopy.email : copy.email}</span>
       <input type="email" name="email" autocomplete="email" required />
     </label>
+    {isWedding && <label>
+      <span>{weddingCopy.date}</span>
+      <input type="date" name="date" />
+    </label>}
+    {isWedding && <label>
+      <span>{weddingCopy.location}</span>
+      <input type="text" name="location" autocomplete="street-address" />
+    </label>}
     <label>
-      <span>{copy.message}</span>
-      <textarea name="message" rows="5" required></textarea>
+      <span>{isWedding ? weddingCopy.message : copy.message}</span>
+      <textarea name="message" rows="5" required={!isWedding}></textarea>
     </label>
-    <button class="contact-form__submit" type="submit">{copy.send}</button>
+    <button class="contact-form__submit" type="submit">{isWedding ? weddingCopy.send : copy.send}</button>
     <p class="contact-form__status" data-site-contact-status role="status" aria-live="polite"></p>
   </form>
 </dialog>
@@ -44,11 +62,16 @@ const contactSuccessUrl = `${absoluteUrl(page.path)}?site-contact=success#site-c
   const siteContactForm = siteContactModal?.querySelector<HTMLFormElement>("[data-site-web3forms]");
   const siteContactStatus = siteContactForm?.querySelector<HTMLElement>("[data-site-contact-status]");
   const siteContactOpens = [...document.querySelectorAll<HTMLButtonElement>("[data-site-contact-open]")];
+  const isWeddingContact = window.location.pathname.includes("wedding-photography");
+  const sentCopy = document.documentElement.lang === "de" ? "Deine Nachricht wurde gesendet. Wir melden uns innerhalb von 24 Stunden bei dir." : document.documentElement.lang === "hu" ? "Az üzenetedet elküldtük. 24 órán belül jelentkezünk." : "Your message has been sent. We’ll reply within 24 hours.";
+  const sentButtonCopy = document.documentElement.lang === "de" ? "Nachricht gesendet ✓" : document.documentElement.lang === "hu" ? "Üzenet elküldve ✓" : "Message sent ✓";
+  let siteContactSent = false;
 
-  const setSiteContactStatus = (message: string, isError = false) => {
+  const setSiteContactStatus = (message: string, state: "success" | "error" | "pending" = "pending") => {
     if (!siteContactStatus) return;
     siteContactStatus.textContent = message;
-    siteContactStatus.dataset.error = isError ? "true" : "false";
+    siteContactStatus.dataset.error = state === "error" ? "true" : "false";
+    siteContactStatus.dataset.success = state === "success" ? "true" : "false";
   };
 
   siteContactClose?.addEventListener("click", () => siteContactModal?.close());
@@ -62,27 +85,36 @@ const contactSuccessUrl = `${absoluteUrl(page.path)}?site-contact=success#site-c
 
   if (siteContactForm && siteContactStatus) {
     const params = new URLSearchParams(window.location.search);
-    if (params.get("site-contact") === "success") {
-      setSiteContactStatus(document.documentElement.lang === "de" ? "Vielen Dank, wir melden uns bald bei dir." : document.documentElement.lang === "hu" ? "Köszönjük, hamarosan jelentkezünk." : "Thank you, we’ll be in touch soon.");
+    const success = params.get("site-contact") === "success" || params.get("wedding") === "success";
+    if (success) {
+      siteContactSent = true;
+      setSiteContactStatus(sentCopy, "success");
+      const submitButton = siteContactForm.querySelector<HTMLButtonElement>("[type=submit]");
+      if (submitButton) { submitButton.disabled = true; submitButton.textContent = sentButtonCopy; submitButton.dataset.sent = "true"; }
       siteContactModal?.showModal();
-      window.history.replaceState({}, document.title, `${window.location.pathname}#site-contact-form`);
+      window.history.replaceState({}, document.title, `${window.location.pathname}${params.get("wedding") === "success" ? "#wedding-contact-form" : "#site-contact-form"}`);
     }
 
     siteContactForm.addEventListener("submit", async (event) => {
       event.preventDefault();
+      if (siteContactSent) return;
       const submitButton = siteContactForm.querySelector<HTMLButtonElement>("[type=submit]");
       if (submitButton) submitButton.disabled = true;
+      siteContactForm.setAttribute("aria-busy", "true");
       setSiteContactStatus(document.documentElement.lang === "de" ? "Wird gesendet …" : document.documentElement.lang === "hu" ? "Küldés…" : "Sending…");
 
       try {
-        await submitWeb3Form(siteContactForm, { formType: "general_contact", pagePath: window.location.pathname, location: "contact-modal" });
+        await submitWeb3Form(siteContactForm, { formType: window.location.pathname.includes("wedding-photography") ? "wedding_enquiry" : "general_contact", pagePath: window.location.pathname, location: window.location.pathname.includes("wedding-photography") ? "wedding-contact-modal" : "contact-modal" });
         siteContactForm.reset();
-        setSiteContactStatus(document.documentElement.lang === "de" ? "Vielen Dank, wir melden uns bald bei dir." : document.documentElement.lang === "hu" ? "Köszönjük, hamarosan jelentkezünk." : "Thank you, we’ll be in touch soon.");
+        siteContactSent = true;
+        setSiteContactStatus(sentCopy, "success");
+        if (submitButton) { submitButton.textContent = sentButtonCopy; submitButton.dataset.sent = "true"; }
       } catch (error) {
         const detail = error instanceof Error ? error.message : "";
-        setSiteContactStatus(detail || (document.documentElement.lang === "de" ? "Die Nachricht konnte nicht gesendet werden. Schreib uns bitte stattdessen eine E-Mail." : document.documentElement.lang === "hu" ? "A küldés nem sikerült. Kérjük, írj nekünk e-mailt." : "We couldn’t send your message. Please email us instead."), true);
+        setSiteContactStatus(detail || (document.documentElement.lang === "de" ? "Die Nachricht konnte nicht gesendet werden. Schreib uns bitte stattdessen eine E-Mail." : document.documentElement.lang === "hu" ? "A küldés nem sikerült. Kérjük, írj nekünk e-mailt." : "We couldn’t send your message. Please email us instead."), "error");
       } finally {
-        if (submitButton) submitButton.disabled = false;
+        siteContactForm.removeAttribute("aria-busy");
+        if (submitButton && !siteContactSent) submitButton.disabled = false;
       }
     });
   }
